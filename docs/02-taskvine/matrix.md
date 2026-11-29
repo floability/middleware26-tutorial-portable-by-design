@@ -79,8 +79,8 @@ Each dependency has a purpose:
 A PythonTask serializes Python code and values; it does not automatically
 install imported third-party libraries. Because `multiply_matrix_files`
 imports NumPy, NumPy must be available in the worker's Python environment.
-Starting both the manager and `vine_factory` from `tutorial-env` gives them the
-same dependencies.
+The Python program starts the local factory and its workers from the active
+`tutorial-env`, so they use the same dependencies.
 
 Confirm the important imports:
 
@@ -88,108 +88,18 @@ Confirm the important imports:
 python -c "import cloudpickle, numpy; import ndcctools.taskvine; print('PythonTask environment: OK')"
 ```
 
-## 3. Start the manager application
+## 3. Run the example
 
-In the first terminal, run:
+In your current terminal, run:
 
 ```bash
 python matrix-files.py
 ```
 
-The program creates a manager with a unique project name, submits two tasks,
-prints the manager's selected port, and waits:
+The program starts the manager and launches local workers through a TaskVine
+factory. The two tasks may finish in either order.
 
-```text
-Manager name: <MANAGER_NAME>
-Listening on port: <PORT>
-Factory scratch directory: <SCRATCH_DIRECTORY>
-
-In a second terminal, activate this environment and run:
-vine_factory ... --scratch-dir <SCRATCH_DIRECTORY> --manager-name <MANAGER_NAME>
-
-Submitted two file-based PythonTasks. Waiting for the factory worker...
-```
-
-Leave the manager running.
-
-## 4. Start a local TaskVine factory
-
-Open a second terminal on the same tutorial server or self-managed Linux
-system.
-
-<span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
-
-Connect to your assigned server if necessary, then activate the shared
-tutorial environment:
-
-```bash
-source /opt/tutorial/activate.sh
-```
-
-<span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
-
-Activate the tutorial environment:
-
-```bash
-conda activate tutorial-env
-```
-
-**Continue with either setup**
-
-Copy the complete `vine_factory` command printed by the manager and run it in
-the second terminal. It will look like:
-
-```bash
-vine_factory -T local --min-workers=1 --max-workers=2 \
-  --timeout=60 \
-  --scratch-dir "$HOME/vine_scratch/<MANAGER_NAME>" \
-  --manager-name <MANAGER_NAME>
-```
-
-Use the complete command printed by the program. It contains the actual
-manager name and the matching absolute scratch-directory path.
-
-!!! note "AWS address warning"
-
-    On the live tutorial server, a worker may briefly report that the public
-    manager address is not one of the machine's local interfaces. If the
-    worker then connects through a private `172.31.x.x` address and tasks
-    begin completing, the warning is harmless. If tasks remain waiting, ask
-    an instructor for help.
-
-The options have distinct purposes:
-
-| Option | Meaning |
-| --- | --- |
-| `-T local` | Launch workers as local processes instead of submitting them to an HPC batch system. |
-| `--manager-name` | Find the named manager through the TaskVine catalog. |
-| `--min-workers=1` | Maintain at least one worker while the manager is active. |
-| `--max-workers=2` | Allow the factory to scale up to two workers when tasks are waiting. |
-| `--timeout=60` | Stop a worker after 60 seconds without a manager connection or work. |
-| `--scratch-dir` | Keep this run's factory files and worker executable separate from other runs. |
-
-Unlike the direct worker command used by the quickstart, the factory uses the
-project name to discover the manager and maintains the requested worker
-population. Catalog discovery requires internet access.
-
-By default, `vine_factory` uses one shared factory scratch directory per user.
-A worker that remains briefly after `Ctrl-C` can keep files in that directory
-busy. This example instead uses `$HOME/vine_scratch/<MANAGER_NAME>`. The
-manager name includes the username and process ID, so every run receives a new
-factory scratch directory and does not overwrite another run's `vine_worker`
-executable. The 60-second worker timeout also limits how long a worker can
-remain after the manager or factory has stopped.
-
-This tutorial deliberately leaves worker cores, memory, and disk unspecified.
-For other applications and HPC batch systems, the factory can select a
-different batch type, request worker resources, read a configuration file, and
-manage a larger worker range. See the official
-[TaskVine factory overview](https://cctools.readthedocs.io/en/stable/taskvine/#managing-workers-with-the-taskvine-factory)
-and [`vine_factory` command reference](https://cctools.readthedocs.io/en/stable/man_pages/vine_factory/).
-
-## 5. Inspect the results
-
-Return to the manager terminal. The two tasks may finish in either order.
+## 4. Inspect the results
 
 You should finish with output similar to:
 
@@ -208,11 +118,10 @@ cat outputs/result-ab.csv
 cat outputs/result-cd.csv
 ```
 
-After the manager completes, return to the factory terminal and press
-`Ctrl-C`. The factory is a long-running worker-management process and does not
-exit merely because one manager run has finished.
+The Python program stops the factory when it has collected the results. If you
+need to interrupt the exercise, press `Ctrl+C` in the same terminal.
 
-## 6. Connect the code to the execution model
+## 5. Connect the code to the execution model
 
 The full program is `matrix-files.py`. The sections below isolate the important
 TaskVine concepts.
@@ -235,22 +144,13 @@ inputs, multiplying them, writing the output, and returning the result. NumPy
 is an external dependency, so it must be available in the environment used by
 the manager and workers.
 
-### Create a named manager and factory scratch directory
+### Create the manager
 
 ```python
-manager_name = f"taskvine-matrix-files-{getpass.getuser()}-{os.getpid()}"
-scratch_dir = Path.home() / "vine_scratch" / manager_name
-scratch_dir.mkdir(parents=True, exist_ok=True)
-manager = vine.Manager(port=0, name=manager_name)
+manager = vine.Manager(port=0)
 ```
 
-Port `0` selects an available port. The project name is advertised through the
-TaskVine catalog, allowing `vine_factory --manager-name` to discover the
-manager without copying its hostname and port.
-
-The username distinguishes participants, while the process ID gives every run
-a fresh name. The same manager name also gives the factory an isolated scratch
-directory under the participant's home directory.
+Port `0` selects an available port.
 
 ### Declare manager-side files
 
@@ -290,20 +190,36 @@ TaskVine transfers the two inputs into the sandbox, executes
 `outputs/result-ab.csv` on the manager side. The returned matrix remains
 available separately as the PythonTask's `completed.output` value.
 
-### Collect returned Python values
+### Define the local workers
+
+After submitting the tasks, configure the workers that will run them.
 
 ```python
-while not manager.empty():
-    completed = manager.wait(5)
-    if not completed:
-        continue
-
-    result = completed.output
+factory = vine.Factory("local", manager=manager)
+factory.min_workers = 1
+factory.max_workers = 2
+factory.timeout = 60
 ```
 
+The factory connects to the manager on the same machine. These settings tell
+it to maintain one or two workers with a 60-second worker idle timeout.
+
+### Run the factory and collect returned Python values
+
+```python
+with factory:
+    while not manager.empty():
+        completed = manager.wait(5)
+        if not completed:
+            continue
+
+        result = completed.output
+```
+
+Entering the `with factory:` block starts the factory. Inside the block,
 `wait(5)` returns a completed task or returns nothing after five seconds. The
-application continues waiting while submitted tasks remain. Results may arrive
-in either order.
+application continues waiting while submitted tasks remain. Leaving the block
+stops the factory, including when a task raises an error.
 
 Unlike the quickstart's command task, `completed.output` is not captured
 command-line text. For a PythonTask, it is the value returned by

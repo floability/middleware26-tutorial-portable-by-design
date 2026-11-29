@@ -24,44 +24,26 @@ See the complete [MobileNet participant instructions](../../../docs/02-taskvine/
 
 ## Run the PythonTask version
 
-In the first terminal:
-
 ```bash
 python mobilenet-python-task.py
 ```
 
-Open a second terminal, activate `tutorial-env`, and run the complete
-`vine_factory` command printed by the manager. It will look like:
-
-```bash
-vine_factory -T local --min-workers=1 --max-workers=1 \
-  --cores=1 \
-  --timeout=60 \
-  --scratch-dir "$HOME/vine_scratch/<MANAGER_NAME>" \
-  --manager-name <MANAGER_NAME>
-```
-
-Use the complete command printed by the program. Its run-specific scratch
-directory prevents a lingering worker from colliding with a later factory,
-and an idle worker exits after 60 seconds. A successful run ends with:
+The program starts its own local factory. A successful run ends with:
 
 ```text
 MobileNet PythonTask batch inference complete.
 Classified 4 images in 2 batches using 2 independent model loads.
 ```
 
-Return to the factory terminal and press `Ctrl-C`.
-
 ## Run the serverless version
 
-Start a fresh manager in the first terminal:
+Run this command in the same terminal after the PythonTask version finishes.
 
 ```bash
 python mobilenet-serverless.py
 ```
 
-In the second terminal, run the new `vine_factory` command printed by this
-manager. A successful run ends with:
+A successful run ends with:
 
 ```text
 MobileNet serverless batch inference complete.
@@ -69,14 +51,12 @@ Classified 4 images in 2 batches using 1 shared model load.
 ```
 
 The repeated model-load identifier shows that both Function Calls executed in
-the same persistent library process. Stop the factory with `Ctrl-C` afterward.
+the same persistent library process. Both programs start and stop their own
+factory. Each factory provides one worker with one core, so the serverless
+run can keep one Function Library instance available for both calls.
 
-The one-core worker makes this small comparison deterministic: it can host one
-one-core Function Library instance, so both calls reuse that instance.
-
-The factory discovers each named manager through the TaskVine catalog, so these
-steps require internet access. On the first run, allow additional time for
-TaskVine to retrieve the pinned 13.3 MiB MobileNetV2 model and ImageNet labels.
+On the first run, allow additional time for TaskVine to retrieve the pinned
+13.3 MiB MobileNetV2 model and ImageNet labels.
 
 ## What to compare
 
@@ -84,10 +64,11 @@ The applications deliberately follow the same progression:
 
 1. Define the worker-side inference operation.
 2. Discover and batch four images.
-3. Create a named manager.
+3. Create the manager.
 4. Declare the model, labels, and images.
 5. Submit two microbatches.
-6. Collect and validate the predictions.
+6. Define the local worker.
+7. Start the factory, then collect and validate the predictions.
 
 The PythonTask program sends the model and labels to each ordinary task and
 initializes a new ONNX session inside that task. The serverless program attaches

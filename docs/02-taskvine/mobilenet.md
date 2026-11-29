@@ -46,52 +46,18 @@ The example includes a standalone `environment.yml`, but `tutorial-env` already 
 python -c "import cloudpickle, numpy, onnxruntime; from PIL import Image; import ndcctools.taskvine; print('MobileNet environment: OK')"
 ```
 
-These packages provide Python task transport, CPU inference, tensor preparation, and image loading and resizing.
+These packages provide Python task transport, CPU inference, tensor preparation,
+and image loading and resizing. TaskVine also uses `curl` to download the
+model and labels.
 
 ## 2. Run the ordinary PythonTask version
-
-In the first terminal, start the manager application:
 
 ```bash
 python mobilenet-python-task.py
 ```
 
-The program prints its manager name and waits for workers.
-
-Open a second terminal and activate `tutorial-env` using the command for your setup.
-
-<span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
-
-```bash
-source /opt/tutorial/activate.sh
-```
-
-<span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
-
-```bash
-conda activate tutorial-env
-```
-
-**Continue with either setup**
-
-Then copy the complete `vine_factory` command printed by the manager. It will look like:
-
-```bash
-vine_factory -T local --min-workers=1 --max-workers=1 \
-  --cores=1 \
-  --timeout=60 \
-  --scratch-dir "$HOME/vine_scratch/<MANAGER_NAME>" \
-  --manager-name <MANAGER_NAME>
-```
-
-Use the complete command printed by the program. It contains the actual
-manager name and a matching run-specific scratch directory. This prevents a
-lingering worker from an earlier run from blocking the next factory while it
-stages its `vine_worker` executable. The 60-second timeout limits how long an
-idle worker can remain after shutdown. The first run may pause while TaskVine
-retrieves the pinned 13.3 MiB model and ImageNet label file. The one-core worker
-also ensures that the serverless comparison uses one one-core Function Library
-instance.
+The program starts its own local factory. Allow extra time on the first run
+for TaskVine to retrieve the pinned 13.3 MiB model and ImageNet labels.
 
 The run should finish with:
 
@@ -101,18 +67,15 @@ Classified 4 images in 2 batches using 2 independent model loads.
 ```
 
 The two load IDs show that each ordinary PythonTask initialized its own ONNX
-session. Return to the factory terminal and press `Ctrl-C`.
+session. The program stops the factory when it finishes collecting results.
 
 ## 3. Run the serverless version
 
-In the first terminal, start a fresh manager:
+After the first run completes, run the serverless version in the same terminal:
 
 ```bash
 python mobilenet-serverless.py
 ```
-
-In the second terminal, run the new `vine_factory` command printed by this
-manager. Use the new manager name rather than the name from the previous run.
 
 A successful run ends with:
 
@@ -122,9 +85,26 @@ Classified 4 images in 2 batches using 1 shared model load.
 ```
 
 Both results should print the same model-load ID, demonstrating that the
-Function Calls reused persistent state. Stop the factory with `Ctrl-C`.
+Function Calls reused persistent state.
 
-## TL;DR: two ways to run a Python function
+## Define the local worker
+
+Both programs submit their microbatches, then configure a local factory to run
+one worker with one core.
+
+```python
+factory = vine.Factory("local", manager=manager)
+factory.min_workers = 1
+factory.max_workers = 1
+factory.cores = 1
+factory.timeout = 60
+```
+
+The one-core worker can host one one-core Function Library instance, so both
+Function Calls can reuse that instance. Each program starts the factory with
+`with factory:` around its result loop and stops it when the block ends.
+
+## Two ways to run a Python function
 
 Both programs divide the same four images into two microbatches and run the
 same classification operation. They differ in what TaskVine starts for each
@@ -287,11 +267,12 @@ The manager collects each returned Python value through the normal TaskVine
 wait loop:
 
 ```python
-while not manager.empty():
-    completed = manager.wait(5)
-    if completed:
-        result = completed.output
-        print(result["model_load_id"])
+with factory:
+    while not manager.empty():
+        completed = manager.wait(5)
+        if completed and completed.successful():
+            result = completed.output
+            print(result["model_load_id"])
 ```
 
 | Ordinary `PythonTask` | Function Library with `FunctionCall` |

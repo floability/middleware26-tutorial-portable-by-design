@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Classify four images with a persistent TaskVine Function Library."""
 
-import getpass
-import os
 from pathlib import Path
 
 import ndcctools.taskvine as vine
@@ -138,24 +136,10 @@ def main():
         for index in range(0, len(image_paths), BATCH_SIZE)
     ]
 
-    # Step 3: Create a named manager that vine_factory can discover.
-    manager_name = f"mobilenet-serverless-{getpass.getuser()}-{os.getpid()}"
-    scratch_dir = Path.home() / "vine_scratch" / manager_name
-    scratch_dir.mkdir(parents=True, exist_ok=True)
-    manager = vine.Manager(port=0, name=manager_name)
+    # Step 3: Create the manager.
+    manager = vine.Manager(port=0)
     manager.tune("watch-library-logfiles", 1)
-
-    print(f"Manager name: {manager_name}")
     print(f"Listening on port: {manager.port}")
-    print(f"Factory scratch directory: {scratch_dir}")
-    print("\nIn a second terminal, activate the same environment and run:")
-    print(
-        "vine_factory -T local --min-workers=1 --max-workers=1 "
-        "--cores=1 "
-        "--timeout=60 "
-        f"--scratch-dir {scratch_dir} "
-        f"--manager-name {manager_name}"
-    )
 
     # Step 4: Declare the model, labels, and local images as TaskVine inputs.
     model_file = manager.declare_url(MODEL_URL, cache="workflow")
@@ -208,41 +192,48 @@ def main():
         submitted_batches[task_id] = batch_name
 
     print(f"Submitted {len(submitted_batches)} image microbatches.")
-    print("Waiting for workers and the first model load...")
 
-    # Step 6: Collect completed calls in their dynamic completion order.
+    # Step 6: Define one local worker with one core for both microbatches.
+    factory = vine.Factory("local", manager=manager)
+    factory.min_workers = 1
+    factory.max_workers = 1
+    factory.cores = 1
+    factory.timeout = 60
+
+    # Step 7: Start the factory and collect results in completion order.
     results = []
     failures = []
-    while not manager.empty():
-        completed = manager.wait(5)
-        if not completed:
-            continue
+    with factory:
+        while not manager.empty():
+            completed = manager.wait(5)
+            if not completed:
+                continue
 
-        batch_name = submitted_batches[completed.id]
-        if not completed.successful():
-            failures.append((batch_name, completed.result))
-            print(f"FAILED {batch_name}: TaskVine result={completed.result}")
-            continue
-        if isinstance(completed.output, Exception):
-            failures.append((batch_name, repr(completed.output)))
-            print(f"FAILED {batch_name}: {completed.output!r}")
-            continue
+            batch_name = submitted_batches[completed.id]
+            if not completed.successful():
+                failures.append((batch_name, completed.result))
+                print(f"FAILED {batch_name}: TaskVine result={completed.result}")
+                continue
+            if isinstance(completed.output, Exception):
+                failures.append((batch_name, repr(completed.output)))
+                print(f"FAILED {batch_name}: {completed.output!r}")
+                continue
 
-        result = completed.output
-        if result["function_pid"] != result["library_pid"]:
-            raise RuntimeError("FunctionCall did not run in its library process")
+            result = completed.output
+            if result["function_pid"] != result["library_pid"]:
+                raise RuntimeError("FunctionCall did not run in its library process")
 
-        results.append(result)
-        print(
-            f"\nCompleted {batch_name} on {completed.addrport}; "
-            f"model load={result['model_load_id']}"
-        )
-        for prediction in result["predictions"]:
-            best = prediction["predictions"][0]
+            results.append(result)
             print(
-                f"  {prediction['image']:<22} {best['label']:<38} "
-                f"{best['probability']:.1%}"
+                f"\nCompleted {batch_name} on {completed.addrport}; "
+                f"model load={result['model_load_id']}"
             )
+            for prediction in result["predictions"]:
+                best = prediction["predictions"][0]
+                print(
+                    f"  {prediction['image']:<22} {best['label']:<38} "
+                    f"{best['probability']:.1%}"
+                )
 
     if failures:
         raise RuntimeError(f"MobileNet inference failures: {failures}")

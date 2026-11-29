@@ -35,6 +35,7 @@ conda create -y -n tutorial-env \
   python=3.11 \
   pip \
   git \
+  curl \
   jupyterlab \
   ndcctools=7.17.1 \
   floability=0.3.0 \
@@ -104,7 +105,8 @@ to `tutorial-env` to demonstrate dependency-free replay.
 
 During later exercises, Floability may create additional software environments for individual backpacks. Those environments are separate from this tutorial tools environment and may be cached for reuse.
 
-The self-managed exercises use **directly launched TaskVine workers**. A Slurm installation is not required.
+The standalone TaskVine examples start local workers from Python. A Slurm
+installation is not required.
 
 ## You are ready
 

@@ -1,22 +1,13 @@
 #!/usr/bin/env python3
 
-import getpass
-
 import ndcctools.taskvine as vine
 
 
-username = getpass.getuser()
-manager_name = f"taskvine-quickstart-{username}"
-
-manager = vine.Manager(port=0, name=manager_name)
-
-print(f"Manager name: {manager_name}")
+manager = vine.Manager(port=0)
 print(f"Listening on port: {manager.port}")
-print("\nIn a second terminal, run:")
-print(f"vine_worker localhost {manager.port}")
 
 shared_text = manager.declare_url(
-    "https://www.gutenberg.org/cache/epub/2600/pg2600.txt",
+    "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/6/0/2600/2600-0.txt",
     cache="workflow",
 )
 
@@ -29,19 +20,26 @@ for keyword in keywords:
     task.set_cores(1)
     manager.submit(task)
 
-print("Waiting for a worker to connect and complete the tasks...")
+# Define the local worker that will run the submitted tasks.
+factory = vine.Factory("local", manager=manager)
+factory.min_workers = 1
+factory.max_workers = 1
+factory.timeout = 60
+
+print("Starting the local factory...")
 succeeded = 0
 
-while not manager.empty():
-    completed = manager.wait(5)
-    if not completed:
-        continue
+with factory:
+    while not manager.empty():
+        completed = manager.wait(5)
+        if not completed:
+            continue
 
-    if completed.successful():
-        succeeded += 1
-        print(f"Task {completed.id} succeeded: {completed.output.strip()}")
-    else:
-        print(f"Task {completed.id} failed: {completed.result}")
+        if completed.successful():
+            succeeded += 1
+            print(f"Task {completed.id} succeeded: {completed.output.strip()}")
+        else:
+            print(f"Task {completed.id} failed: {completed.result}")
 
 print(f"\nQuickstart complete: {succeeded} of {len(keywords)} tasks succeeded.")
 
