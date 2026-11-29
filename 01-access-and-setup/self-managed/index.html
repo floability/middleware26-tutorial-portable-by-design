@@ -1266,6 +1266,7 @@ cd ~/tutorial
   python=3.11 \
   pip \
   git \
+  curl \
   jupyterlab \
   ndcctools=7.17.1 \
   floability=0.3.0 \
@@ -1314,7 +1315,8 @@ Sciunit, and Floability exercises. The RAG-Lite Sciunit exercise creates a
 separate <code>raglite-sciunit-env</code> for its application dependencies, then returns
 to <code>tutorial-env</code> to demonstrate dependency-free replay.</p>
 <p>During later exercises, Floability may create additional software environments for individual backpacks. Those environments are separate from this tutorial tools environment and may be cached for reuse.</p>
-<p>The self-managed exercises use <strong>directly launched TaskVine workers</strong>. A Slurm installation is not required.</p>
+<p>The standalone TaskVine examples start local workers from Python. A Slurm
+installation is not required.</p>
 <h2 id="you-are-ready">You are ready</h2>
 <p>Continue to <a href="../../02-taskvine/quickstart/"><strong>TaskVine Quickstart</strong></a>.</p>
 

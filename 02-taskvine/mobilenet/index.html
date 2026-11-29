@@ -622,15 +622,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tldr-two-ways-to-run-a-python-function" class="md-nav__link">
+  <a href="#define-the-local-worker" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TL;DR: two ways to run a Python function
+        Define the local worker
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="TL;DR: two ways to run a Python function">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-ways-to-run-a-python-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to run a Python function
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two ways to run a Python function">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1311,15 +1322,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tldr-two-ways-to-run-a-python-function" class="md-nav__link">
+  <a href="#define-the-local-worker" class="md-nav__link">
     <span class="md-ellipsis">
       
-        TL;DR: two ways to run a Python function
+        Define the local worker
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="TL;DR: two ways to run a Python function">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-ways-to-run-a-python-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to run a Python function
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two ways to run a Python function">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1467,54 +1489,43 @@ environment using the command for your setup:</p>
 <p>The example includes a standalone <code>environment.yml</code>, but <code>tutorial-env</code> already contains TaskVine, cloudpickle, ONNX Runtime, NumPy, and Pillow. Confirm those imports:</p>
 <pre><code class="language-bash">python -c &quot;import cloudpickle, numpy, onnxruntime; from PIL import Image; import ndcctools.taskvine; print('MobileNet environment: OK')&quot;
 </code></pre>
-<p>These packages provide Python task transport, CPU inference, tensor preparation, and image loading and resizing.</p>
+<p>These packages provide Python task transport, CPU inference, tensor preparation,
+and image loading and resizing. TaskVine also uses <code>curl</code> to download the
+model and labels.</p>
 <h2 id="2-run-the-ordinary-pythontask-version">2. Run the ordinary PythonTask version</h2>
-<p>In the first terminal, start the manager application:</p>
 <pre><code class="language-bash">python mobilenet-python-task.py
 </code></pre>
-<p>The program prints its manager name and waits for workers.</p>
-<p>Open a second terminal and activate <code>tutorial-env</code> using the command for your setup.</p>
-<p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
-</code></pre>
-<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
-</code></pre>
-<p><strong>Continue with either setup</strong></p>
-<p>Then copy the complete <code>vine_factory</code> command printed by the manager. It will look like:</p>
-<pre><code class="language-bash">vine_factory -T local --min-workers=1 --max-workers=1 \
-  --cores=1 \
-  --timeout=60 \
-  --scratch-dir &quot;$HOME/vine_scratch/&lt;MANAGER_NAME&gt;&quot; \
-  --manager-name &lt;MANAGER_NAME&gt;
-</code></pre>
-<p>Use the complete command printed by the program. It contains the actual
-manager name and a matching run-specific scratch directory. This prevents a
-lingering worker from an earlier run from blocking the next factory while it
-stages its <code>vine_worker</code> executable. The 60-second timeout limits how long an
-idle worker can remain after shutdown. The first run may pause while TaskVine
-retrieves the pinned 13.3 MiB model and ImageNet label file. The one-core worker
-also ensures that the serverless comparison uses one one-core Function Library
-instance.</p>
+<p>The program starts its own local factory. Allow extra time on the first run
+for TaskVine to retrieve the pinned 13.3 MiB model and ImageNet labels.</p>
 <p>The run should finish with:</p>
 <pre><code class="language-text">MobileNet PythonTask batch inference complete.
 Classified 4 images in 2 batches using 2 independent model loads.
 </code></pre>
 <p>The two load IDs show that each ordinary PythonTask initialized its own ONNX
-session. Return to the factory terminal and press <code>Ctrl-C</code>.</p>
+session. The program stops the factory when it finishes collecting results.</p>
 <h2 id="3-run-the-serverless-version">3. Run the serverless version</h2>
-<p>In the first terminal, start a fresh manager:</p>
+<p>After the first run completes, run the serverless version in the same terminal:</p>
 <pre><code class="language-bash">python mobilenet-serverless.py
 </code></pre>
-<p>In the second terminal, run the new <code>vine_factory</code> command printed by this
-manager. Use the new manager name rather than the name from the previous run.</p>
 <p>A successful run ends with:</p>
 <pre><code class="language-text">MobileNet serverless batch inference complete.
 Classified 4 images in 2 batches using 1 shared model load.
 </code></pre>
 <p>Both results should print the same model-load ID, demonstrating that the
-Function Calls reused persistent state. Stop the factory with <code>Ctrl-C</code>.</p>
-<h2 id="tldr-two-ways-to-run-a-python-function">TL;DR: two ways to run a Python function</h2>
+Function Calls reused persistent state.</p>
+<h2 id="define-the-local-worker">Define the local worker</h2>
+<p>Both programs submit their microbatches, then configure a local factory to run
+one worker with one core.</p>
+<pre><code class="language-python">factory = vine.Factory(&quot;local&quot;, manager=manager)
+factory.min_workers = 1
+factory.max_workers = 1
+factory.cores = 1
+factory.timeout = 60
+</code></pre>
+<p>The one-core worker can host one one-core Function Library instance, so both
+Function Calls can reuse that instance. Each program starts the factory with
+<code>with factory:</code> around its result loop and stops it when the block ends.</p>
+<h2 id="two-ways-to-run-a-python-function">Two ways to run a Python function</h2>
 <p>Both programs divide the same four images into two microbatches and run the
 same classification operation. They differ in what TaskVine starts for each
 operation and where the MobileNet model is loaded.</p>
@@ -1641,11 +1652,12 @@ visible proof that the initializer ran once and both microbatches reused its
 state.</p>
 <p>The manager collects each returned Python value through the normal TaskVine
 wait loop:</p>
-<pre><code class="language-python">while not manager.empty():
-    completed = manager.wait(5)
-    if completed:
-        result = completed.output
-        print(result[&quot;model_load_id&quot;])
+<pre><code class="language-python">with factory:
+    while not manager.empty():
+        completed = manager.wait(5)
+        if completed and completed.successful():
+            result = completed.output
+            print(result[&quot;model_load_id&quot;])
 </code></pre>
 <table>
 <thead>

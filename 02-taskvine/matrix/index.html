@@ -583,10 +583,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-start-the-manager-application" class="md-nav__link">
+  <a href="#3-run-the-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Start the manager application
+        3. Run the example
       
     </span>
   </a>
@@ -594,10 +594,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-start-a-local-taskvine-factory" class="md-nav__link">
+  <a href="#4-inspect-the-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Start a local TaskVine factory
+        4. Inspect the results
       
     </span>
   </a>
@@ -605,26 +605,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-inspect-the-results" class="md-nav__link">
+  <a href="#5-connect-the-code-to-the-execution-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Inspect the results
+        5. Connect the code to the execution model
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-connect-the-code-to-the-execution-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Connect the code to the execution model
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Connect the code to the execution model">
+    <nav class="md-nav" aria-label="5. Connect the code to the execution model">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -639,10 +628,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#create-a-named-manager-and-factory-scratch-directory" class="md-nav__link">
+  <a href="#create-the-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a named manager and factory scratch directory
+        Create the manager
       
     </span>
   </a>
@@ -672,10 +661,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#collect-returned-python-values" class="md-nav__link">
+  <a href="#define-the-local-workers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collect returned Python values
+        Define the local workers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-factory-and-collect-returned-python-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the factory and collect returned Python values
       
     </span>
   </a>
@@ -1316,10 +1316,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-start-the-manager-application" class="md-nav__link">
+  <a href="#3-run-the-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Start the manager application
+        3. Run the example
       
     </span>
   </a>
@@ -1327,10 +1327,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-start-a-local-taskvine-factory" class="md-nav__link">
+  <a href="#4-inspect-the-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Start a local TaskVine factory
+        4. Inspect the results
       
     </span>
   </a>
@@ -1338,26 +1338,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-inspect-the-results" class="md-nav__link">
+  <a href="#5-connect-the-code-to-the-execution-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Inspect the results
+        5. Connect the code to the execution model
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-connect-the-code-to-the-execution-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Connect the code to the execution model
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Connect the code to the execution model">
+    <nav class="md-nav" aria-label="5. Connect the code to the execution model">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1372,10 +1361,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#create-a-named-manager-and-factory-scratch-directory" class="md-nav__link">
+  <a href="#create-the-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a named manager and factory scratch directory
+        Create the manager
       
     </span>
   </a>
@@ -1405,10 +1394,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#collect-returned-python-values" class="md-nav__link">
+  <a href="#define-the-local-workers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collect returned Python values
+        Define the local workers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-factory-and-collect-returned-python-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the factory and collect returned Python values
       
     </span>
   </a>
@@ -1545,110 +1545,18 @@ contains these packages:</p>
 <p>A PythonTask serializes Python code and values; it does not automatically
 install imported third-party libraries. Because <code>multiply_matrix_files</code>
 imports NumPy, NumPy must be available in the worker's Python environment.
-Starting both the manager and <code>vine_factory</code> from <code>tutorial-env</code> gives them the
-same dependencies.</p>
+The Python program starts the local factory and its workers from the active
+<code>tutorial-env</code>, so they use the same dependencies.</p>
 <p>Confirm the important imports:</p>
 <pre><code class="language-bash">python -c &quot;import cloudpickle, numpy; import ndcctools.taskvine; print('PythonTask environment: OK')&quot;
 </code></pre>
-<h2 id="3-start-the-manager-application">3. Start the manager application</h2>
-<p>In the first terminal, run:</p>
+<h2 id="3-run-the-example">3. Run the example</h2>
+<p>In your current terminal, run:</p>
 <pre><code class="language-bash">python matrix-files.py
 </code></pre>
-<p>The program creates a manager with a unique project name, submits two tasks,
-prints the manager's selected port, and waits:</p>
-<pre><code class="language-text">Manager name: &lt;MANAGER_NAME&gt;
-Listening on port: &lt;PORT&gt;
-Factory scratch directory: &lt;SCRATCH_DIRECTORY&gt;
-
-In a second terminal, activate this environment and run:
-vine_factory ... --scratch-dir &lt;SCRATCH_DIRECTORY&gt; --manager-name &lt;MANAGER_NAME&gt;
-
-Submitted two file-based PythonTasks. Waiting for the factory worker...
-</code></pre>
-<p>Leave the manager running.</p>
-<h2 id="4-start-a-local-taskvine-factory">4. Start a local TaskVine factory</h2>
-<p>Open a second terminal on the same tutorial server or self-managed Linux
-system.</p>
-<p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<p>Connect to your assigned server if necessary, then activate the shared
-tutorial environment:</p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
-</code></pre>
-<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<p>Activate the tutorial environment:</p>
-<pre><code class="language-bash">conda activate tutorial-env
-</code></pre>
-<p><strong>Continue with either setup</strong></p>
-<p>Copy the complete <code>vine_factory</code> command printed by the manager and run it in
-the second terminal. It will look like:</p>
-<pre><code class="language-bash">vine_factory -T local --min-workers=1 --max-workers=2 \
-  --timeout=60 \
-  --scratch-dir &quot;$HOME/vine_scratch/&lt;MANAGER_NAME&gt;&quot; \
-  --manager-name &lt;MANAGER_NAME&gt;
-</code></pre>
-<p>Use the complete command printed by the program. It contains the actual
-manager name and the matching absolute scratch-directory path.</p>
-<div class="admonition note">
-<p class="admonition-title">AWS address warning</p>
-<p>On the live tutorial server, a worker may briefly report that the public
-manager address is not one of the machine's local interfaces. If the
-worker then connects through a private <code>172.31.x.x</code> address and tasks
-begin completing, the warning is harmless. If tasks remain waiting, ask
-an instructor for help.</p>
-</div>
-<p>The options have distinct purposes:</p>
-<table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>-T local</code></td>
-<td>Launch workers as local processes instead of submitting them to an HPC batch system.</td>
-</tr>
-<tr>
-<td><code>--manager-name</code></td>
-<td>Find the named manager through the TaskVine catalog.</td>
-</tr>
-<tr>
-<td><code>--min-workers=1</code></td>
-<td>Maintain at least one worker while the manager is active.</td>
-</tr>
-<tr>
-<td><code>--max-workers=2</code></td>
-<td>Allow the factory to scale up to two workers when tasks are waiting.</td>
-</tr>
-<tr>
-<td><code>--timeout=60</code></td>
-<td>Stop a worker after 60 seconds without a manager connection or work.</td>
-</tr>
-<tr>
-<td><code>--scratch-dir</code></td>
-<td>Keep this run's factory files and worker executable separate from other runs.</td>
-</tr>
-</tbody>
-</table>
-<p>Unlike the direct worker command used by the quickstart, the factory uses the
-project name to discover the manager and maintains the requested worker
-population. Catalog discovery requires internet access.</p>
-<p>By default, <code>vine_factory</code> uses one shared factory scratch directory per user.
-A worker that remains briefly after <code>Ctrl-C</code> can keep files in that directory
-busy. This example instead uses <code>$HOME/vine_scratch/&lt;MANAGER_NAME&gt;</code>. The
-manager name includes the username and process ID, so every run receives a new
-factory scratch directory and does not overwrite another run's <code>vine_worker</code>
-executable. The 60-second worker timeout also limits how long a worker can
-remain after the manager or factory has stopped.</p>
-<p>This tutorial deliberately leaves worker cores, memory, and disk unspecified.
-For other applications and HPC batch systems, the factory can select a
-different batch type, request worker resources, read a configuration file, and
-manage a larger worker range. See the official
-<a href="https://cctools.readthedocs.io/en/stable/taskvine/#managing-workers-with-the-taskvine-factory">TaskVine factory overview</a>
-and <a href="https://cctools.readthedocs.io/en/stable/man_pages/vine_factory/"><code>vine_factory</code> command reference</a>.</p>
-<h2 id="5-inspect-the-results">5. Inspect the results</h2>
-<p>Return to the manager terminal. The two tasks may finish in either order.</p>
+<p>The program starts the manager and launches local workers through a TaskVine
+factory. The two tasks may finish in either order.</p>
+<h2 id="4-inspect-the-results">4. Inspect the results</h2>
 <p>You should finish with output similar to:</p>
 <pre><code class="language-text">Completed A x B on &lt;WORKER_ADDRESS&gt;: [[19.0, 22.0], [43.0, 50.0]]
 Completed C x D on &lt;WORKER_ADDRESS&gt;: [[6.0, 2.0], [8.0, 4.0]]
@@ -1660,10 +1568,9 @@ Outputs: outputs/result-ab.csv and outputs/result-cd.csv
 <pre><code class="language-bash">cat outputs/result-ab.csv
 cat outputs/result-cd.csv
 </code></pre>
-<p>After the manager completes, return to the factory terminal and press
-<code>Ctrl-C</code>. The factory is a long-running worker-management process and does not
-exit merely because one manager run has finished.</p>
-<h2 id="6-connect-the-code-to-the-execution-model">6. Connect the code to the execution model</h2>
+<p>The Python program stops the factory when it has collected the results. If you
+need to interrupt the exercise, press <code>Ctrl+C</code> in the same terminal.</p>
+<h2 id="5-connect-the-code-to-the-execution-model">5. Connect the code to the execution model</h2>
 <p>The full program is <code>matrix-files.py</code>. The sections below isolate the important
 TaskVine concepts.</p>
 <h3 id="define-the-worker-function">Define the worker function</h3>
@@ -1680,18 +1587,10 @@ TaskVine concepts.</p>
 inputs, multiplying them, writing the output, and returning the result. NumPy
 is an external dependency, so it must be available in the environment used by
 the manager and workers.</p>
-<h3 id="create-a-named-manager-and-factory-scratch-directory">Create a named manager and factory scratch directory</h3>
-<pre><code class="language-python">manager_name = f&quot;taskvine-matrix-files-{getpass.getuser()}-{os.getpid()}&quot;
-scratch_dir = Path.home() / &quot;vine_scratch&quot; / manager_name
-scratch_dir.mkdir(parents=True, exist_ok=True)
-manager = vine.Manager(port=0, name=manager_name)
+<h3 id="create-the-manager">Create the manager</h3>
+<pre><code class="language-python">manager = vine.Manager(port=0)
 </code></pre>
-<p>Port <code>0</code> selects an available port. The project name is advertised through the
-TaskVine catalog, allowing <code>vine_factory --manager-name</code> to discover the
-manager without copying its hostname and port.</p>
-<p>The username distinguishes participants, while the process ID gives every run
-a fresh name. The same manager name also gives the factory an isolated scratch
-directory under the participant's home directory.</p>
+<p>Port <code>0</code> selects an available port.</p>
 <h3 id="declare-manager-side-files">Declare manager-side files</h3>
 <pre><code class="language-python">matrix_a = manager.declare_file(str(DATA_DIR / &quot;matrix-a.csv&quot;))
 matrix_b = manager.declare_file(str(DATA_DIR / &quot;matrix-b.csv&quot;))
@@ -1721,17 +1620,28 @@ function.</p>
 <code>multiply_matrix_files</code>, retrieves <code>result.csv</code>, and materializes it as
 <code>outputs/result-ab.csv</code> on the manager side. The returned matrix remains
 available separately as the PythonTask's <code>completed.output</code> value.</p>
-<h3 id="collect-returned-python-values">Collect returned Python values</h3>
-<pre><code class="language-python">while not manager.empty():
-    completed = manager.wait(5)
-    if not completed:
-        continue
-
-    result = completed.output
+<h3 id="define-the-local-workers">Define the local workers</h3>
+<p>After submitting the tasks, configure the workers that will run them.</p>
+<pre><code class="language-python">factory = vine.Factory(&quot;local&quot;, manager=manager)
+factory.min_workers = 1
+factory.max_workers = 2
+factory.timeout = 60
 </code></pre>
-<p><code>wait(5)</code> returns a completed task or returns nothing after five seconds. The
-application continues waiting while submitted tasks remain. Results may arrive
-in either order.</p>
+<p>The factory connects to the manager on the same machine. These settings tell
+it to maintain one or two workers with a 60-second worker idle timeout.</p>
+<h3 id="run-the-factory-and-collect-returned-python-values">Run the factory and collect returned Python values</h3>
+<pre><code class="language-python">with factory:
+    while not manager.empty():
+        completed = manager.wait(5)
+        if not completed:
+            continue
+
+        result = completed.output
+</code></pre>
+<p>Entering the <code>with factory:</code> block starts the factory. Inside the block,
+<code>wait(5)</code> returns a completed task or returns nothing after five seconds. The
+application continues waiting while submitted tasks remain. Leaving the block
+stops the factory, including when a task raises an error.</p>
 <p>Unlike the quickstart's command task, <code>completed.output</code> is not captured
 command-line text. For a PythonTask, it is the value returned by
 <code>multiply_matrix_files</code>.</p>

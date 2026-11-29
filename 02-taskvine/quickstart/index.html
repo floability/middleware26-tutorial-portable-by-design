@@ -544,10 +544,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-start-the-manager" class="md-nav__link">
+  <a href="#2-run-the-quickstart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Start the manager
+        2. Run the quickstart
       
     </span>
   </a>
@@ -555,57 +555,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-open-a-second-terminal" class="md-nav__link">
+  <a href="#3-connect-the-code-to-the-execution-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Open a second terminal
+        3. Connect the code to the execution model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Connect the code to the execution model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#define-the-local-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Define the local worker
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#4-start-the-worker-directly" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#start-the-factory-and-collect-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Start the worker directly
+        Start the factory and collect results
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#5-confirm-success" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Confirm success
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-connect-the-code-to-the-execution-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Connect the code to the execution model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#reset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reset
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1244,10 +1228,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-start-the-manager" class="md-nav__link">
+  <a href="#2-run-the-quickstart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Start the manager
+        2. Run the quickstart
       
     </span>
   </a>
@@ -1255,57 +1239,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-open-a-second-terminal" class="md-nav__link">
+  <a href="#3-connect-the-code-to-the-execution-model" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Open a second terminal
+        3. Connect the code to the execution model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Connect the code to the execution model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#define-the-local-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Define the local worker
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#4-start-the-worker-directly" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#start-the-factory-and-collect-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Start the worker directly
+        Start the factory and collect results
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#5-confirm-success" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Confirm success
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-connect-the-code-to-the-execution-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Connect the code to the execution model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#reset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reset
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1352,8 +1320,11 @@
 
 
 <h1 id="taskvine-quickstart">TaskVine Quickstart</h1>
-<p>In this exercise, you will start a TaskVine manager, observe it waiting for execution resources, and connect one local worker from a second terminal.</p>
-<p>The prepared program submits five word-count tasks. Each task runs the Linux tools <code>grep</code> and <code>wc</code> to search for a different word in the same copy of <em>War and Peace</em>.</p>
+<p>In this exercise, one Python program starts a TaskVine manager, submits five tasks, and starts a local worker through a TaskVine factory.</p>
+<p>The prepared program submits five word-count tasks. Each task runs the Linux
+tools <code>grep</code> and <code>wc</code> to search for a different word in the same copy of
+<em>War and Peace</em>. TaskVine uses <code>curl</code> to retrieve the text from a
+<a href="https://onlinebooks.library.upenn.edu/webbin/gutbook/lookup?num=2600">Project Gutenberg mirror</a>.</p>
 <p>This quickstart uses <code>vine.Task</code>, TaskVine's standard command-task interface. A standard task describes a Unix command line. The later matrix exercises use <code>vine.PythonTask</code> to execute Python functions instead.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Complete <a href="../../01-access-and-setup/">Access and Setup</a> before starting. Both setup routes place the repository at <code>~/tutorial</code>.</p>
@@ -1378,49 +1349,17 @@ ls
 </code></pre>
 <p>After a previous run, you may also see generated directories such as
 <code>vine-run-info</code>. This is normal.</p>
-<h2 id="2-start-the-manager">2. Start the manager</h2>
-<p>In your current terminal, run:</p>
+<h2 id="2-run-the-quickstart">2. Run the quickstart</h2>
 <pre><code class="language-bash">python taskvine-quickstart.py
 </code></pre>
-<p>The program prints a manager name containing your username, selects an available port, submits five tasks, and waits:</p>
-<pre><code class="language-text">Manager name: taskvine-quickstart-&lt;USERNAME&gt;
-Listening on port: &lt;PORT&gt;
-
-In a second terminal, run:
-vine_worker ... localhost &lt;PORT&gt;
-
-Submitting tasks...
-Waiting for a worker to connect and complete the tasks...
-</code></pre>
-<p>Nothing is wrong when the program waits here. The manager has work to perform but does not yet have a worker.</p>
-<p>Leave this terminal running.</p>
-<h2 id="3-open-a-second-terminal">3. Open a second terminal</h2>
-<p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<p>Open another terminal on your computer and connect to the same tutorial server. Replace the highlighted placeholders with the username and server printed on your credential card:</p>
-<pre><code class="language-bash">ssh &lt;USERNAME&gt;@&lt;SERVER&gt;
-</code></pre>
-<p>After logging in, activate the shared tutorial tools:</p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
-</code></pre>
-<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<p>Open another terminal on the same Linux system and activate the tutorial environment:</p>
-<pre><code class="language-bash">conda activate tutorial-env
-</code></pre>
-<p><strong>Continue with either setup</strong></p>
-<h2 id="4-start-the-worker-directly">4. Start the worker directly</h2>
-<p>Return briefly to the manager terminal and copy the complete <code>vine_worker</code> command it printed. Run that command in the second terminal.</p>
-<p>It will look similar to:</p>
-<pre><code class="language-bash">vine_worker localhost &lt;PORT&gt;
-</code></pre>
-<p>Use the actual port printed by your manager instead of <code>&lt;PORT&gt;</code>. Live participants should run this command on the tutorial server, not on their laptop.</p>
-<p>The worker connects directly to the manager and begins requesting tasks. This is the only primary tutorial example that starts a worker directly; later exercises use <code>vine_factory</code> to discover a named manager and maintain workers for it.</p>
-<h2 id="5-confirm-success">5. Confirm success</h2>
-<p>Return to the manager terminal. The five tasks may finish in a different order from the order in which they were submitted.</p>
+<p>The program prints the manager's port, submits five tasks, and starts the local
+factory. The tasks may finish in a different order from the order in which they
+were submitted.</p>
 <p>You should finish with:</p>
 <pre><code class="language-text">Quickstart complete: 5 of 5 tasks succeeded.
 </code></pre>
 <p>The manager declared one remote file, attached it to five tasks, and captured the standard output from each Linux command.</p>
-<h2 id="6-connect-the-code-to-the-execution-model">6. Connect the code to the execution model</h2>
+<h2 id="3-connect-the-code-to-the-execution-model">3. Connect the code to the execution model</h2>
 <p>The essential task definition is:</p>
 <pre><code class="language-python">task = vine.Task(f&quot;grep -i {keyword} warandpeace.txt | wc&quot;)
 task.add_input(shared_text, &quot;warandpeace.txt&quot;)
@@ -1428,24 +1367,36 @@ task.set_cores(1)
 manager.submit(task)
 </code></pre>
 <p><code>vine.Task</code> receives a command line. When a worker runs this task, TaskVine creates a private sandbox, makes the declared input available as <code>warandpeace.txt</code>, and executes the <code>grep</code> and <code>wc</code> pipeline there.</p>
-<p>The command writes its result to standard output, so the manager retrieves it through:</p>
-<pre><code class="language-python">completed.output
+<h3 id="define-the-local-worker">Define the local worker</h3>
+<p>After submitting the tasks, the program configures the factory to maintain one
+local worker.</p>
+<pre><code class="language-python">factory = vine.Factory(&quot;local&quot;, manager=manager)
+factory.min_workers = 1
+factory.max_workers = 1
+factory.timeout = 60
 </code></pre>
-<p>This model is useful for existing Linux commands, shell scripts, compiled programs, and other command-line applications.</p>
-<h2 id="reset">Reset</h2>
-<p>The manager exits after all five tasks finish. Return to the worker terminal and press <code>Ctrl-C</code> to stop the worker.</p>
-<p>If the exercise is interrupted, press <code>Ctrl-C</code> once in each terminal. Restart the manager and use the newly printed worker command because its port may change.</p>
+<h3 id="start-the-factory-and-collect-results">Start the factory and collect results</h3>
+<pre><code class="language-python">with factory:
+    while not manager.empty():
+        completed = manager.wait(5)
+        if completed and completed.successful():
+            print(completed.output)
+</code></pre>
+<p>Entering <code>with factory:</code> starts the factory. The manager captures each
+command's standard output as <code>completed.output</code>. The factory stops when the
+program leaves the block. To interrupt the exercise, press <code>Ctrl+C</code> in the
+terminal where you ran the program.</p>
 <h2 id="what-you-have-learned">What you have learned</h2>
 <ul>
 <li>A TaskVine manager defines and coordinates work.</li>
-<li>A worker supplies execution resources.</li>
+<li>A worker supplies execution resources. The local factory starts and manages that worker.</li>
 <li><code>vine.Task</code> describes a Unix command line.</li>
 <li>Declared files are mapped into private task sandboxes.</li>
 <li>Task results may complete in a different order from submission.</li>
 </ul>
 <h2 id="taskvine-hands-on-navigation">TaskVine hands-on navigation</h2>
 <ul>
-<li>Return to the <a href="../">TaskVine overview and exercises</a>.</li>
+<li>See how to <a href="../#run-the-factory-separately">run a factory in a separate terminal</a>.</li>
 <li>Continue to <a href="../matrix/">Matrix Multiplication with TaskVine</a>.</li>
 <li>Preview <a href="../mobilenet/">MobileNet Batch Inference</a>.</li>
 </ul>
