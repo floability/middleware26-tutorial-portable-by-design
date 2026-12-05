@@ -639,10 +639,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#declare-manager-side-files" class="md-nav__link">
+  <a href="#declare-inputs-intermediate-files-and-the-final-output" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Declare manager-side files
+        Declare inputs, intermediate files, and the final output
       
     </span>
   </a>
@@ -665,6 +665,17 @@
     <span class="md-ellipsis">
       
         Attach files using sandbox names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-tasks-through-their-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect tasks through their files
       
     </span>
   </a>
@@ -1372,10 +1383,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#declare-manager-side-files" class="md-nav__link">
+  <a href="#declare-inputs-intermediate-files-and-the-final-output" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Declare manager-side files
+        Declare inputs, intermediate files, and the final output
       
     </span>
   </a>
@@ -1398,6 +1409,17 @@
     <span class="md-ellipsis">
       
         Attach files using sandbox names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connect-tasks-through-their-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect tasks through their files
       
     </span>
   </a>
@@ -1477,9 +1499,9 @@
 <p>The quickstart used <code>vine.Task</code> to execute a Linux command. This exercise
 introduces <code>vine.PythonTask</code>, which executes a Python function with Python
 arguments and returns the function's value as <code>task.output</code>.</p>
-<p>The application multiplies two pairs of matrices stored as CSV files. Each
-PythonTask reads declared input files from its worker sandbox and writes a
-declared output file for TaskVine to return.</p>
+<p>The first two PythonTasks multiply pairs of matrices stored as CSV files. A
+third task multiplies their results to compute <code>(A × B) × (C × D)</code>. Each
+task reads declared inputs in its worker sandbox and writes a CSV result.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Complete <a href="../../01-access-and-setup/">Access and Setup</a> before starting.
 Both setup routes place the repository at <code>~/tutorial</code> and provide the matrix
@@ -1547,18 +1569,19 @@ The Python program starts the local factory and its workers from the active
 <pre><code class="language-bash">python matrix-files.py
 </code></pre>
 <p>The program starts the manager and launches local workers through a TaskVine
-factory. The two tasks may finish in either order.</p>
+factory. It submits all three tasks up front. The first two can run in
+parallel, and TaskVine schedules the third once both input CSVs are available.</p>
 <h2 id="4-inspect-the-results">4. Inspect the results</h2>
 <p>You should finish with output similar to:</p>
 <pre><code class="language-text">Completed A x B on &lt;WORKER_ADDRESS&gt;: [[19.0, 22.0], [43.0, 50.0]]
 Completed C x D on &lt;WORKER_ADDRESS&gt;: [[6.0, 2.0], [8.0, 4.0]]
+Completed (A x B) x (C x D) on &lt;WORKER_ADDRESS&gt;: [[290.0, 126.0], [658.0, 286.0]]
 
 File-based PythonTask matrix multiplication complete.
-Outputs: outputs/result-ab.csv and outputs/result-cd.csv
+Output: outputs/result-abcd.csv
 </code></pre>
-<p>Inspect the returned files:</p>
-<pre><code class="language-bash">cat outputs/result-ab.csv
-cat outputs/result-cd.csv
+<p>Inspect the final CSV:</p>
+<pre><code class="language-bash">cat outputs/result-abcd.csv
 </code></pre>
 <p>The Python program stops the factory when it has collected the results. If you
 need to interrupt the exercise, press <code>Ctrl+C</code> in the same terminal.</p>
@@ -1583,14 +1606,17 @@ the manager and workers.</p>
 <pre><code class="language-python">manager = vine.Manager(port=0)
 </code></pre>
 <p>Port <code>0</code> selects an available port.</p>
-<h3 id="declare-manager-side-files">Declare manager-side files</h3>
+<h3 id="declare-inputs-intermediate-files-and-the-final-output">Declare inputs, intermediate files, and the final output</h3>
 <pre><code class="language-python">matrix_a = manager.declare_file(str(DATA_DIR / &quot;matrix-a.csv&quot;))
 matrix_b = manager.declare_file(str(DATA_DIR / &quot;matrix-b.csv&quot;))
-result_ab = manager.declare_file(str(OUTPUT_DIR / &quot;result-ab.csv&quot;))
+result_ab = manager.declare_temp()
+result_cd = manager.declare_temp()
+result_abcd = manager.declare_file(str(OUTPUT_DIR / &quot;result-abcd.csv&quot;))
 </code></pre>
-<p>Files are declared before tasks consume or produce them. The input declarations
-identify existing manager-side files. The output declaration identifies where
-TaskVine should materialize a returned file.</p>
+<p>The input declarations identify existing files on the manager. The
+<code>declare_temp()</code> calls create file handles for the first two products.
+TaskVine keeps those CSVs on workers and makes them available to the final
+task. It saves the final CSV at <code>outputs/result-abcd.csv</code>.</p>
 <h3 id="define-the-local-workers">Define the local workers</h3>
 <pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, min_workers=1, max_workers=2, timeout=60)
 </code></pre>
@@ -1614,22 +1640,32 @@ manager.submit(task_ab)
 <p>Every task executes in a private worker sandbox. The remote names passed to
 <code>add_input</code> and <code>add_output</code> must match the filenames used by the Python
 function.</p>
-<p>TaskVine transfers the two inputs into the sandbox, executes
-<code>multiply_matrix_files</code>, retrieves <code>result.csv</code>, and materializes it as
-<code>outputs/result-ab.csv</code> on the manager side. The returned matrix remains
-available separately as the PythonTask's <code>completed.output</code> value.</p>
-<h3 id="collect-returned-python-values">Collect returned Python values</h3>
-<pre><code class="language-python">with factory:
-    # Submit both matrix tasks here.
-    for completed in manager.as_completed(pbar=True):
-        if completed.successful():
-            result = completed.output
+<p>TaskVine stages the two inputs and runs <code>multiply_matrix_files</code> in the
+sandbox. The resulting CSV becomes the temporary file <code>result_ab</code>. The
+function also returns the matrix values separately as <code>completed.output</code>.</p>
+<h3 id="connect-tasks-through-their-files">Connect tasks through their files</h3>
+<pre><code class="language-python">task_abcd = vine.PythonTask(
+    multiply_matrix_files,
+    &quot;result-ab.csv&quot;,
+    &quot;result-cd.csv&quot;,
+    &quot;result.csv&quot;,
+)
+task_abcd.add_input(result_ab, &quot;result-ab.csv&quot;)
+task_abcd.add_input(result_cd, &quot;result-cd.csv&quot;)
+task_abcd.add_output(result_abcd, &quot;result.csv&quot;)
+task_abcd.set_cores(1)
+manager.submit(task_abcd)
 </code></pre>
-<p>Entering <code>with factory:</code> starts the factory. The
-<code>as_completed(pbar=True)</code> iterator shows progress and yields tasks in the
-order they finish. Leaving the block stops the factory.</p>
-<p>Unlike the quickstart's command task, <code>completed.output</code> is not captured
-command-line text. For a PythonTask, it is the value returned by
+<p>The final task uses the same <code>result_ab</code> and <code>result_cd</code> file objects that
+the first two tasks declare as outputs. These two file dependencies form a
+directed acyclic graph (DAG). TaskVine uses the graph to decide when the final
+task can run.</p>
+<h3 id="collect-returned-python-values">Collect returned Python values</h3>
+<p>After submitting all three tasks, the program uses one
+<code>manager.as_completed(pbar=True)</code> loop to show progress and check each result.
+Leaving the <code>with factory:</code> block stops the factory.</p>
+<p>The Quickstart reads captured command output from <code>task.output</code>. In this
+PythonTask example, <code>completed.output</code> contains the value returned by
 <code>multiply_matrix_files</code>.</p>
 <h2 id="task-versus-pythontask">Task versus PythonTask</h2>
 <table>
@@ -1645,7 +1681,7 @@ command-line text. For a PythonTask, it is the value returned by
 <td>Executes a Python function</td>
 </tr>
 <tr>
-<td>Quickstart runs <code>grep</code> and <code>wc</code></td>
+<td>Quickstart runs <code>sleep</code> and <code>echo</code></td>
 <td>Matrix example runs <code>multiply_matrix_files</code></td>
 </tr>
 <tr>

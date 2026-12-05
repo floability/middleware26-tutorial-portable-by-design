@@ -1320,11 +1320,9 @@
 
 
 <h1 id="taskvine-quickstart">TaskVine Quickstart</h1>
-<p>In this exercise, one Python program starts a TaskVine manager, submits five tasks, and starts a local worker through a TaskVine factory.</p>
-<p>The prepared program submits five word-count tasks. Each task runs the Linux
-tools <code>grep</code> and <code>wc</code> to search for a different word in the same copy of
-<em>War and Peace</em>. TaskVine uses <code>curl</code> to retrieve the text from a
-<a href="https://onlinebooks.library.upenn.edu/webbin/gutbook/lookup?num=2600">Project Gutenberg mirror</a>.</p>
+<p>One Python program starts a TaskVine manager and a local worker through a
+TaskVine factory. By default, it submits 50 tasks. Each task sleeps for one
+second and prints <code>Hello TaskVine</code>, its sequence number, and the current time.</p>
 <p>This quickstart uses <code>vine.Task</code>, TaskVine's standard command-task interface. A standard task describes a Unix command line. The later matrix exercises use <code>vine.PythonTask</code> to execute Python functions instead.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Complete <a href="../../01-access-and-setup/">Access and Setup</a> before starting. Both setup routes place the repository at <code>~/tutorial</code>.</p>
@@ -1353,40 +1351,42 @@ ls
 <pre><code class="language-bash">python taskvine-quickstart.py
 </code></pre>
 <p>The program prints the manager's port, starts the local factory, and submits
-five tasks. A progress bar tracks completion as results arrive.</p>
-<p>You should finish with:</p>
-<pre><code class="language-text">Quickstart complete: 5 of 5 tasks succeeded.
+50 tasks. A progress bar tracks completion as results arrive. The program
+prints each task's result and ends with the following line when all tasks succeed.</p>
+<pre><code class="language-text">All tasks complete: 50 of 50 successful.
 </code></pre>
-<p>The manager declared one remote file, attached it to five tasks, and captured the standard output from each Linux command.</p>
+<p>Pass a task count to try a shorter run.</p>
+<pre><code class="language-bash">python taskvine-quickstart.py 5
+</code></pre>
 <h2 id="3-connect-the-code-to-the-execution-model">3. Connect the code to the execution model</h2>
 <h3 id="define-the-local-worker">Define the local worker</h3>
-<pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, workers=1, timeout=60)
+<pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, workers=1)
 </code></pre>
 <p><code>workers=1</code> sets both the minimum and maximum worker count to one.</p>
 <h3 id="submit-tasks-and-collect-results">Submit tasks and collect results</h3>
 <pre><code class="language-python">with factory:
-    for keyword in keywords:
-        task = vine.Task(f&quot;grep -i {keyword} warandpeace.txt | wc&quot;)
-        task.add_input(shared_text, &quot;warandpeace.txt&quot;)
+    for value in range(0, ntasks):
+        task = vine.Task(f&quot;sleep 1; echo Hello TaskVine {value} at $(date +%T)&quot;)
         task.set_cores(1)
         manager.submit(task)
 
-    for completed in manager.as_completed(pbar=True):
-        if completed.successful():
-            print(completed.output)
+    for task in manager.as_completed(pbar=True):
+        output = (task.output or &quot;&quot;).rstrip(&quot;\n&quot;)
+        if task.successful():
+            print(f&quot;Task {task.id} success output: {output}&quot;)
 </code></pre>
-<p>Entering <code>with factory:</code> starts the worker factory. Each task runs the <code>grep</code>
-and <code>wc</code> pipeline in its own sandbox using the shared text. The
+<p>Entering <code>with factory:</code> starts the worker factory. Each task requests one
+core and runs the shell command in its own sandbox. The
 <code>as_completed(pbar=True)</code> iterator displays progress and yields tasks in
 completion order. The manager captures each command’s standard output as
-<code>completed.output</code>. Leaving the block stops the factory. Press <code>Ctrl+C</code> in the
+<code>task.output</code>. Leaving the block stops the factory. Press <code>Ctrl+C</code> in the
 same terminal to interrupt the exercise.</p>
 <h2 id="what-you-have-learned">What you have learned</h2>
 <ul>
 <li>A TaskVine manager defines and coordinates work.</li>
 <li>A worker supplies execution resources. The local factory starts and manages that worker.</li>
 <li><code>vine.Task</code> describes a Unix command line.</li>
-<li>Declared files are mapped into private task sandboxes.</li>
+<li>Workers run each command in a private task sandbox.</li>
 <li>Task results may complete in a different order from submission.</li>
 </ul>
 <h2 id="taskvine-hands-on-navigation">TaskVine hands-on navigation</h2>
