@@ -26,36 +26,13 @@ The repository contains the tutorial instructions, scripts, and examples. Run th
 
 ## 2. Create the tutorial environment
 
-Run:
+From the repository root, create `tutorial-env` using `environment.yml`. It
+includes TaskVine 7.17.7, Floability, and the exercise dependencies. Activate
+the environment before installing Sciunit with pip.
 
 ```bash
-conda create -y -n tutorial-env \
-  -c conda-forge \
-  --strict-channel-priority \
-  python=3.11 \
-  pip \
-  git \
-  curl \
-  jupyterlab \
-  ndcctools=7.17.1 \
-  floability=0.3.0 \
-  cloudpickle=3.1.2 \
-  numpy=2.4.3 \
-  pandas \
-  matplotlib \
-  onnxruntime=1.28.0 \
-  pillow=12.1.1
-```
-
-Activate it:
-
-```bash
+conda env create --file environment.yml
 conda activate tutorial-env
-```
-
-Install Sciunit inside the active environment:
-
-```bash
 python -m pip install --upgrade sciunit2
 ```
 

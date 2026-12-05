@@ -55,19 +55,8 @@ After a previous run, you may also see generated directories such as
 
 ## 2. Check the matrix dependencies
 
-The example includes a standalone `environment.yml`. You do not need to create
-another environment during this tutorial because `tutorial-env` already
-contains these packages:
-
-```yaml
-dependencies:
-  - python=3.11
-  - ndcctools=7.17.1
-  - cloudpickle=3.1.2
-  - numpy=2.4.3
-```
-
-Each dependency has a purpose:
+Use the active `tutorial-env` for the tutorial. The example directory also
+contains a standalone `environment.yml` for running the example separately.
 
 | Dependency | Purpose |
 | --- | --- |

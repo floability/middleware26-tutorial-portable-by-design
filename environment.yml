@@ -1,0 +1,20 @@
+name: tutorial-env
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - git
+  - curl
+  - jupyterlab
+  - ndcctools=7.17.7
+  - floability
+  - cloudpickle=3.1.2
+  - numpy=2.4.3
+  - pandas
+  - matplotlib
+  - onnxruntime=1.28.0
+  - pillow=12.1.1
