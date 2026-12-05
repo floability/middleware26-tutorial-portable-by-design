@@ -58,9 +58,8 @@ After a previous run, you may also see generated directories such as
 python taskvine-quickstart.py
 ```
 
-The program prints the manager's port, submits five tasks, and starts the local
-factory. The tasks may finish in a different order from the order in which they
-were submitted.
+The program prints the manager's port, starts the local factory, and submits
+five tasks. A progress bar tracks completion as results arrive.
 
 You should finish with:
 
@@ -72,43 +71,35 @@ The manager declared one remote file, attached it to five tasks, and captured th
 
 ## 3. Connect the code to the execution model
 
-The essential task definition is:
-
-```python
-task = vine.Task(f"grep -i {keyword} warandpeace.txt | wc")
-task.add_input(shared_text, "warandpeace.txt")
-task.set_cores(1)
-manager.submit(task)
-```
-
-`vine.Task` receives a command line. When a worker runs this task, TaskVine creates a private sandbox, makes the declared input available as `warandpeace.txt`, and executes the `grep` and `wc` pipeline there.
-
 ### Define the local worker
 
-After submitting the tasks, the program configures the factory to maintain one
-local worker.
-
 ```python
-factory = vine.Factory("local", manager=manager)
-factory.min_workers = 1
-factory.max_workers = 1
-factory.timeout = 60
+factory = vine.Factory(manager=manager, batch_type="local", workers=1, timeout=60)
 ```
 
-### Start the factory and collect results
+`workers=1` sets both the minimum and maximum worker count to one.
+
+### Submit tasks and collect results
 
 ```python
 with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if completed and completed.successful():
+    for keyword in keywords:
+        task = vine.Task(f"grep -i {keyword} warandpeace.txt | wc")
+        task.add_input(shared_text, "warandpeace.txt")
+        task.set_cores(1)
+        manager.submit(task)
+
+    for completed in manager.as_completed(pbar=True):
+        if completed.successful():
             print(completed.output)
 ```
 
-Entering `with factory:` starts the factory. The manager captures each
-command's standard output as `completed.output`. The factory stops when the
-program leaves the block. To interrupt the exercise, press `Ctrl+C` in the
-terminal where you ran the program.
+Entering `with factory:` starts the worker factory. Each task runs the `grep`
+and `wc` pipeline in its own sandbox using the shared text. The
+`as_completed(pbar=True)` iterator displays progress and yields tasks in
+completion order. The manager captures each command’s standard output as
+`completed.output`. Leaving the block stops the factory. Press `Ctrl+C` in the
+same terminal to interrupt the exercise.
 
 ## What you have learned
 

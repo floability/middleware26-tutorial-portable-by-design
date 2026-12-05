@@ -39,47 +39,41 @@ def main():
     result_ab = manager.declare_file(str(OUTPUT_DIR / "result-ab.csv"))
     result_cd = manager.declare_file(str(OUTPUT_DIR / "result-cd.csv"))
 
-    # The first PythonTask reads A and B from its private worker sandbox.
-    task_ab = vine.PythonTask(
-        multiply_matrix_files,
-        "matrix-a.csv",
-        "matrix-b.csv",
-        "result.csv",
-    )
-    task_ab.add_input(matrix_a, "matrix-a.csv")
-    task_ab.add_input(matrix_b, "matrix-b.csv")
-    task_ab.add_output(result_ab, "result.csv")
-    task_ab.set_tag("A x B")
-    task_ab.set_cores(1)
-    manager.submit(task_ab)
+    # Define the local workers.
+    factory = vine.Factory(manager=manager, batch_type="local", min_workers=1, max_workers=2, timeout=60)
 
-    # The second PythonTask repeats the same operation for C and D.
-    task_cd = vine.PythonTask(
-        multiply_matrix_files,
-        "matrix-c.csv",
-        "matrix-d.csv",
-        "result.csv",
-    )
-    task_cd.add_input(matrix_c, "matrix-c.csv")
-    task_cd.add_input(matrix_d, "matrix-d.csv")
-    task_cd.add_output(result_cd, "result.csv")
-    task_cd.set_tag("C x D")
-    task_cd.set_cores(1)
-    manager.submit(task_cd)
-
-    # Define the local workers that will run the submitted tasks.
-    factory = vine.Factory("local", manager=manager)
-    factory.min_workers = 1
-    factory.max_workers = 2
-    factory.timeout = 60
-
-    print("\nSubmitted two file-based PythonTasks. Starting the local factory...")
     with factory:
-        while not manager.empty():
-            completed = manager.wait(5)
-            if not completed:
-                continue
+        print("Submitting two file-based PythonTasks...")
+        # The first PythonTask reads A and B from its private worker sandbox.
+        task_ab = vine.PythonTask(
+            multiply_matrix_files,
+            "matrix-a.csv",
+            "matrix-b.csv",
+            "result.csv",
+        )
+        task_ab.add_input(matrix_a, "matrix-a.csv")
+        task_ab.add_input(matrix_b, "matrix-b.csv")
+        task_ab.add_output(result_ab, "result.csv")
+        task_ab.set_tag("A x B")
+        task_ab.set_cores(1)
+        manager.submit(task_ab)
 
+        # The second PythonTask repeats the same operation for C and D.
+        task_cd = vine.PythonTask(
+            multiply_matrix_files,
+            "matrix-c.csv",
+            "matrix-d.csv",
+            "result.csv",
+        )
+        task_cd.add_input(matrix_c, "matrix-c.csv")
+        task_cd.add_input(matrix_d, "matrix-d.csv")
+        task_cd.add_output(result_cd, "result.csv")
+        task_cd.set_tag("C x D")
+        task_cd.set_cores(1)
+        manager.submit(task_cd)
+
+        print("Running tasks...")
+        for completed in manager.as_completed(pbar=True):
             if not completed.successful():
                 raise RuntimeError(
                     f"Task {completed.tag} failed with TaskVine result "

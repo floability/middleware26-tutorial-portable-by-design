@@ -153,7 +153,18 @@ Files are declared before tasks consume or produce them. The input declarations
 identify existing manager-side files. The output declaration identifies where
 TaskVine should materialize a returned file.
 
+### Define the local workers
+
+```python
+factory = vine.Factory(manager=manager, batch_type="local", min_workers=1, max_workers=2, timeout=60)
+```
+
+The factory connects to the manager on the same machine and maintains one or
+two workers, with a 60-second worker idle timeout.
+
 ### Attach files using sandbox names
+
+Prepare and submit each task inside the `with factory:` block.
 
 ```python
 task_ab = vine.PythonTask(
@@ -179,36 +190,19 @@ TaskVine transfers the two inputs into the sandbox, executes
 `outputs/result-ab.csv` on the manager side. The returned matrix remains
 available separately as the PythonTask's `completed.output` value.
 
-### Define the local workers
-
-After submitting the tasks, configure the workers that will run them.
-
-```python
-factory = vine.Factory("local", manager=manager)
-factory.min_workers = 1
-factory.max_workers = 2
-factory.timeout = 60
-```
-
-The factory connects to the manager on the same machine. These settings tell
-it to maintain one or two workers with a 60-second worker idle timeout.
-
-### Run the factory and collect returned Python values
+### Collect returned Python values
 
 ```python
 with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if not completed:
-            continue
-
-        result = completed.output
+    # Submit both matrix tasks here.
+    for completed in manager.as_completed(pbar=True):
+        if completed.successful():
+            result = completed.output
 ```
 
-Entering the `with factory:` block starts the factory. Inside the block,
-`wait(5)` returns a completed task or returns nothing after five seconds. The
-application continues waiting while submitted tasks remain. Leaving the block
-stops the factory, including when a task raises an error.
+Entering `with factory:` starts the factory. The
+`as_completed(pbar=True)` iterator shows progress and yields tasks in the
+order they finish. Leaving the block stops the factory.
 
 Unlike the quickstart's command task, `completed.output` is not captured
 command-line text. For a PythonTask, it is the value returned by
@@ -225,7 +219,7 @@ command-line text. For a PythonTask, it is the value returned by
 | Input and output files may be attached | Inherits Task file and resource methods |
 
 Both task types are submitted with `manager.submit`, scheduled on workers, and
-returned through `manager.wait`.
+returned through `manager.as_completed`.
 
 ## Further reading
 

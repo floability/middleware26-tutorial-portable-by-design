@@ -13,33 +13,30 @@ shared_text = manager.declare_url(
 
 keywords = ["needle", "house", "water", "war", "peace"]
 
-print("\nSubmitting tasks...")
-for keyword in keywords:
-    task = vine.Task(f"grep -i {keyword} warandpeace.txt | wc")
-    task.add_input(shared_text, "warandpeace.txt")
-    task.set_cores(1)
-    manager.submit(task)
-
-# Define the local worker that will run the submitted tasks.
-factory = vine.Factory("local", manager=manager)
-factory.min_workers = 1
-factory.max_workers = 1
-factory.timeout = 60
+# Define the local worker.
+factory = vine.Factory(manager=manager, batch_type="local", workers=1, timeout=60)
 
 print("Starting the local factory...")
 succeeded = 0
 
 with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if not completed:
-            continue
+    print(f"Submitting {len(keywords)} tasks...")
+    for keyword in keywords:
+        task = vine.Task(f"grep -i {keyword} warandpeace.txt | wc")
+        task.add_input(shared_text, "warandpeace.txt")
+        task.set_cores(1)
+        manager.submit(task)
 
+    print("Running tasks...")
+    for completed in manager.as_completed(pbar=True):
+        output = (completed.output or "").strip()
         if completed.successful():
             succeeded += 1
-            print(f"Task {completed.id} succeeded: {completed.output.strip()}")
+            print(f"Task {completed.id} succeeded: {output}")
+        elif completed.completed():
+            print(f"Task {completed.id} failed with exit code {completed.exit_code}: {output}")
         else:
-            print(f"Task {completed.id} failed: {completed.result}")
+            print(f"Task {completed.id} incomplete: {completed.result}")
 
 print(f"\nQuickstart complete: {succeeded} of {len(keywords)} tasks succeeded.")
 

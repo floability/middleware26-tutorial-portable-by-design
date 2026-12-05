@@ -89,20 +89,15 @@ Function Calls reused persistent state.
 
 ## Define the local worker
 
-Both programs submit their microbatches, then configure a local factory to run
-one worker with one core.
+Both programs configure a local factory to run one worker with one core.
 
 ```python
-factory = vine.Factory("local", manager=manager)
-factory.min_workers = 1
-factory.max_workers = 1
-factory.cores = 1
-factory.timeout = 60
+factory = vine.Factory(manager=manager, batch_type="local", workers=1, cores=1, timeout=60)
 ```
 
 The one-core worker can host one one-core Function Library instance, so both
-Function Calls can reuse that instance. Each program starts the factory with
-`with factory:` around its result loop and stops it when the block ends.
+Function Calls can reuse that instance. Each program submits its microbatches
+and collects their results inside the `with factory:` block.
 
 ## Two ways to run a Python function
 
@@ -263,14 +258,13 @@ persistent library process. The repeated model-load ID in the output is the
 visible proof that the initializer ran once and both microbatches reused its
 state.
 
-The manager collects each returned Python value through the normal TaskVine
-wait loop:
+The manager collects each returned Python value as the progress bar updates:
 
 ```python
 with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if completed and completed.successful():
+    # Submit both Function Calls here.
+    for completed in manager.as_completed(pbar=True):
+        if completed.successful():
             result = completed.output
             print(result["model_load_id"])
 ```

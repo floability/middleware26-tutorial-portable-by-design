@@ -21,30 +21,24 @@ def main():
     matrix_c = [[2, 0], [0, 2]]
     matrix_d = [[3, 1], [4, 2]]
 
-    # A PythonTask runs a Python function with Python arguments on a worker.
-    task_ab = vine.PythonTask(multiply_matrix, matrix_a, matrix_b)
-    task_ab.set_tag("A x B")
-    task_ab.set_cores(1)
-    manager.submit(task_ab)
+    # Define the local workers.
+    factory = vine.Factory(manager=manager, batch_type="local", min_workers=1, max_workers=2, timeout=60)
 
-    task_cd = vine.PythonTask(multiply_matrix, matrix_c, matrix_d)
-    task_cd.set_tag("C x D")
-    task_cd.set_cores(1)
-    manager.submit(task_cd)
-
-    # Define the local workers that will run the submitted tasks.
-    factory = vine.Factory("local", manager=manager)
-    factory.min_workers = 1
-    factory.max_workers = 2
-    factory.timeout = 60
-
-    print("\nSubmitted two PythonTasks. Starting the local factory...")
     with factory:
-        while not manager.empty():
-            completed = manager.wait(5)
-            if not completed:
-                continue
+        print("Submitting two PythonTasks...")
+        # A PythonTask runs a Python function with Python arguments on a worker.
+        task_ab = vine.PythonTask(multiply_matrix, matrix_a, matrix_b)
+        task_ab.set_tag("A x B")
+        task_ab.set_cores(1)
+        manager.submit(task_ab)
 
+        task_cd = vine.PythonTask(multiply_matrix, matrix_c, matrix_d)
+        task_cd.set_tag("C x D")
+        task_cd.set_cores(1)
+        manager.submit(task_cd)
+
+        print("Running tasks...")
+        for completed in manager.as_completed(pbar=True):
             if not completed.successful():
                 raise RuntimeError(
                     f"Task {completed.tag} failed with TaskVine result "

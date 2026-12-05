@@ -20,9 +20,10 @@ Workers may join or leave while the application is running. On an HPC system,
 the batch scheduler provides the worker processes, while TaskVine schedules the
 application's tasks across them.
 
-The standalone TaskVine examples start local workers from Python using
-`vine.Factory`. Each example runs in one terminal, and the factory stops when
-the program leaves its `with factory:` block. In the Floability exercises,
+The standalone examples use TaskVine 7.17.7. Each program configures its local
+workers with `vine.Factory` and shows task progress with
+`manager.as_completed(pbar=True)`. The factory stops when the program leaves
+its `with factory:` block. In the Floability exercises,
 [Floability handles worker allocation](../04-floability/index.md) based on the
 backpack's compute configuration.
 
@@ -66,12 +67,10 @@ task = vine.Task("echo Hello from a worker")
 task.set_cores(1)
 manager.submit(task)
 
-while not manager.empty():
-    completed = manager.wait(5)
-    if completed:
-        if not completed.successful():
-            raise RuntimeError(f"Task failed with result {completed.result}")
-        print(completed.output.strip())
+for completed in manager.as_completed(pbar=True):
+    if not completed.successful():
+        raise RuntimeError(f"Task failed with result {completed.result}")
+    print(completed.output.strip())
 PY
 ```
 

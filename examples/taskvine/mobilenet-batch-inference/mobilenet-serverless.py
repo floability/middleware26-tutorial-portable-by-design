@@ -149,7 +149,7 @@ def main():
         for image_path in image_paths
     }
 
-    # Step 5a: Install a Function Library that loads the model only once.
+    # Step 5: Install a Function Library that loads the model only once.
     library = manager.create_library_from_functions(
         LIBRARY_NAME,
         classify_image_batch,
@@ -168,47 +168,37 @@ def main():
     manager.install_library(library)
     print(f"\nInstalled persistent Function Library: {LIBRARY_NAME}")
 
-    # Step 5b: Submit one FunctionCall for each image microbatch.
-    submitted_batches = {}
-    for batch_number, image_batch in enumerate(image_batches, start=1):
-        batch_name = f"batch-{batch_number}"
-        sandbox_image_paths = [
-            f"images/{image_path.name}" for image_path in image_batch
-        ]
-        call = vine.FunctionCall(
-            LIBRARY_NAME,
-            "classify_image_batch",
-            sandbox_image_paths,
-            TOP_K,
-        )
-        for image_path, sandbox_path in zip(
-            image_batch, sandbox_image_paths, strict=True
-        ):
-            call.add_input(declared_images[image_path], sandbox_path)
-        call.set_tag(batch_name)
-        call.set_cores(1)
+    # Step 6: Define one local worker with one core.
+    factory = vine.Factory(manager=manager, batch_type="local", workers=1, cores=1, timeout=60)
 
-        task_id = manager.submit(call)
-        submitted_batches[task_id] = batch_name
-
-    print(f"Submitted {len(submitted_batches)} image microbatches.")
-
-    # Step 6: Define one local worker with one core for both microbatches.
-    factory = vine.Factory("local", manager=manager)
-    factory.min_workers = 1
-    factory.max_workers = 1
-    factory.cores = 1
-    factory.timeout = 60
-
-    # Step 7: Start the factory and collect results in completion order.
+    # Step 7: Submit the microbatches and collect results in completion order.
     results = []
     failures = []
     with factory:
-        while not manager.empty():
-            completed = manager.wait(5)
-            if not completed:
-                continue
+        submitted_batches = {}
+        for batch_number, image_batch in enumerate(image_batches, start=1):
+            batch_name = f"batch-{batch_number}"
+            sandbox_image_paths = [
+                f"images/{image_path.name}" for image_path in image_batch
+            ]
+            call = vine.FunctionCall(
+                LIBRARY_NAME,
+                "classify_image_batch",
+                sandbox_image_paths,
+                TOP_K,
+            )
+            for image_path, sandbox_path in zip(
+                image_batch, sandbox_image_paths, strict=True
+            ):
+                call.add_input(declared_images[image_path], sandbox_path)
+            call.set_tag(batch_name)
+            call.set_cores(1)
 
+            task_id = manager.submit(call)
+            submitted_batches[task_id] = batch_name
+
+        print(f"Submitted {len(submitted_batches)} image microbatches.")
+        for completed in manager.as_completed(pbar=True):
             batch_name = submitted_batches[completed.id]
             if not completed.successful():
                 failures.append((batch_name, completed.result))

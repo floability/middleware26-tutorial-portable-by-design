@@ -129,50 +129,40 @@ def main():
         for image_path in image_paths
     }
 
-    # Step 5: Submit one ordinary PythonTask for each image microbatch.
-    submitted_batches = {}
-    for batch_number, image_batch in enumerate(image_batches, start=1):
-        batch_name = f"batch-{batch_number}"
-        sandbox_image_paths = [
-            f"images/{image_path.name}" for image_path in image_batch
-        ]
-        task = vine.PythonTask(
-            classify_image_batch,
-            "model.onnx",
-            "labels.txt",
-            sandbox_image_paths,
-            TOP_K,
-        )
-        task.add_input(model_file, "model.onnx")
-        task.add_input(labels_file, "labels.txt")
-        for image_path, sandbox_path in zip(
-            image_batch, sandbox_image_paths, strict=True
-        ):
-            task.add_input(declared_images[image_path], sandbox_path)
-        task.set_tag(batch_name)
-        task.set_cores(1)
+    # Step 5: Define one local worker with one core.
+    factory = vine.Factory(manager=manager, batch_type="local", workers=1, cores=1, timeout=60)
 
-        task_id = manager.submit(task)
-        submitted_batches[task_id] = batch_name
-
-    print(f"\nSubmitted {len(submitted_batches)} image microbatches.")
-
-    # Step 6: Define one local worker with one core for both microbatches.
-    factory = vine.Factory("local", manager=manager)
-    factory.min_workers = 1
-    factory.max_workers = 1
-    factory.cores = 1
-    factory.timeout = 60
-
-    # Step 7: Start the factory and collect results in completion order.
+    # Step 6: Submit the microbatches and collect results in completion order.
     results = []
     failures = []
     with factory:
-        while not manager.empty():
-            completed = manager.wait(5)
-            if not completed:
-                continue
+        submitted_batches = {}
+        for batch_number, image_batch in enumerate(image_batches, start=1):
+            batch_name = f"batch-{batch_number}"
+            sandbox_image_paths = [
+                f"images/{image_path.name}" for image_path in image_batch
+            ]
+            task = vine.PythonTask(
+                classify_image_batch,
+                "model.onnx",
+                "labels.txt",
+                sandbox_image_paths,
+                TOP_K,
+            )
+            task.add_input(model_file, "model.onnx")
+            task.add_input(labels_file, "labels.txt")
+            for image_path, sandbox_path in zip(
+                image_batch, sandbox_image_paths, strict=True
+            ):
+                task.add_input(declared_images[image_path], sandbox_path)
+            task.set_tag(batch_name)
+            task.set_cores(1)
 
+            task_id = manager.submit(task)
+            submitted_batches[task_id] = batch_name
+
+        print(f"\nSubmitted {len(submitted_batches)} image microbatches.")
+        for completed in manager.as_completed(pbar=True):
             batch_name = submitted_batches[completed.id]
             if not completed.successful():
                 failures.append((batch_name, completed.result))

@@ -66,9 +66,9 @@ The applications deliberately follow the same progression:
 2. Discover and batch four images.
 3. Create the manager.
 4. Declare the model, labels, and images.
-5. Submit two microbatches.
-6. Define the local worker.
-7. Start the factory, then collect and validate the predictions.
+5. Define the local worker.
+6. Start the factory and submit two microbatches.
+7. Collect and validate the predictions with a progress bar.
 
 The PythonTask program sends the model and labels to each ordinary task and
 initializes a new ONNX session inside that task. The serverless program attaches
