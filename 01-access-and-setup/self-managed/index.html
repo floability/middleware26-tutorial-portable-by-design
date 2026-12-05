@@ -1259,29 +1259,12 @@ cd ~/tutorial
 </code></pre>
 <p>The repository contains the tutorial instructions, scripts, and examples. Run the remaining setup commands from the repository root.</p>
 <h2 id="2-create-the-tutorial-environment">2. Create the tutorial environment</h2>
-<p>Run:</p>
-<pre><code class="language-bash">conda create -y -n tutorial-env \
-  -c conda-forge \
-  --strict-channel-priority \
-  python=3.11 \
-  pip \
-  git \
-  curl \
-  jupyterlab \
-  ndcctools=7.17.1 \
-  floability=0.3.0 \
-  cloudpickle=3.1.2 \
-  numpy=2.4.3 \
-  pandas \
-  matplotlib \
-  onnxruntime=1.28.0 \
-  pillow=12.1.1
-</code></pre>
-<p>Activate it:</p>
-<pre><code class="language-bash">conda activate tutorial-env
-</code></pre>
-<p>Install Sciunit inside the active environment:</p>
-<pre><code class="language-bash">python -m pip install --upgrade sciunit2
+<p>From the repository root, create <code>tutorial-env</code> using <code>environment.yml</code>. It
+includes TaskVine 7.17.7, Floability, and the exercise dependencies. Activate
+the environment before installing Sciunit with pip.</p>
+<pre><code class="language-bash">conda env create --file environment.yml
+conda activate tutorial-env
+python -m pip install --upgrade sciunit2
 </code></pre>
 <p>The RAG-Lite exercise intentionally uses a separate environment containing its
 application dependencies. Keeping those packages out of <code>tutorial-env</code> lets

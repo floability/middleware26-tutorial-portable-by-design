@@ -578,10 +578,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#start-the-factory-and-collect-results" class="md-nav__link">
+  <a href="#submit-tasks-and-collect-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Start the factory and collect results
+        Submit tasks and collect results
       
     </span>
   </a>
@@ -1262,10 +1262,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#start-the-factory-and-collect-results" class="md-nav__link">
+  <a href="#submit-tasks-and-collect-results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Start the factory and collect results
+        Submit tasks and collect results
       
     </span>
   </a>
@@ -1352,40 +1352,35 @@ ls
 <h2 id="2-run-the-quickstart">2. Run the quickstart</h2>
 <pre><code class="language-bash">python taskvine-quickstart.py
 </code></pre>
-<p>The program prints the manager's port, submits five tasks, and starts the local
-factory. The tasks may finish in a different order from the order in which they
-were submitted.</p>
+<p>The program prints the manager's port, starts the local factory, and submits
+five tasks. A progress bar tracks completion as results arrive.</p>
 <p>You should finish with:</p>
 <pre><code class="language-text">Quickstart complete: 5 of 5 tasks succeeded.
 </code></pre>
 <p>The manager declared one remote file, attached it to five tasks, and captured the standard output from each Linux command.</p>
 <h2 id="3-connect-the-code-to-the-execution-model">3. Connect the code to the execution model</h2>
-<p>The essential task definition is:</p>
-<pre><code class="language-python">task = vine.Task(f&quot;grep -i {keyword} warandpeace.txt | wc&quot;)
-task.add_input(shared_text, &quot;warandpeace.txt&quot;)
-task.set_cores(1)
-manager.submit(task)
-</code></pre>
-<p><code>vine.Task</code> receives a command line. When a worker runs this task, TaskVine creates a private sandbox, makes the declared input available as <code>warandpeace.txt</code>, and executes the <code>grep</code> and <code>wc</code> pipeline there.</p>
 <h3 id="define-the-local-worker">Define the local worker</h3>
-<p>After submitting the tasks, the program configures the factory to maintain one
-local worker.</p>
-<pre><code class="language-python">factory = vine.Factory(&quot;local&quot;, manager=manager)
-factory.min_workers = 1
-factory.max_workers = 1
-factory.timeout = 60
+<pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, workers=1, timeout=60)
 </code></pre>
-<h3 id="start-the-factory-and-collect-results">Start the factory and collect results</h3>
+<p><code>workers=1</code> sets both the minimum and maximum worker count to one.</p>
+<h3 id="submit-tasks-and-collect-results">Submit tasks and collect results</h3>
 <pre><code class="language-python">with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if completed and completed.successful():
+    for keyword in keywords:
+        task = vine.Task(f&quot;grep -i {keyword} warandpeace.txt | wc&quot;)
+        task.add_input(shared_text, &quot;warandpeace.txt&quot;)
+        task.set_cores(1)
+        manager.submit(task)
+
+    for completed in manager.as_completed(pbar=True):
+        if completed.successful():
             print(completed.output)
 </code></pre>
-<p>Entering <code>with factory:</code> starts the factory. The manager captures each
-command's standard output as <code>completed.output</code>. The factory stops when the
-program leaves the block. To interrupt the exercise, press <code>Ctrl+C</code> in the
-terminal where you ran the program.</p>
+<p>Entering <code>with factory:</code> starts the worker factory. Each task runs the <code>grep</code>
+and <code>wc</code> pipeline in its own sandbox using the shared text. The
+<code>as_completed(pbar=True)</code> iterator displays progress and yields tasks in
+completion order. The manager captures each command’s standard output as
+<code>completed.output</code>. Leaving the block stops the factory. Press <code>Ctrl+C</code> in the
+same terminal to interrupt the exercise.</p>
 <h2 id="what-you-have-learned">What you have learned</h2>
 <ul>
 <li>A TaskVine manager defines and coordinates work.</li>

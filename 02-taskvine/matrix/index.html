@@ -650,17 +650,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#attach-files-using-sandbox-names" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Attach files using sandbox names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#define-the-local-workers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -672,10 +661,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#run-the-factory-and-collect-returned-python-values" class="md-nav__link">
+  <a href="#attach-files-using-sandbox-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run the factory and collect returned Python values
+        Attach files using sandbox names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collect-returned-python-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect returned Python values
       
     </span>
   </a>
@@ -1383,17 +1383,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#attach-files-using-sandbox-names" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Attach files using sandbox names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#define-the-local-workers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1405,10 +1394,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#run-the-factory-and-collect-returned-python-values" class="md-nav__link">
+  <a href="#attach-files-using-sandbox-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run the factory and collect returned Python values
+        Attach files using sandbox names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collect-returned-python-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect returned Python values
       
     </span>
   </a>
@@ -1506,16 +1506,8 @@ ls
 <p>After a previous run, you may also see generated directories such as
 <code>vine-run-info</code> or <code>outputs</code>. This is normal.</p>
 <h2 id="2-check-the-matrix-dependencies">2. Check the matrix dependencies</h2>
-<p>The example includes a standalone <code>environment.yml</code>. You do not need to create
-another environment during this tutorial because <code>tutorial-env</code> already
-contains these packages:</p>
-<pre><code class="language-yaml">dependencies:
-  - python=3.11
-  - ndcctools=7.17.1
-  - cloudpickle=3.1.2
-  - numpy=2.4.3
-</code></pre>
-<p>Each dependency has a purpose:</p>
+<p>Use the active <code>tutorial-env</code> for the tutorial. The example directory also
+contains a standalone <code>environment.yml</code> for running the example separately.</p>
 <table>
 <thead>
 <tr>
@@ -1599,7 +1591,13 @@ result_ab = manager.declare_file(str(OUTPUT_DIR / &quot;result-ab.csv&quot;))
 <p>Files are declared before tasks consume or produce them. The input declarations
 identify existing manager-side files. The output declaration identifies where
 TaskVine should materialize a returned file.</p>
+<h3 id="define-the-local-workers">Define the local workers</h3>
+<pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, min_workers=1, max_workers=2, timeout=60)
+</code></pre>
+<p>The factory connects to the manager on the same machine and maintains one or
+two workers, with a 60-second worker idle timeout.</p>
 <h3 id="attach-files-using-sandbox-names">Attach files using sandbox names</h3>
+<p>Prepare and submit each task inside the <code>with factory:</code> block.</p>
 <pre><code class="language-python">task_ab = vine.PythonTask(
     multiply_matrix_files,
     &quot;matrix-a.csv&quot;,
@@ -1620,28 +1618,16 @@ function.</p>
 <code>multiply_matrix_files</code>, retrieves <code>result.csv</code>, and materializes it as
 <code>outputs/result-ab.csv</code> on the manager side. The returned matrix remains
 available separately as the PythonTask's <code>completed.output</code> value.</p>
-<h3 id="define-the-local-workers">Define the local workers</h3>
-<p>After submitting the tasks, configure the workers that will run them.</p>
-<pre><code class="language-python">factory = vine.Factory(&quot;local&quot;, manager=manager)
-factory.min_workers = 1
-factory.max_workers = 2
-factory.timeout = 60
-</code></pre>
-<p>The factory connects to the manager on the same machine. These settings tell
-it to maintain one or two workers with a 60-second worker idle timeout.</p>
-<h3 id="run-the-factory-and-collect-returned-python-values">Run the factory and collect returned Python values</h3>
+<h3 id="collect-returned-python-values">Collect returned Python values</h3>
 <pre><code class="language-python">with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if not completed:
-            continue
-
-        result = completed.output
+    # Submit both matrix tasks here.
+    for completed in manager.as_completed(pbar=True):
+        if completed.successful():
+            result = completed.output
 </code></pre>
-<p>Entering the <code>with factory:</code> block starts the factory. Inside the block,
-<code>wait(5)</code> returns a completed task or returns nothing after five seconds. The
-application continues waiting while submitted tasks remain. Leaving the block
-stops the factory, including when a task raises an error.</p>
+<p>Entering <code>with factory:</code> starts the factory. The
+<code>as_completed(pbar=True)</code> iterator shows progress and yields tasks in the
+order they finish. Leaving the block stops the factory.</p>
 <p>Unlike the quickstart's command task, <code>completed.output</code> is not captured
 command-line text. For a PythonTask, it is the value returned by
 <code>multiply_matrix_files</code>.</p>
@@ -1677,7 +1663,7 @@ command-line text. For a PythonTask, it is the value returned by
 </tbody>
 </table>
 <p>Both task types are submitted with <code>manager.submit</code>, scheduled on workers, and
-returned through <code>manager.wait</code>.</p>
+returned through <code>manager.as_completed</code>.</p>
 <h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://cctools.readthedocs.io/en/stable/taskvine/">TaskVine documentation</a></li>

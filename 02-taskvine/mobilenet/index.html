@@ -1514,17 +1514,12 @@ Classified 4 images in 2 batches using 1 shared model load.
 <p>Both results should print the same model-load ID, demonstrating that the
 Function Calls reused persistent state.</p>
 <h2 id="define-the-local-worker">Define the local worker</h2>
-<p>Both programs submit their microbatches, then configure a local factory to run
-one worker with one core.</p>
-<pre><code class="language-python">factory = vine.Factory(&quot;local&quot;, manager=manager)
-factory.min_workers = 1
-factory.max_workers = 1
-factory.cores = 1
-factory.timeout = 60
+<p>Both programs configure a local factory to run one worker with one core.</p>
+<pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, workers=1, cores=1, timeout=60)
 </code></pre>
 <p>The one-core worker can host one one-core Function Library instance, so both
-Function Calls can reuse that instance. Each program starts the factory with
-<code>with factory:</code> around its result loop and stops it when the block ends.</p>
+Function Calls can reuse that instance. Each program submits its microbatches
+and collects their results inside the <code>with factory:</code> block.</p>
 <h2 id="two-ways-to-run-a-python-function">Two ways to run a Python function</h2>
 <p>Both programs divide the same four images into two microbatches and run the
 same classification operation. They differ in what TaskVine starts for each
@@ -1650,12 +1645,11 @@ Python value through <code>completed.output</code>, just as it does for a Python
 persistent library process. The repeated model-load ID in the output is the
 visible proof that the initializer ran once and both microbatches reused its
 state.</p>
-<p>The manager collects each returned Python value through the normal TaskVine
-wait loop:</p>
+<p>The manager collects each returned Python value as the progress bar updates:</p>
 <pre><code class="language-python">with factory:
-    while not manager.empty():
-        completed = manager.wait(5)
-        if completed and completed.successful():
+    # Submit both Function Calls here.
+    for completed in manager.as_completed(pbar=True):
+        if completed.successful():
             result = completed.output
             print(result[&quot;model_load_id&quot;])
 </code></pre>
