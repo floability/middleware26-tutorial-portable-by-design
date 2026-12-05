@@ -4,9 +4,9 @@ The quickstart used `vine.Task` to execute a Linux command. This exercise
 introduces `vine.PythonTask`, which executes a Python function with Python
 arguments and returns the function's value as `task.output`.
 
-The application multiplies two pairs of matrices stored as CSV files. Each
-PythonTask reads declared input files from its worker sandbox and writes a
-declared output file for TaskVine to return.
+The first two PythonTasks multiply pairs of matrices stored as CSV files. A
+third task multiplies their results to compute `(A × B) × (C × D)`. Each
+task reads declared inputs in its worker sandbox and writes a CSV result.
 
 ## Before you begin
 
@@ -86,7 +86,8 @@ python matrix-files.py
 ```
 
 The program starts the manager and launches local workers through a TaskVine
-factory. The two tasks may finish in either order.
+factory. It submits all three tasks up front. The first two can run in
+parallel, and TaskVine schedules the third once both input CSVs are available.
 
 ## 4. Inspect the results
 
@@ -95,16 +96,16 @@ You should finish with output similar to:
 ```text
 Completed A x B on <WORKER_ADDRESS>: [[19.0, 22.0], [43.0, 50.0]]
 Completed C x D on <WORKER_ADDRESS>: [[6.0, 2.0], [8.0, 4.0]]
+Completed (A x B) x (C x D) on <WORKER_ADDRESS>: [[290.0, 126.0], [658.0, 286.0]]
 
 File-based PythonTask matrix multiplication complete.
-Outputs: outputs/result-ab.csv and outputs/result-cd.csv
+Output: outputs/result-abcd.csv
 ```
 
-Inspect the returned files:
+Inspect the final CSV:
 
 ```bash
-cat outputs/result-ab.csv
-cat outputs/result-cd.csv
+cat outputs/result-abcd.csv
 ```
 
 The Python program stops the factory when it has collected the results. If you
@@ -141,17 +142,20 @@ manager = vine.Manager(port=0)
 
 Port `0` selects an available port.
 
-### Declare manager-side files
+### Declare inputs, intermediate files, and the final output
 
 ```python
 matrix_a = manager.declare_file(str(DATA_DIR / "matrix-a.csv"))
 matrix_b = manager.declare_file(str(DATA_DIR / "matrix-b.csv"))
-result_ab = manager.declare_file(str(OUTPUT_DIR / "result-ab.csv"))
+result_ab = manager.declare_temp()
+result_cd = manager.declare_temp()
+result_abcd = manager.declare_file(str(OUTPUT_DIR / "result-abcd.csv"))
 ```
 
-Files are declared before tasks consume or produce them. The input declarations
-identify existing manager-side files. The output declaration identifies where
-TaskVine should materialize a returned file.
+The input declarations identify existing files on the manager. The
+`declare_temp()` calls create file handles for the first two products.
+TaskVine keeps those CSVs on workers and makes them available to the final
+task. It saves the final CSV at `outputs/result-abcd.csv`.
 
 ### Define the local workers
 
@@ -185,24 +189,36 @@ Every task executes in a private worker sandbox. The remote names passed to
 `add_input` and `add_output` must match the filenames used by the Python
 function.
 
-TaskVine transfers the two inputs into the sandbox, executes
-`multiply_matrix_files`, retrieves `result.csv`, and materializes it as
-`outputs/result-ab.csv` on the manager side. The returned matrix remains
-available separately as the PythonTask's `completed.output` value.
+TaskVine stages the two inputs and runs `multiply_matrix_files` in the
+sandbox. The resulting CSV becomes the temporary file `result_ab`. The
+function also returns the matrix values separately as `completed.output`.
+
+### Connect tasks through their files
+
+```python
+task_abcd = vine.PythonTask(
+    multiply_matrix_files,
+    "result-ab.csv",
+    "result-cd.csv",
+    "result.csv",
+)
+task_abcd.add_input(result_ab, "result-ab.csv")
+task_abcd.add_input(result_cd, "result-cd.csv")
+task_abcd.add_output(result_abcd, "result.csv")
+task_abcd.set_cores(1)
+manager.submit(task_abcd)
+```
+
+The final task uses the same `result_ab` and `result_cd` file objects that
+the first two tasks declare as outputs. These two file dependencies form a
+directed acyclic graph (DAG). TaskVine uses the graph to decide when the final
+task can run.
 
 ### Collect returned Python values
 
-```python
-with factory:
-    # Submit both matrix tasks here.
-    for completed in manager.as_completed(pbar=True):
-        if completed.successful():
-            result = completed.output
-```
-
-Entering `with factory:` starts the factory. The
-`as_completed(pbar=True)` iterator shows progress and yields tasks in the
-order they finish. Leaving the block stops the factory.
+After submitting all three tasks, the program uses one
+`manager.as_completed(pbar=True)` loop to show progress and check each result.
+Leaving the `with factory:` block stops the factory.
 
 The Quickstart reads captured command output from `task.output`. In this
 PythonTask example, `completed.output` contains the value returned by

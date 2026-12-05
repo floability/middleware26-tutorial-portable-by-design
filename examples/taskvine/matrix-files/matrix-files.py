@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multiply two pairs of declared CSV matrices with TaskVine PythonTask."""
+"""Multiply two pairs of CSV matrices, then multiply their results."""
 
 from pathlib import Path
 
@@ -31,19 +31,20 @@ def main():
 
     OUTPUT_DIR.mkdir(exist_ok=True)
 
-    # Declare four manager-side inputs and two manager-side outputs.
+    # Declare the input matrices, two temporary files, and the final output.
     matrix_a = manager.declare_file(str(DATA_DIR / "matrix-a.csv"))
     matrix_b = manager.declare_file(str(DATA_DIR / "matrix-b.csv"))
     matrix_c = manager.declare_file(str(DATA_DIR / "matrix-c.csv"))
     matrix_d = manager.declare_file(str(DATA_DIR / "matrix-d.csv"))
-    result_ab = manager.declare_file(str(OUTPUT_DIR / "result-ab.csv"))
-    result_cd = manager.declare_file(str(OUTPUT_DIR / "result-cd.csv"))
+    result_ab = manager.declare_temp()
+    result_cd = manager.declare_temp()
+    result_abcd = manager.declare_file(str(OUTPUT_DIR / "result-abcd.csv"))
 
     # Define the local workers.
     factory = vine.Factory(manager=manager, batch_type="local", min_workers=1, max_workers=2, timeout=60)
 
     with factory:
-        print("Submitting two file-based PythonTasks...")
+        print("Submitting three file-based PythonTasks...")
         # The first PythonTask reads A and B from its private worker sandbox.
         task_ab = vine.PythonTask(
             multiply_matrix_files,
@@ -72,6 +73,20 @@ def main():
         task_cd.set_cores(1)
         manager.submit(task_cd)
 
+        # The final task depends on the output files of the first two tasks.
+        task_abcd = vine.PythonTask(
+            multiply_matrix_files,
+            "result-ab.csv",
+            "result-cd.csv",
+            "result.csv",
+        )
+        task_abcd.add_input(result_ab, "result-ab.csv")
+        task_abcd.add_input(result_cd, "result-cd.csv")
+        task_abcd.add_output(result_abcd, "result.csv")
+        task_abcd.set_tag("(A x B) x (C x D)")
+        task_abcd.set_cores(1)
+        manager.submit(task_abcd)
+
         print("Running tasks...")
         for completed in manager.as_completed(pbar=True):
             if not completed.successful():
@@ -90,7 +105,7 @@ def main():
             )
 
     print("\nFile-based PythonTask matrix multiplication complete.")
-    print("Outputs: outputs/result-ab.csv and outputs/result-cd.csv")
+    print("Output: outputs/result-abcd.csv")
 
 
 if __name__ == "__main__":
