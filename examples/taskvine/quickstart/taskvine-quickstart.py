@@ -1,44 +1,36 @@
-#!/usr/bin/env python3
+#! /usr/bin/env python3
 
+# TaskVine "hello world" demonstration.
+# Generates 50 tasks that run on a local worker.
+
+import sys
 import ndcctools.taskvine as vine
 
+ntasks = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 
 manager = vine.Manager(port=0)
-print(f"Listening on port: {manager.port}")
+print(f"TaskVine manager {manager.name} listening on port {manager.port}")
 
-shared_text = manager.declare_url(
-    "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/6/0/2600/2600-0.txt",
-    cache="workflow",
-)
-
-keywords = ["needle", "house", "water", "war", "peace"]
-
-# Define the local worker.
-factory = vine.Factory(manager=manager, batch_type="local", workers=1, timeout=60)
-
-print("Starting the local factory...")
-succeeded = 0
+factory = vine.Factory(manager=manager, batch_type="local", workers=1)
+print(f"TaskVine factory starting {factory.min_workers} worker(s) on {factory.batch_type} system")
 
 with factory:
-    print(f"Submitting {len(keywords)} tasks...")
-    for keyword in keywords:
-        task = vine.Task(f"grep -i {keyword} warandpeace.txt | wc")
-        task.add_input(shared_text, "warandpeace.txt")
+    print(f"Submitting {ntasks} tasks...")
+    for value in range(0, ntasks):
+        task = vine.Task(f"sleep 1; echo Hello TaskVine {value} at $(date +%T)")
         task.set_cores(1)
         manager.submit(task)
 
     print("Running tasks...")
-    for completed in manager.as_completed(pbar=True):
-        output = (completed.output or "").strip()
-        if completed.successful():
-            succeeded += 1
-            print(f"Task {completed.id} succeeded: {output}")
-        elif completed.completed():
-            print(f"Task {completed.id} failed with exit code {completed.exit_code}: {output}")
+    successful = 0
+    for task in manager.as_completed(pbar=True):
+        output = (task.output or "").rstrip("\n")
+        if task.successful():
+            successful += 1
+            print(f"Task {task.id} success output: {output}")
+        elif task.completed():
+            print(f"Task {task.id} failed exit_code: {task.exit_code} output: {output}")
         else:
-            print(f"Task {completed.id} incomplete: {completed.result}")
+            print(f"Task {task.id} incomplete: {task.result}")
 
-print(f"\nQuickstart complete: {succeeded} of {len(keywords)} tasks succeeded.")
-
-if succeeded != len(keywords):
-    raise SystemExit(1)
+    print(f"All tasks complete: {successful} of {ntasks} successful.")

@@ -35,7 +35,7 @@ For a complete introduction and API reference, see the
 Complete the exercises in order:
 
 1. [**TaskVine Quickstart**](quickstart.md) — start a manager and a local factory, run
-   five command tasks, and collect their output.
+   50 hello-world tasks, and collect their output.
 2. [**Matrix Multiplication**](matrix.md) — run Python functions with
    `PythonTask` and declared input files.
 3. [**MobileNet Batch Inference**](mobilenet.md) — compare ordinary

@@ -1,11 +1,8 @@
 # TaskVine Quickstart
 
-In this exercise, one Python program starts a TaskVine manager, submits five tasks, and starts a local worker through a TaskVine factory.
-
-The prepared program submits five word-count tasks. Each task runs the Linux
-tools `grep` and `wc` to search for a different word in the same copy of
-*War and Peace*. TaskVine uses `curl` to retrieve the text from a
-[Project Gutenberg mirror](https://onlinebooks.library.upenn.edu/webbin/gutbook/lookup?num=2600).
+One Python program starts a TaskVine manager and a local worker through a
+TaskVine factory. By default, it submits 50 tasks. Each task sleeps for one
+second and prints `Hello TaskVine`, its sequence number, and the current time.
 
 This quickstart uses `vine.Task`, TaskVine's standard command-task interface. A standard task describes a Unix command line. The later matrix exercises use `vine.PythonTask` to execute Python functions instead.
 
@@ -59,22 +56,25 @@ python taskvine-quickstart.py
 ```
 
 The program prints the manager's port, starts the local factory, and submits
-five tasks. A progress bar tracks completion as results arrive.
-
-You should finish with:
+50 tasks. A progress bar tracks completion as results arrive. The program
+prints each task's result and ends with the following line when all tasks succeed.
 
 ```text
-Quickstart complete: 5 of 5 tasks succeeded.
+All tasks complete: 50 of 50 successful.
 ```
 
-The manager declared one remote file, attached it to five tasks, and captured the standard output from each Linux command.
+Pass a task count to try a shorter run.
+
+```bash
+python taskvine-quickstart.py 5
+```
 
 ## 3. Connect the code to the execution model
 
 ### Define the local worker
 
 ```python
-factory = vine.Factory(manager=manager, batch_type="local", workers=1, timeout=60)
+factory = vine.Factory(manager=manager, batch_type="local", workers=1)
 ```
 
 `workers=1` sets both the minimum and maximum worker count to one.
@@ -83,22 +83,22 @@ factory = vine.Factory(manager=manager, batch_type="local", workers=1, timeout=6
 
 ```python
 with factory:
-    for keyword in keywords:
-        task = vine.Task(f"grep -i {keyword} warandpeace.txt | wc")
-        task.add_input(shared_text, "warandpeace.txt")
+    for value in range(0, ntasks):
+        task = vine.Task(f"sleep 1; echo Hello TaskVine {value} at $(date +%T)")
         task.set_cores(1)
         manager.submit(task)
 
-    for completed in manager.as_completed(pbar=True):
-        if completed.successful():
-            print(completed.output)
+    for task in manager.as_completed(pbar=True):
+        output = (task.output or "").rstrip("\n")
+        if task.successful():
+            print(f"Task {task.id} success output: {output}")
 ```
 
-Entering `with factory:` starts the worker factory. Each task runs the `grep`
-and `wc` pipeline in its own sandbox using the shared text. The
+Entering `with factory:` starts the worker factory. Each task requests one
+core and runs the shell command in its own sandbox. The
 `as_completed(pbar=True)` iterator displays progress and yields tasks in
 completion order. The manager captures each command’s standard output as
-`completed.output`. Leaving the block stops the factory. Press `Ctrl+C` in the
+`task.output`. Leaving the block stops the factory. Press `Ctrl+C` in the
 same terminal to interrupt the exercise.
 
 ## What you have learned
@@ -106,7 +106,7 @@ same terminal to interrupt the exercise.
 - A TaskVine manager defines and coordinates work.
 - A worker supplies execution resources. The local factory starts and manages that worker.
 - `vine.Task` describes a Unix command line.
-- Declared files are mapped into private task sandboxes.
+- Workers run each command in a private task sandbox.
 - Task results may complete in a different order from submission.
 
 ## TaskVine hands-on navigation

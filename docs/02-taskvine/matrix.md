@@ -204,8 +204,8 @@ Entering `with factory:` starts the factory. The
 `as_completed(pbar=True)` iterator shows progress and yields tasks in the
 order they finish. Leaving the block stops the factory.
 
-Unlike the quickstart's command task, `completed.output` is not captured
-command-line text. For a PythonTask, it is the value returned by
+The Quickstart reads captured command output from `task.output`. In this
+PythonTask example, `completed.output` contains the value returned by
 `multiply_matrix_files`.
 
 ## Task versus PythonTask
@@ -213,7 +213,7 @@ command-line text. For a PythonTask, it is the value returned by
 | `vine.Task` | `vine.PythonTask` |
 | --- | --- |
 | Executes a Unix command line | Executes a Python function |
-| Quickstart runs `grep` and `wc` | Matrix example runs `multiply_matrix_files` |
+| Quickstart runs `sleep` and `echo` | Matrix example runs `multiply_matrix_files` |
 | Standard output is command text | Output is the function's Python return value |
 | Useful for commands, scripts, and executables | Useful for Python-native computation |
 | Input and output files may be attached | Inherits Task file and resource methods |
