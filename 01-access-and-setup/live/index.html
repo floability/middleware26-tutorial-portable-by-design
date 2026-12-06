@@ -1361,15 +1361,15 @@ echo &quot;$CONDA_PREFIX&quot;
 <h2 id="4-check-taskvine-and-floability">4. Check TaskVine and Floability</h2>
 <p>Run:</p>
 <pre><code class="language-bash">vine_worker --version
+floability --version
 python -c &quot;import ndcctools.taskvine; print('TaskVine: OK')&quot;
 python -c &quot;import cloudpickle, matplotlib, numpy, onnxruntime, pandas; from PIL import Image; print('Scientific examples: OK')&quot;
-floability --help &gt;/dev/null &amp;&amp; echo &quot;Floability: OK&quot;
 sciunit --version &gt;/dev/null &amp;&amp; echo &quot;Sciunit: OK&quot;
 </code></pre>
-<p>You should finish with:</p>
+<p>Check that <code>vine_worker --version</code> reports 7.17.7 and <code>floability --version</code>
+reports 0.3.2. The remaining checks should include the following lines.</p>
 <pre><code class="language-text">TaskVine: OK
 Scientific examples: OK
-Floability: OK
 Sciunit: OK
 </code></pre>
 <p>The RAG-Lite exercise uses a separate prepared environment for its application

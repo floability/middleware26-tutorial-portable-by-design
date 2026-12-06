@@ -1260,7 +1260,7 @@ cd ~/tutorial
 <p>The repository contains the tutorial instructions, scripts, and examples. Run the remaining setup commands from the repository root.</p>
 <h2 id="2-create-the-tutorial-environment">2. Create the tutorial environment</h2>
 <p>From the repository root, create <code>tutorial-env</code> using <code>environment.yml</code>. It
-includes TaskVine 7.17.7, Floability, and the exercise dependencies. Activate
+includes TaskVine 7.17.7, Floability 0.3.2, and the exercise dependencies. Activate
 the environment before installing Sciunit with pip.</p>
 <pre><code class="language-bash">conda env create --file environment.yml
 conda activate tutorial-env
@@ -1277,18 +1277,18 @@ being installed in the active environment.</p>
 <p>Run:</p>
 <pre><code class="language-bash">python --version
 vine_worker --version
+floability --version
 sciunit --version
 python -c &quot;from sciunit2.command.exec_ import ExecCommand; print('Sciunit: OK')&quot;
 python -c &quot;import ndcctools.taskvine; print('TaskVine: OK')&quot;
 python -c &quot;import cloudpickle, matplotlib, numpy, onnxruntime, pandas; from PIL import Image; print('Scientific examples: OK')&quot;
-floability --help &gt;/dev/null &amp;&amp; echo &quot;Floability: OK&quot;
 python -m pip check
 </code></pre>
-<p>You should finish with:</p>
+<p>Check that <code>vine_worker --version</code> reports 7.17.7 and <code>floability --version</code>
+reports 0.3.2. The remaining checks should include the following lines.</p>
 <pre><code class="language-text">Sciunit: OK
 TaskVine: OK
 Scientific examples: OK
-Floability: OK
 No broken requirements found.
 </code></pre>
 <h2 id="4-understand-the-environment-layout">4. Understand the environment layout</h2>
