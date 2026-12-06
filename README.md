@@ -15,7 +15,7 @@ You can follow the tutorial in either of two ways:
 
 ## Tutorial Content
 
-* **Slides** — coming soon.
+* **Slides** — [TaskVine and Sciunit](https://docs.google.com/presentation/d/1e2JFOzICOrHIfSSw8wUmjQYOHnHD264haOwoWXQ-Azs/edit?usp=sharing) · [Floability](https://docs.google.com/presentation/d/1XD6TIsesOlJ6elJ7VN78FTmTiNeLaoi4FTrgc3tBd54/edit?usp=sharing).
 * **TaskVine exercises** — coming soon.
 * **Sciunit exercises** — coming soon.
 * **Floability exercises** — coming soon.
