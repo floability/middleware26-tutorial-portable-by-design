@@ -1079,26 +1079,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-get-the-backpack" class="md-nav__link">
+  <a href="#1-run-the-stateful-notebook-from-floability-hub" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Get the backpack
+        1. Run the stateful notebook from Floability Hub
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-run-the-stateful-notebook" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Run the stateful notebook
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Run the stateful notebook">
+    <nav class="md-nav" aria-label="1. Run the stateful notebook from Floability Hub">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1118,10 +1107,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-compare-the-execution-modes" class="md-nav__link">
+  <a href="#2-compare-the-execution-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Compare the execution modes
+        2. Compare the execution modes
       
     </span>
   </a>
@@ -1129,10 +1118,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-run-a-distributed-workflow-without-a-browser" class="md-nav__link">
+  <a href="#3-run-a-distributed-workflow-without-a-browser" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Run a distributed workflow without a browser
+        3. Run a distributed workflow without a browser
       
     </span>
   </a>
@@ -1276,26 +1265,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-get-the-backpack" class="md-nav__link">
+  <a href="#1-run-the-stateful-notebook-from-floability-hub" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Get the backpack
+        1. Run the stateful notebook from Floability Hub
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-run-the-stateful-notebook" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Run the stateful notebook
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2. Run the stateful notebook">
+    <nav class="md-nav" aria-label="1. Run the stateful notebook from Floability Hub">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1315,10 +1293,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-compare-the-execution-modes" class="md-nav__link">
+  <a href="#2-compare-the-execution-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Compare the execution modes
+        2. Compare the execution modes
       
     </span>
   </a>
@@ -1326,10 +1304,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-run-a-distributed-workflow-without-a-browser" class="md-nav__link">
+  <a href="#3-run-a-distributed-workflow-without-a-browser" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Run a distributed workflow without a browser
+        3. Run a distributed workflow without a browser
       
     </span>
   </a>
@@ -1460,27 +1438,20 @@ environment using the command for your setup:</p>
 <pre><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
-<h2 id="1-get-the-backpack">1. Get the backpack</h2>
-<p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<p>The backpack is already available in your tutorial workspace. Do not clone another copy on the live server.</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/backpacks/mobilenet-batch-inference
-</code></pre>
-<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<p>Download the backpack from <a href="https://github.com/floability-hub/mobilenet-batch-inference">Floability Hub</a>:</p>
-<pre><code class="language-bash">mkdir -p ~/tutorial/examples/backpacks
-git clone https://github.com/floability-hub/mobilenet-batch-inference.git \
-  ~/tutorial/examples/backpacks/mobilenet-batch-inference
-cd ~/tutorial/examples/backpacks/mobilenet-batch-inference
-</code></pre>
-<p><strong>Continue with either setup</strong></p>
+<h2 id="1-run-the-stateful-notebook-from-floability-hub">1. Run the stateful notebook from Floability Hub</h2>
 <p>The initial run downloads the ONNX model and prepares an inference environment,
 so allow more time and disk space than the basic matrix exercise.</p>
-<h2 id="2-run-the-stateful-notebook">2. Run the stateful notebook</h2>
 <p>The backpack has multiple eligible workflows, so every Floability command must select an entrypoint explicitly. Start the stateful Function Library notebook with local workers and ask Floability to copy its generated output directory back into the backpack:</p>
-<pre><code class="language-bash">floability run --backpack . \
+<pre><code class="language-bash">floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
 </code></pre>
+<div class="admonition note">
+<p class="admonition-title">Backpack directory</p>
+<p>By default, Floability clones the backpack to
+<code>~/floability-base-dir/backpacks/floability-hub/mobilenet-batch-inference</code>.
+To choose another directory, add <code>--clone-to /path/to/mobilenet-batch-inference</code>.</p>
+</div>
 <h3 id="open-jupyterlab">Open JupyterLab</h3>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
 <p>Floability is running on your own computer. Open the complete URL printed by
@@ -1520,10 +1491,10 @@ new tunnel command printed by Floability.</p>
 and press <code>Ctrl-C</code> to stop JupyterLab and its worker processes. Live
 participants should also return to the SSH tunnel terminal and press <code>Ctrl-C</code>.
 Inspect the generated files under:</p>
-<pre><code class="language-text">workflow/outputs/
+<pre><code class="language-text">~/floability-base-dir/backpacks/floability-hub/mobilenet-batch-inference/workflow/outputs/
 </code></pre>
 <p>The stateful run produces <code>stateful-serverless-summary.json</code> and <code>stateful-serverless-contact-sheet.jpg</code>.</p>
-<h2 id="3-compare-the-execution-modes">3. Compare the execution modes</h2>
+<h2 id="2-compare-the-execution-modes">2. Compare the execution modes</h2>
 <p>The backpack supports three ways to execute the same classification logic:</p>
 <table>
 <thead>
@@ -1551,8 +1522,10 @@ Inspect the generated files under:</p>
 </tr>
 </tbody>
 </table>
-<p>After stopping the stateful run, launch the ordinary PythonTask notebook:</p>
-<pre><code class="language-bash">floability run --backpack . \
+<p>After stopping the stateful run, launch the ordinary PythonTask notebook.
+If Floability prompts about saved changes, choose option <code>1</code> to keep your
+notebooks and outputs.</p>
+<pre><code class="language-bash">floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-python-task.ipynb \
   --sync-path outputs
 </code></pre>
@@ -1565,7 +1538,7 @@ new SSH tunnel with <code>Ctrl-C</code>. This run produces <code>python-task-sum
 <code>python-task-contact-sheet.jpg</code>.</p>
 <p>Compare the mode, timing, task metadata, model-load identifiers, and predictions recorded in the two JSON summaries. This small dataset illustrates the execution models, but it is not a performance benchmark.</p>
 <p>To try the worker-free mode, execute the Python entrypoint separately:</p>
-<pre><code class="language-bash">floability execute --backpack . \
+<pre><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --no-worker \
   --env-vars MOBILENET_EXECUTION_MODE=in-process \
@@ -1573,14 +1546,14 @@ new SSH tunnel with <code>Ctrl-C</code>. This run produces <code>python-task-sum
 </code></pre>
 <p><code>--no-worker</code> is required because <code>in-process</code> deliberately runs without a
 TaskVine worker.</p>
-<h2 id="4-run-a-distributed-workflow-without-a-browser">4. Run a distributed workflow without a browser</h2>
+<h2 id="3-run-a-distributed-workflow-without-a-browser">3. Run a distributed workflow without a browser</h2>
 <p>Either notebook can be executed non-interactively. For example, execute the stateful notebook with:</p>
-<pre><code class="language-bash">floability execute --backpack . \
+<pre><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
 </code></pre>
 <p>The backpack also provides a headless Python entrypoint:</p>
-<pre><code class="language-bash">floability execute --backpack . \
+<pre><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --sync-path outputs
 </code></pre>

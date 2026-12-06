@@ -893,10 +893,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-locate-the-backpack" class="md-nav__link">
+  <a href="#1-start-the-backpack-from-floability-hub" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Locate the backpack
+        1. Start the backpack from Floability Hub
       
     </span>
   </a>
@@ -904,10 +904,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-recognize-the-backpack-root" class="md-nav__link">
+  <a href="#2-open-jupyterlab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Recognize the backpack root
+        2. Open JupyterLab
       
     </span>
   </a>
@@ -915,10 +915,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-start-the-backpack" class="md-nav__link">
+  <a href="#3-run-the-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Start the backpack
+        3. Run the workflow
       
     </span>
   </a>
@@ -926,32 +926,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-open-jupyterlab" class="md-nav__link">
+  <a href="#4-save-and-stop-the-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Open JupyterLab
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-run-the-workflow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Run the workflow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-save-and-stop-the-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Save and stop the run
+        4. Save and stop the run
       
     </span>
   </a>
@@ -1211,10 +1189,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#1-locate-the-backpack" class="md-nav__link">
+  <a href="#1-start-the-backpack-from-floability-hub" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Locate the backpack
+        1. Start the backpack from Floability Hub
       
     </span>
   </a>
@@ -1222,10 +1200,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-recognize-the-backpack-root" class="md-nav__link">
+  <a href="#2-open-jupyterlab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Recognize the backpack root
+        2. Open JupyterLab
       
     </span>
   </a>
@@ -1233,10 +1211,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-start-the-backpack" class="md-nav__link">
+  <a href="#3-run-the-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Start the backpack
+        3. Run the workflow
       
     </span>
   </a>
@@ -1244,32 +1222,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-open-jupyterlab" class="md-nav__link">
+  <a href="#4-save-and-stop-the-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Open JupyterLab
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-run-the-workflow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Run the workflow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-save-and-stop-the-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Save and stop the run
+        4. Save and stop the run
       
     </span>
   </a>
@@ -1329,42 +1285,19 @@ environment using the command for your setup:</p>
 <pre><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
-<h2 id="1-locate-the-backpack">1. Locate the backpack</h2>
-<p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<p>The backpack is already available in your tutorial workspace. Do not clone
-another copy on the live server.</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/backpacks/matrix-multiplication
+<h2 id="1-start-the-backpack-from-floability-hub">1. Start the backpack from Floability Hub</h2>
+<p>You ran the first backpack from a directory. Here, <code>hub:NAME</code> runs an example
+from <a href="https://github.com/floability-hub">Floability Hub</a>. For another public
+GitHub repository, pass its full repository URL as
+<code>--backpack https://github.com/OWNER/REPO</code>.</p>
+<pre><code class="language-bash">floability run --backpack hub:matrix-multiplication
 </code></pre>
-<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<p>Download the backpack from
-<a href="https://github.com/floability-hub/matrix-multiplication">Floability Hub</a>:</p>
-<pre><code class="language-bash">mkdir -p ~/tutorial/examples/backpacks
-git clone https://github.com/floability-hub/matrix-multiplication.git \
-  ~/tutorial/examples/backpacks/matrix-multiplication
-cd ~/tutorial/examples/backpacks/matrix-multiplication
-</code></pre>
-<p><strong>Continue with either setup</strong></p>
-<p>Both setup paths now use the same backpack directory.</p>
-<h2 id="2-recognize-the-backpack-root">2. Recognize the backpack root</h2>
-<p>List its contents:</p>
-<pre><code class="language-bash">ls
-</code></pre>
-<p>You should see:</p>
-<pre><code class="language-text">README.md  compute  data  software  workflow
-</code></pre>
-<p>These directories are the backpack's workflow, software, data, and compute
-specifications. We will examine them in the next section.</p>
-<p>For this example:</p>
-<ul>
-<li><code>workflow/</code> contains the matrix-multiplication notebook;</li>
-<li><code>software/</code> requests Python, NumPy, and TaskVine;</li>
-<li><code>data/</code> declares ten public 200 by 200 matrix files; and</li>
-<li><code>compute/</code> requests two to four one-core workers.</li>
-</ul>
-<h2 id="3-start-the-backpack">3. Start the backpack</h2>
-<p>Run Floability from the backpack root:</p>
-<pre><code class="language-bash">floability run --backpack .
-</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Backpack directory</p>
+<p>By default, Floability clones the backpack to
+<code>~/floability-base-dir/backpacks/floability-hub/matrix-multiplication</code>.
+To choose another directory, add <code>--clone-to /path/to/matrix-multiplication</code>.</p>
+</div>
 <p>Do not add <code>--batch-type</code> for this exercise. Floability will launch local
 TaskVine workers on the tutorial machine. You do not need to start
 <code>vine_factory</code> or <code>vine_worker</code> in another terminal; Floability manages the
@@ -1375,7 +1308,7 @@ startup finishes, Floability prints the JupyterLab URLs and, for remote access,
 an SSH tunnel command.</p>
 <pre><code class="language-text">http://localhost:&lt;REMOTE_PORT&gt;/lab?token=&lt;TOKEN&gt;
 </code></pre>
-<h2 id="4-open-jupyterlab">4. Open JupyterLab</h2>
+<h2 id="2-open-jupyterlab">2. Open JupyterLab</h2>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
 <p>Floability is running on your own computer. Open the complete URL printed by
 Floability in your browser.</p>
@@ -1408,7 +1341,7 @@ run may print a different port. Do not reuse an earlier tunnel command: close
 the old tunnel with <code>Ctrl-C</code>, open a new terminal on your computer, and use the
 new command printed by Floability.</p>
 <p><strong>Continue with either setup</strong></p>
-<h2 id="5-run-the-workflow">5. Run the workflow</h2>
+<h2 id="3-run-the-workflow">3. Run the workflow</h2>
 <p>In JupyterLab, open:</p>
 <pre><code class="language-text">workflow/matrix-multiplication.ipynb
 </code></pre>
@@ -1419,7 +1352,7 @@ files and submits one multiplication for every unique pair:</p>
 <p>A successful run completes all 45 TaskVine tasks and reports the five matrix
 pairs with the largest Frobenius norms. Task completion order and worker
 addresses may differ between runs.</p>
-<h2 id="6-save-and-stop-the-run">6. Save and stop the run</h2>
+<h2 id="4-save-and-stop-the-run">4. Save and stop the run</h2>
 <p>Save the notebook in JupyterLab. Return to the terminal running Floability and
 press <code>Ctrl-C</code> once:</p>
 <pre><code class="language-text">Ctrl-C

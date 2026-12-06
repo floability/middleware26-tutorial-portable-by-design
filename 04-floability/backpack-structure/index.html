@@ -1300,12 +1300,14 @@ responsibility.</p>
 <li>distinguish portable backpack requirements from site-specific choices.</li>
 </ul>
 <h2 id="1-compare-the-two-backpacks">1. Compare the two backpacks</h2>
-<p>Return to the backpack directory:</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/backpacks
+<p>Set the paths to the two backpacks you ran. If you used <code>--clone-to</code> for
+the interactive run, use that directory for <code>NOTEBOOK_BACKPACK</code>.</p>
+<pre><code class="language-bash">SCRIPT_BACKPACK=&quot;$HOME/tutorial/examples/backpacks/matrix-multiplication-script&quot;
+NOTEBOOK_BACKPACK=&quot;$HOME/floability-base-dir/backpacks/floability-hub/matrix-multiplication&quot;
 </code></pre>
 <p>List the files in both backpacks:</p>
-<pre><code class="language-bash">find matrix-multiplication-script -maxdepth 2 -type f | sort
-find matrix-multiplication -maxdepth 2 -type f | sort
+<pre><code class="language-bash">find &quot;$SCRIPT_BACKPACK&quot; -maxdepth 2 -type f | sort
+find &quot;$NOTEBOOK_BACKPACK&quot; -maxdepth 2 -type f | sort
 </code></pre>
 <p>Both use the same backpack structure:</p>
 <pre><code class="language-text">backpack/
@@ -1363,12 +1365,11 @@ remain in the same locations:</p>
 </table>
 <h2 id="2-workflow-specification">2. Workflow specification</h2>
 <p>The script backpack contains a Python entrypoint:</p>
-<pre><code class="language-bash">ls matrix-multiplication-script/workflow
-sed -n '1,220p' \
-  matrix-multiplication-script/workflow/matrix-multiplication-script.py
+<pre><code class="language-bash">ls &quot;$SCRIPT_BACKPACK/workflow&quot;
+sed -n '1,220p' &quot;$SCRIPT_BACKPACK/workflow/matrix-multiplication-script.py&quot;
 </code></pre>
 <p>The interactive backpack contains a notebook:</p>
-<pre><code class="language-bash">ls matrix-multiplication/workflow
+<pre><code class="language-bash">ls &quot;$NOTEBOOK_BACKPACK/workflow&quot;
 </code></pre>
 <p>Floability runs the Python entrypoint to completion with <code>execute</code>. With
 <code>run</code>, it starts JupyterLab and lets you control the notebook interactively.
@@ -1376,8 +1377,8 @@ In both cases, the workflow creates a TaskVine manager and submits the matrix
 tasks.</p>
 <h2 id="3-software-specification">3. Software specification</h2>
 <p>Compare the requested Conda environments:</p>
-<pre><code class="language-bash">cat matrix-multiplication-script/software/environment.yml
-cat matrix-multiplication/software/environment.yml
+<pre><code class="language-bash">cat &quot;$SCRIPT_BACKPACK/software/environment.yml&quot;
+cat &quot;$NOTEBOOK_BACKPACK/software/environment.yml&quot;
 </code></pre>
 <p>Each file records the direct software requirements for its workflow, including
 Python, NumPy, and TaskVine. Floability creates the environment once, packs it
@@ -1385,8 +1386,8 @@ for workers, makes the prepared copy immutable, and can reuse it in later
 runs.</p>
 <h2 id="4-data-specification">4. Data specification</h2>
 <p>Inspect the beginning of each data specification:</p>
-<pre><code class="language-bash">sed -n '1,80p' matrix-multiplication-script/data/data.yml
-sed -n '1,80p' matrix-multiplication/data/data.yml
+<pre><code class="language-bash">sed -n '1,80p' &quot;$SCRIPT_BACKPACK/data/data.yml&quot;
+sed -n '1,80p' &quot;$NOTEBOOK_BACKPACK/data/data.yml&quot;
 </code></pre>
 <p>The entries describe where each matrix comes from and where it should appear
 inside the workflow directory. The script backpack also records exact file
@@ -1394,15 +1395,15 @@ sizes and SHA-256 checksums. Floability can download the inputs once, verify
 them, cache them, and stage them into later run instances.</p>
 <h2 id="5-compute-specification">5. Compute specification</h2>
 <p>Compare the worker requests:</p>
-<pre><code class="language-bash">cat matrix-multiplication-script/compute/compute.yml
-cat matrix-multiplication/compute/compute.yml
+<pre><code class="language-bash">cat &quot;$SCRIPT_BACKPACK/compute/compute.yml&quot;
+cat &quot;$NOTEBOOK_BACKPACK/compute/compute.yml&quot;
 </code></pre>
 <p>The compute specification records the intended worker range and the cores,
 memory, and disk requested for each worker. For the tutorial, both backpacks
 use small local workers.</p>
 <p>The backpack does not hard-code the site's scheduler. A deployment can select
 an available batch system at run time, for example:</p>
-<pre><code class="language-bash">floability execute --backpack matrix-multiplication-script \
+<pre><code class="language-bash">floability execute --backpack &quot;$SCRIPT_BACKPACK&quot; \
   --entrypoint matrix-multiplication-script.py \
   --batch-type slurm
 </code></pre>
