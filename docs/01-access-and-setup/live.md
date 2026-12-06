@@ -134,18 +134,18 @@ Run:
 
 ```bash
 vine_worker --version
+floability --version
 python -c "import ndcctools.taskvine; print('TaskVine: OK')"
 python -c "import cloudpickle, matplotlib, numpy, onnxruntime, pandas; from PIL import Image; print('Scientific examples: OK')"
-floability --help >/dev/null && echo "Floability: OK"
 sciunit --version >/dev/null && echo "Sciunit: OK"
 ```
 
-You should finish with:
+Check that `vine_worker --version` reports 7.17.7 and `floability --version`
+reports 0.3.2. The remaining checks should include the following lines.
 
 ```text
 TaskVine: OK
 Scientific examples: OK
-Floability: OK
 Sciunit: OK
 ```
 

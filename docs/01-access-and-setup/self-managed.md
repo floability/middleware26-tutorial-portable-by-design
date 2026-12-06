@@ -27,7 +27,7 @@ The repository contains the tutorial instructions, scripts, and examples. Run th
 ## 2. Create the tutorial environment
 
 From the repository root, create `tutorial-env` using `environment.yml`. It
-includes TaskVine 7.17.7, Floability, and the exercise dependencies. Activate
+includes TaskVine 7.17.7, Floability 0.3.2, and the exercise dependencies. Activate
 the environment before installing Sciunit with pip.
 
 ```bash
@@ -54,21 +54,21 @@ Run:
 ```bash
 python --version
 vine_worker --version
+floability --version
 sciunit --version
 python -c "from sciunit2.command.exec_ import ExecCommand; print('Sciunit: OK')"
 python -c "import ndcctools.taskvine; print('TaskVine: OK')"
 python -c "import cloudpickle, matplotlib, numpy, onnxruntime, pandas; from PIL import Image; print('Scientific examples: OK')"
-floability --help >/dev/null && echo "Floability: OK"
 python -m pip check
 ```
 
-You should finish with:
+Check that `vine_worker --version` reports 7.17.7 and `floability --version`
+reports 0.3.2. The remaining checks should include the following lines.
 
 ```text
 Sciunit: OK
 TaskVine: OK
 Scientific examples: OK
-Floability: OK
 No broken requirements found.
 ```
 
