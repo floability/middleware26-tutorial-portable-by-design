@@ -34,41 +34,24 @@ conda activate tutorial-env
 
 **Continue with either setup**
 
-## 1. Get the backpack
-
-<span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
-
-The backpack is already available in your tutorial workspace. Do not clone another copy on the live server.
-
-```bash
-cd ~/tutorial/examples/backpacks/mobilenet-batch-inference
-```
-
-<span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
-
-Download the backpack from [Floability Hub](https://github.com/floability-hub/mobilenet-batch-inference):
-
-```bash
-mkdir -p ~/tutorial/examples/backpacks
-git clone https://github.com/floability-hub/mobilenet-batch-inference.git \
-  ~/tutorial/examples/backpacks/mobilenet-batch-inference
-cd ~/tutorial/examples/backpacks/mobilenet-batch-inference
-```
-
-**Continue with either setup**
+## 1. Run the stateful notebook from Floability Hub
 
 The initial run downloads the ONNX model and prepares an inference environment,
 so allow more time and disk space than the basic matrix exercise.
 
-## 2. Run the stateful notebook
-
 The backpack has multiple eligible workflows, so every Floability command must select an entrypoint explicitly. Start the stateful Function Library notebook with local workers and ask Floability to copy its generated output directory back into the backpack:
 
 ```bash
-floability run --backpack . \
+floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
 ```
+
+!!! note "Backpack directory"
+
+    By default, Floability clones the backpack to
+    `~/floability-base-dir/backpacks/floability-hub/mobilenet-batch-inference`.
+    To choose another directory, add `--clone-to /path/to/mobilenet-batch-inference`.
 
 ### Open JupyterLab
 
@@ -127,12 +110,12 @@ participants should also return to the SSH tunnel terminal and press `Ctrl-C`.
 Inspect the generated files under:
 
 ```text
-workflow/outputs/
+~/floability-base-dir/backpacks/floability-hub/mobilenet-batch-inference/workflow/outputs/
 ```
 
 The stateful run produces `stateful-serverless-summary.json` and `stateful-serverless-contact-sheet.jpg`.
 
-## 3. Compare the execution modes
+## 2. Compare the execution modes
 
 The backpack supports three ways to execute the same classification logic:
 
@@ -142,10 +125,12 @@ The backpack supports three ways to execute the same classification logic:
 | `python-task` | In ordinary TaskVine PythonTasks | Each microbatch creates its own model session |
 | `stateful-serverless` | In TaskVine library functions | A worker-side library can reuse its loaded model session |
 
-After stopping the stateful run, launch the ordinary PythonTask notebook:
+After stopping the stateful run, launch the ordinary PythonTask notebook.
+If Floability prompts about saved changes, choose option `1` to keep your
+notebooks and outputs.
 
 ```bash
-floability run --backpack . \
+floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-python-task.ipynb \
   --sync-path outputs
 ```
@@ -163,7 +148,7 @@ Compare the mode, timing, task metadata, model-load identifiers, and predictions
 To try the worker-free mode, execute the Python entrypoint separately:
 
 ```bash
-floability execute --backpack . \
+floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --no-worker \
   --env-vars MOBILENET_EXECUTION_MODE=in-process \
@@ -173,12 +158,12 @@ floability execute --backpack . \
 `--no-worker` is required because `in-process` deliberately runs without a
 TaskVine worker.
 
-## 4. Run a distributed workflow without a browser
+## 3. Run a distributed workflow without a browser
 
 Either notebook can be executed non-interactively. For example, execute the stateful notebook with:
 
 ```bash
-floability execute --backpack . \
+floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
 ```
@@ -186,7 +171,7 @@ floability execute --backpack . \
 The backpack also provides a headless Python entrypoint:
 
 ```bash
-floability execute --backpack . \
+floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --sync-path outputs
 ```

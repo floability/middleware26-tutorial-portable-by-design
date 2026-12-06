@@ -17,17 +17,19 @@ responsibility.
 
 ## 1. Compare the two backpacks
 
-Return to the backpack directory:
+Set the paths to the two backpacks you ran. If you used `--clone-to` for
+the interactive run, use that directory for `NOTEBOOK_BACKPACK`.
 
 ```bash
-cd ~/tutorial/examples/backpacks
+SCRIPT_BACKPACK="$HOME/tutorial/examples/backpacks/matrix-multiplication-script"
+NOTEBOOK_BACKPACK="$HOME/floability-base-dir/backpacks/floability-hub/matrix-multiplication"
 ```
 
 List the files in both backpacks:
 
 ```bash
-find matrix-multiplication-script -maxdepth 2 -type f | sort
-find matrix-multiplication -maxdepth 2 -type f | sort
+find "$SCRIPT_BACKPACK" -maxdepth 2 -type f | sort
+find "$NOTEBOOK_BACKPACK" -maxdepth 2 -type f | sort
 ```
 
 Both use the same backpack structure:
@@ -61,15 +63,14 @@ remain in the same locations:
 The script backpack contains a Python entrypoint:
 
 ```bash
-ls matrix-multiplication-script/workflow
-sed -n '1,220p' \
-  matrix-multiplication-script/workflow/matrix-multiplication-script.py
+ls "$SCRIPT_BACKPACK/workflow"
+sed -n '1,220p' "$SCRIPT_BACKPACK/workflow/matrix-multiplication-script.py"
 ```
 
 The interactive backpack contains a notebook:
 
 ```bash
-ls matrix-multiplication/workflow
+ls "$NOTEBOOK_BACKPACK/workflow"
 ```
 
 Floability runs the Python entrypoint to completion with `execute`. With
@@ -82,8 +83,8 @@ tasks.
 Compare the requested Conda environments:
 
 ```bash
-cat matrix-multiplication-script/software/environment.yml
-cat matrix-multiplication/software/environment.yml
+cat "$SCRIPT_BACKPACK/software/environment.yml"
+cat "$NOTEBOOK_BACKPACK/software/environment.yml"
 ```
 
 Each file records the direct software requirements for its workflow, including
@@ -96,8 +97,8 @@ runs.
 Inspect the beginning of each data specification:
 
 ```bash
-sed -n '1,80p' matrix-multiplication-script/data/data.yml
-sed -n '1,80p' matrix-multiplication/data/data.yml
+sed -n '1,80p' "$SCRIPT_BACKPACK/data/data.yml"
+sed -n '1,80p' "$NOTEBOOK_BACKPACK/data/data.yml"
 ```
 
 The entries describe where each matrix comes from and where it should appear
@@ -110,8 +111,8 @@ them, cache them, and stage them into later run instances.
 Compare the worker requests:
 
 ```bash
-cat matrix-multiplication-script/compute/compute.yml
-cat matrix-multiplication/compute/compute.yml
+cat "$SCRIPT_BACKPACK/compute/compute.yml"
+cat "$NOTEBOOK_BACKPACK/compute/compute.yml"
 ```
 
 The compute specification records the intended worker range and the cores,
@@ -122,7 +123,7 @@ The backpack does not hard-code the site's scheduler. A deployment can select
 an available batch system at run time, for example:
 
 ```bash
-floability execute --backpack matrix-multiplication-script \
+floability execute --backpack "$SCRIPT_BACKPACK" \
   --entrypoint matrix-multiplication-script.py \
   --batch-type slurm
 ```

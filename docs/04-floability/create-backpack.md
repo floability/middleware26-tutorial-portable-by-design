@@ -168,7 +168,7 @@ command.
 
     Live participants can copy the complete SSH tunnel command printed by
     Floability. Use the same JupyterLab access process as in
-    [Run Your First Interactive Backpack](first-interactive-backpack.md#4-open-jupyterlab).
+    [Run Your First Interactive Backpack](first-interactive-backpack.md#2-open-jupyterlab).
 
     The remote port can change between runs. Close any tunnel from an earlier
     run with `Ctrl-C`, open a new terminal on your computer, and use the tunnel

@@ -37,64 +37,22 @@ conda activate tutorial-env
 
 **Continue with either setup**
 
-## 1. Locate the backpack
+## 1. Start the backpack from Floability Hub
 
-<span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
-
-The backpack is already available in your tutorial workspace. Do not clone
-another copy on the live server.
-
-```bash
-cd ~/tutorial/examples/backpacks/matrix-multiplication
-```
-
-<span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
-
-Download the backpack from
-[Floability Hub](https://github.com/floability-hub/matrix-multiplication):
+You ran the first backpack from a directory. Here, `hub:NAME` runs an example
+from [Floability Hub](https://github.com/floability-hub). For another public
+GitHub repository, pass its full repository URL as
+`--backpack https://github.com/OWNER/REPO`.
 
 ```bash
-mkdir -p ~/tutorial/examples/backpacks
-git clone https://github.com/floability-hub/matrix-multiplication.git \
-  ~/tutorial/examples/backpacks/matrix-multiplication
-cd ~/tutorial/examples/backpacks/matrix-multiplication
+floability run --backpack hub:matrix-multiplication
 ```
 
-**Continue with either setup**
+!!! note "Backpack directory"
 
-Both setup paths now use the same backpack directory.
-
-## 2. Recognize the backpack root
-
-List its contents:
-
-```bash
-ls
-```
-
-You should see:
-
-```text
-README.md  compute  data  software  workflow
-```
-
-These directories are the backpack's workflow, software, data, and compute
-specifications. We will examine them in the next section.
-
-For this example:
-
-- `workflow/` contains the matrix-multiplication notebook;
-- `software/` requests Python, NumPy, and TaskVine;
-- `data/` declares ten public 200 by 200 matrix files; and
-- `compute/` requests two to four one-core workers.
-
-## 3. Start the backpack
-
-Run Floability from the backpack root:
-
-```bash
-floability run --backpack .
-```
+    By default, Floability clones the backpack to
+    `~/floability-base-dir/backpacks/floability-hub/matrix-multiplication`.
+    To choose another directory, add `--clone-to /path/to/matrix-multiplication`.
 
 Do not add `--batch-type` for this exercise. Floability will launch local
 TaskVine workers on the tutorial machine. You do not need to start
@@ -110,7 +68,7 @@ an SSH tunnel command.
 http://localhost:<REMOTE_PORT>/lab?token=<TOKEN>
 ```
 
-## 4. Open JupyterLab
+## 2. Open JupyterLab
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
@@ -156,7 +114,7 @@ new command printed by Floability.
 
 **Continue with either setup**
 
-## 5. Run the workflow
+## 3. Run the workflow
 
 In JupyterLab, open:
 
@@ -175,7 +133,7 @@ A successful run completes all 45 TaskVine tasks and reports the five matrix
 pairs with the largest Frobenius norms. Task completion order and worker
 addresses may differ between runs.
 
-## 6. Save and stop the run
+## 4. Save and stop the run
 
 Save the notebook in JupyterLab. Return to the terminal running Floability and
 press `Ctrl-C` once:
