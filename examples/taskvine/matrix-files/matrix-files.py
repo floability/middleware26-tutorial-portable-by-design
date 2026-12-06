@@ -26,8 +26,8 @@ def multiply_matrix_files(input_a, input_b, output):
 
 
 def main():
-    manager = vine.Manager(port=0)
-    print(f"Listening on port: {manager.port}")
+    manager = vine.Manager(port=0, shortname="matrix-files")
+    print(f"TaskVine manager {manager.name} listening on port {manager.port}")
 
     OUTPUT_DIR.mkdir(exist_ok=True)
 

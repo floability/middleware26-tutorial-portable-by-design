@@ -60,8 +60,8 @@ worker:
 python - <<'PY'
 import ndcctools.taskvine as vine
 
-manager = vine.Manager(port=0)
-print(f"Manager port: {manager.port}", flush=True)
+manager = vine.Manager(port=0, shortname="separate-factory")
+print(f"TaskVine manager {manager.name} listening on port {manager.port}", flush=True)
 
 task = vine.Task("echo Hello from a worker")
 task.set_cores(1)

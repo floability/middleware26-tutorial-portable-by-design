@@ -137,9 +137,9 @@ def main():
     ]
 
     # Step 3: Create the manager.
-    manager = vine.Manager(port=0)
+    manager = vine.Manager(port=0, shortname="mobilenet-serverless")
     manager.tune("watch-library-logfiles", 1)
-    print(f"Listening on port: {manager.port}")
+    print(f"TaskVine manager {manager.name} listening on port {manager.port}")
 
     # Step 4: Declare the model, labels, and local images as TaskVine inputs.
     model_file = manager.declare_url(MODEL_URL, cache="workflow")

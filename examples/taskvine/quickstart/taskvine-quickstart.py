@@ -8,7 +8,7 @@ import ndcctools.taskvine as vine
 
 ntasks = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 
-manager = vine.Manager(port=0)
+manager = vine.Manager(port=0, shortname="quickstart")
 print(f"TaskVine manager {manager.name} listening on port {manager.port}")
 
 factory = vine.Factory(manager=manager, batch_type="local", workers=1)

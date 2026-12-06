@@ -12,8 +12,8 @@ def multiply_matrix(matrix_a, matrix_b):
 
 
 def main():
-    manager = vine.Manager(port=0)
-    print(f"Listening on port: {manager.port}")
+    manager = vine.Manager(port=0, shortname="matrix-basic")
+    print(f"TaskVine manager {manager.name} listening on port {manager.port}")
 
     # Four hardcoded matrices make two independent multiplication tasks.
     matrix_a = [[1, 2], [3, 4]]

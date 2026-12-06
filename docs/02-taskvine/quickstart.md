@@ -55,7 +55,8 @@ After a previous run, you may also see generated directories such as
 python taskvine-quickstart.py
 ```
 
-The program prints the manager's port, starts the local factory, and submits
+TaskVine generates the manager name from `shortname="quickstart"`. The program
+prints that name and the listening port, starts the local factory, and submits
 50 tasks. A progress bar tracks completion as results arrive. The program
 prints each task's result and ends with the following line when all tasks succeed.
 

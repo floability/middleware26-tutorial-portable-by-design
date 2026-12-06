@@ -137,10 +137,12 @@ the manager and workers.
 ### Create the manager
 
 ```python
-manager = vine.Manager(port=0)
+manager = vine.Manager(port=0, shortname="matrix-files")
+print(f"TaskVine manager {manager.name} listening on port {manager.port}")
 ```
 
-Port `0` selects an available port.
+Port `0` selects an available port. TaskVine generates the manager name from
+`shortname`.
 
 ### Declare inputs, intermediate files, and the final output
 
