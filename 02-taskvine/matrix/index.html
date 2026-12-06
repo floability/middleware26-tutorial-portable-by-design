@@ -1603,9 +1603,11 @@ inputs, multiplying them, writing the output, and returning the result. NumPy
 is an external dependency, so it must be available in the environment used by
 the manager and workers.</p>
 <h3 id="create-the-manager">Create the manager</h3>
-<pre><code class="language-python">manager = vine.Manager(port=0)
+<pre><code class="language-python">manager = vine.Manager(port=0, shortname=&quot;matrix-files&quot;)
+print(f&quot;TaskVine manager {manager.name} listening on port {manager.port}&quot;)
 </code></pre>
-<p>Port <code>0</code> selects an available port.</p>
+<p>Port <code>0</code> selects an available port. TaskVine generates the manager name from
+<code>shortname</code>.</p>
 <h3 id="declare-inputs-intermediate-files-and-the-final-output">Declare inputs, intermediate files, and the final output</h3>
 <pre><code class="language-python">matrix_a = manager.declare_file(str(DATA_DIR / &quot;matrix-a.csv&quot;))
 matrix_b = manager.declare_file(str(DATA_DIR / &quot;matrix-b.csv&quot;))

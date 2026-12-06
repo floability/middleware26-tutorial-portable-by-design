@@ -1165,8 +1165,8 @@ worker:</p>
 <pre><code class="language-bash">python - &lt;&lt;'PY'
 import ndcctools.taskvine as vine
 
-manager = vine.Manager(port=0)
-print(f&quot;Manager port: {manager.port}&quot;, flush=True)
+manager = vine.Manager(port=0, shortname=&quot;separate-factory&quot;)
+print(f&quot;TaskVine manager {manager.name} listening on port {manager.port}&quot;, flush=True)
 
 task = vine.Task(&quot;echo Hello from a worker&quot;)
 task.set_cores(1)
