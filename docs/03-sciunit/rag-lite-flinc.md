@@ -38,7 +38,7 @@ The output will be shown similar to this:
 ```
 Available kernels:
   python3    /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/python3
-  rag-lite   /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
+  raglite-flinc-env   /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
 ```
 
 Install FLINC and pass it the full path of the rag-lite kernel:
