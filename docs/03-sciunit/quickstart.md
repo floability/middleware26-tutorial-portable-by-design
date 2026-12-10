@@ -23,8 +23,9 @@ conda activate tutorial-env
 **Continue with either setup**
 
 ## Creating your Sciunit Project
-Create your first Sciunit project. This will help to keep all related executions in one place:
+Move into home folder and create your first Sciunit project. This will help to keep all related executions in one place:
 ```bash
+cd
 sciunit create project-quickstart
 ```
 This will show an output similar to this:
