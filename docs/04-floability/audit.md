@@ -272,8 +272,8 @@ new tunnel command printed by Floability.
 
 **Continue with either setup**
 
-Open `workflow/matrix-multiplication.ipynb` and run its cells. When you are
-finished, save the notebook and return to the terminal running Floability.
+In JupyterLab, open `matrix-multiplication.ipynb` and run its cells. When you
+are finished, save the notebook and return to the terminal running Floability.
 Press `Ctrl-C` to stop JupyterLab and its worker processes. Live participants
 should also return to the SSH tunnel terminal and press `Ctrl-C`. For another
 interactive run, open a new local terminal and use the new tunnel command and

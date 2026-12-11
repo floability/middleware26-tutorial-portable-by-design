@@ -174,7 +174,7 @@ command.
     run with `Ctrl-C`, open a new terminal on your computer, and use the tunnel
     command printed for this run.
 
-Open JupyterLab, select `workflow/my-taskvine-backpack.ipynb`, and run all
+Open JupyterLab, select `my-taskvine-backpack.ipynb`, and run all
 cells. The workflow should process two staged text files. Keep JupyterLab and
 the Floability terminal running for the next step.
 

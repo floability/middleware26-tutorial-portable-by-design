@@ -98,14 +98,9 @@ new tunnel command printed by Floability.
 
 **Continue with either setup**
 
-Open:
-
-```text
-workflow/mobilenet-serverless-taskvine.ipynb
-```
-
-Run all cells and save the notebook. Return to the terminal running Floability
-and press `Ctrl-C` to stop JupyterLab and its worker processes. Live
+In JupyterLab, open `mobilenet-serverless-taskvine.ipynb`, run all cells, and
+save the notebook. Return to the terminal running Floability and press
+`Ctrl-C` to stop JupyterLab and its worker processes. Live
 participants should also return to the SSH tunnel terminal and press `Ctrl-C`.
 Inspect the generated files under:
 
@@ -136,9 +131,9 @@ floability run --backpack hub:mobilenet-batch-inference \
 ```
 
 This second interactive run may use a different remote port. Open a new
-terminal on your computer and use the new tunnel command printed by
-Floability; do not reuse the tunnel from the stateful run. Open
-`workflow/mobilenet-python-task.ipynb`, run all cells, and save the notebook.
+terminal on your computer and use the tunnel command Floability prints for
+this run. In JupyterLab, open `mobilenet-python-task.ipynb`, run all cells,
+and save the notebook.
 Return to the terminal running Floability and press `Ctrl-C`, then close the
 new SSH tunnel with `Ctrl-C`. This run produces `python-task-summary.json` and
 `python-task-contact-sheet.jpg`.

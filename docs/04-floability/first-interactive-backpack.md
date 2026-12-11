@@ -116,14 +116,10 @@ new command printed by Floability.
 
 ## 3. Run the workflow
 
-In JupyterLab, open:
-
-```text
-workflow/matrix-multiplication.ipynb
-```
-
-Run the notebook cells in order. The notebook discovers ten staged matrix
-files and submits one multiplication for every unique pair:
+JupyterLab opens in the backpack’s `workflow` directory. Open
+`matrix-multiplication.ipynb` in the file browser and run the cells in order.
+The notebook discovers ten staged matrix files and submits one multiplication
+for every unique pair.
 
 ```text
 10 × 9 / 2 = 45 tasks
