@@ -599,10 +599,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#create-the-manager-and-declare-files" class="md-nav__link">
+  <a href="#create-the-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create the manager and declare files
+        Create the manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declare-the-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declare the files
       
     </span>
   </a>
@@ -621,10 +632,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-tasks-with-file-dependencies" class="md-nav__link">
+  <a href="#attach-files-to-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit tasks with file dependencies
+        Attach files to tasks
       
     </span>
   </a>
@@ -1310,10 +1321,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#create-the-manager-and-declare-files" class="md-nav__link">
+  <a href="#create-the-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create the manager and declare files
+        Create the manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declare-the-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declare the files
       
     </span>
   </a>
@@ -1332,10 +1354,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-tasks-with-file-dependencies" class="md-nav__link">
+  <a href="#attach-files-to-tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit tasks with file dependencies
+        Attach files to tasks
       
     </span>
   </a>
@@ -1452,16 +1474,39 @@ Output: outputs/result-abcd.csv
 </code></pre>
 <h2 id="how-the-matrix-example-works">How the matrix example works</h2>
 <h3 id="define-the-worker-function">Define the worker function</h3>
-<p><code>multiply_matrix_files</code> loads two CSVs with NumPy, multiplies the matrices,
-and saves the result to another CSV. It also returns the result as a Python
-list.</p>
-<h3 id="create-the-manager-and-declare-files">Create the manager and declare files</h3>
+<p>Each <code>vine.PythonTask</code> runs this Python function in its worker sandbox. It
+reads two matrices, writes their product to a CSV, and returns the product
+as a Python list.</p>
+<pre><code class="language-python">def multiply_matrix_files(input_a, input_b, output):
+    import numpy as np
+
+    matrix_a = np.loadtxt(input_a, delimiter=&quot;,&quot;)
+    matrix_b = np.loadtxt(input_b, delimiter=&quot;,&quot;)
+    result = np.matmul(matrix_a, matrix_b)
+    np.savetxt(output, result, delimiter=&quot;,&quot;, fmt=&quot;%g&quot;)
+    return result.tolist()
+</code></pre>
+<h3 id="create-the-manager">Create the manager</h3>
 <pre><code class="language-python">manager = vine.Manager(port=0, shortname=&quot;matrix-files&quot;)
 </code></pre>
-<p>As in the Quickstart, TaskVine picks an available port and generates the
-manager name from <code>shortname</code>. The manager uses <code>declare_file()</code> for the
-input CSVs and the final output, and <code>declare_temp()</code> for the two
-intermediate CSVs.</p>
+<p>In <code>main()</code>, <code>port=0</code> lets TaskVine choose an available port. It appends your
+username and a random eight-character hexadecimal suffix to <code>shortname</code>.
+For example, the printed manager name could be <code>matrix-files-user06-a1b2c3d4</code>.
+<a href="https://github.com/cooperative-computing-lab/cctools/blob/release/7.17.7/taskvine/src/bindings/python3/ndcctools/taskvine/manager.py#L170-L179">Manager source</a></p>
+<h3 id="declare-the-files">Declare the files</h3>
+<pre><code class="language-python">matrix_a = manager.declare_file(str(DATA_DIR / &quot;matrix-a.csv&quot;))
+matrix_b = manager.declare_file(str(DATA_DIR / &quot;matrix-b.csv&quot;))
+matrix_c = manager.declare_file(str(DATA_DIR / &quot;matrix-c.csv&quot;))
+matrix_d = manager.declare_file(str(DATA_DIR / &quot;matrix-d.csv&quot;))
+result_ab = manager.declare_temp()
+result_cd = manager.declare_temp()
+result_abcd = manager.declare_file(str(OUTPUT_DIR / &quot;result-abcd.csv&quot;))
+</code></pre>
+<p><code>declare_file()</code> tells the manager where to find the four inputs and where
+to save the final CSV. <code>declare_temp()</code> gives the manager a file handle for
+each intermediate result. The first two tasks create those CSVs on workers.
+TaskVine keeps them in the worker cluster for later tasks and deletes them
+when they are no longer needed. <a href="https://cctools.readthedocs.io/en/stable/taskvine/#declaring-files">TaskVine file declarations</a></p>
 <h3 id="start-the-inline-factory">Start the inline factory</h3>
 <pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, min_workers=1, max_workers=2, timeout=60)
 </code></pre>
@@ -1470,26 +1515,34 @@ local workers. With two workers, the first two tasks can run in parallel.
 With a standalone manager, you can also
 <a href="../#start-a-factory">run <code>vine_factory</code> in a separate terminal</a> using
 the full name printed by the manager.</p>
-<h3 id="submit-tasks-with-file-dependencies">Submit tasks with file dependencies</h3>
-<p>Each <code>PythonTask</code> calls <code>multiply_matrix_files</code> in its worker sandbox.
-The names in <code>add_input</code> and <code>add_output</code> match the filenames passed to that
-function. The first two tasks attach their results as temporary outputs.
-The final task uses those same file handles as inputs.</p>
-<pre><code class="language-python">result_ab = manager.declare_temp()
-result_cd = manager.declare_temp()
-
+<h3 id="attach-files-to-tasks">Attach files to tasks</h3>
+<p><code>add_input()</code> and <code>add_output()</code> assign each declared file a name inside the
+task's sandbox. Those names match the arguments passed to the function.
+For the first task, the worker reads <code>matrix-a.csv</code> and <code>matrix-b.csv</code>, then
+writes <code>result.csv</code> to the file tracked by <code>result_ab</code>.</p>
+<pre><code class="language-python">task_ab = vine.PythonTask(
+    multiply_matrix_files,
+    &quot;matrix-a.csv&quot;,
+    &quot;matrix-b.csv&quot;,
+    &quot;result.csv&quot;,
+)
+task_ab.add_input(matrix_a, &quot;matrix-a.csv&quot;)
+task_ab.add_input(matrix_b, &quot;matrix-b.csv&quot;)
 task_ab.add_output(result_ab, &quot;result.csv&quot;)
-task_cd.add_output(result_cd, &quot;result.csv&quot;)
-task_abcd.add_input(result_ab, &quot;result-ab.csv&quot;)
-task_abcd.add_input(result_cd, &quot;result-cd.csv&quot;)
 </code></pre>
-<p>These dependencies form a directed acyclic graph (DAG). TaskVine keeps the
-temporary CSVs on workers and schedules the final task once both are available.</p>
+<p>The final task takes <code>result_ab</code> and <code>result_cd</code> as inputs under its own
+sandbox names. The shared file handles tell TaskVine to wait for both
+products before scheduling the final multiplication. These dependencies form
+a directed acyclic graph (DAG).</p>
+<pre><code class="language-python">task_abcd.add_input(result_ab, &quot;result-ab.csv&quot;)
+task_abcd.add_input(result_cd, &quot;result-cd.csv&quot;)
+task_abcd.add_output(result_abcd, &quot;result.csv&quot;)
+</code></pre>
 <h3 id="collect-the-results">Collect the results</h3>
-<p>The manager submits all three tasks and then collects them in a single
+<p>The manager submits all three tasks before collecting results in a single
 <code>as_completed(pbar=True)</code> loop. The loop shows progress, checks for failures,
 and prints the Python list returned by each task from <code>completed.output</code>.
-TaskVine copies the final task's CSV to <code>outputs/result-abcd.csv</code>.</p>
+TaskVine saves the final CSV as <code>outputs/result-abcd.csv</code> on the manager.</p>
 <h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://cctools.readthedocs.io/en/stable/taskvine/">TaskVine documentation</a></li>
