@@ -80,6 +80,7 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
@@ -95,7 +96,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
+      <a href="." class="md-header__ellipsis md-header__home-link" aria-label="Tutorial home">
         <div class="md-header__topic">
           <span class="md-ellipsis">
             Portable by Design · Middleware 2026
@@ -108,7 +109,7 @@
             
           </span>
         </div>
-      </div>
+      </a>
     </div>
     
     
@@ -295,17 +296,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorial-at-a-glance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tutorial at a glance
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#tutorial-outline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -356,17 +346,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-the-tools-fit-together" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How the tools fit together
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#what-you-will-learn" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -382,17 +361,6 @@
     <span class="md-ellipsis">
       
         Related resources
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ready-to-begin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ready to begin?
       
     </span>
   </a>
@@ -418,8 +386,6 @@
       
         
           
-        
-      
         
       
         
@@ -476,34 +442,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="01-access-and-setup/live/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Live Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -1235,17 +1173,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorial-at-a-glance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tutorial at a glance
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#tutorial-outline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1296,17 +1223,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-the-tools-fit-together" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How the tools fit together
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#what-you-will-learn" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1322,17 +1238,6 @@
     <span class="md-ellipsis">
       
         Related resources
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ready-to-begin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ready to begin?
       
     </span>
   </a>
@@ -1361,17 +1266,10 @@
 
 <h1 id="portable-by-design">Portable by Design</h1>
 <h2 id="deploying-notebook-based-scientific-workflows-across-hpc-clusters">Deploying Notebook-based Scientific Workflows Across HPC Clusters</h2>
-<p>Middleware 2026 hands-on tutorial</p>
-<p>Scientific workflows can be difficult to reproduce and move between high-performance computing (HPC) systems. Software stacks differ, data may live in site-specific locations, and each cluster exposes its own resources and execution environment.</p>
-<p>This hands-on tutorial introduces three complementary open-source tools—<strong>TaskVine</strong>, <strong>Sciunit</strong>, and <strong>Floability</strong>—for addressing these challenges. You will build a distributed workflow with TaskVine, capture a reproducible execution with Sciunit, and deploy a portable notebook-based workflow as a Floability backpack.</p>
-<p>Short presentations introduce each concept, followed immediately by guided exercises that put it into practice.</p>
-<h2 id="tutorial-at-a-glance">Tutorial at a glance</h2>
-<ul>
-<li><strong>Format:</strong> short presentations and guided hands-on exercises</li>
-<li><strong>Duration:</strong> 3 hours total, including a 15-minute break</li>
-<li><strong>Tools:</strong> TaskVine, Sciunit, and Floability</li>
-<li><strong>Setup:</strong> prepared tutorial server or a self-managed x86-64 Linux system</li>
-</ul>
+<p>In this three-hour hands-on tutorial at Middleware 2026, you’ll run distributed
+tasks with <strong>TaskVine</strong>, capture and repeat workflows with <strong>Sciunit</strong>, and
+package notebook workflows for portable deployment with <strong>Floability</strong>.</p>
+<p>Use the prepared tutorial server or your own x86-64 Linux system.</p>
 <h2 id="tutorial-outline">Tutorial outline</h2>
 <h3 id="part-i-taskvine-and-sciunit-90-minutes">Part I — TaskVine and Sciunit · 90 minutes</h3>
 <table>
@@ -1391,7 +1289,7 @@
 <tr>
 <td style="text-align: right;">15 min</td>
 <td><strong>Access, setup, and TaskVine quickstart</strong></td>
-<td><a href="01-access-and-setup/">Setup</a> · <a href="02-taskvine/quickstart/">Hands-on</a></td>
+<td><a href="01-access-and-setup/">Live setup</a> · <a href="02-taskvine/quickstart/">Hands-on</a></td>
 </tr>
 <tr>
 <td style="text-align: right;">35 min</td>
@@ -1453,16 +1351,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="how-the-tools-fit-together">How the tools fit together</h2>
-<p><strong>TaskVine</strong> provides the distributed execution layer. A manager creates tasks, workers obtain those tasks dynamically, and TaskVine moves required files and returns results.</p>
-<p><strong>Sciunit</strong> captures an execution and its dependencies so that it can be inspected and reproduced outside the original environment.</p>
-<p><strong>Floability</strong> packages a workflow with its software, data, and compute specifications in a portable deployment unit called a <strong>backpack</strong>. It prepares the execution environment and connects the workflow to computing resources through TaskVine.</p>
 <h2 id="what-you-will-learn">What you will learn</h2>
-<p>By the end of the tutorial, you will be able to:</p>
 <ul>
-<li>build and run a distributed workflow with TaskVine;</li>
-<li>capture and reproduce an application with Sciunit; and</li>
-<li>package and run script or notebook workflows as Floability backpacks.</li>
+<li>Build and run a distributed workflow with TaskVine.</li>
+<li>Capture and reproduce an application with Sciunit.</li>
+<li>Package and run script or notebook workflows as Floability backpacks.</li>
 </ul>
 <h2 id="related-resources">Related resources</h2>
 <ul>
@@ -1471,8 +1364,6 @@
 <li><a href="https://floability.readthedocs.io/">Floability documentation</a></li>
 <li><a href="https://github.com/floability-hub">Floability Hub</a></li>
 </ul>
-<h2 id="ready-to-begin">Ready to begin?</h2>
-<p>Start by connecting to the prepared tutorial environment or setting up the exercises on your own Linux system.</p>
 <p><a href="01-access-and-setup/"><strong>Go to Access and Setup →</strong></a></p>
 
 

@@ -82,6 +82,7 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
@@ -97,7 +98,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
+      <a href="../.." class="md-header__ellipsis md-header__home-link" aria-label="Tutorial home">
         <div class="md-header__topic">
           <span class="md-ellipsis">
             Portable by Design · Middleware 2026
@@ -110,7 +111,7 @@
             
           </span>
         </div>
-      </div>
+      </a>
     </div>
     
     
@@ -261,8 +262,6 @@
       
         
       
-        
-      
     
     
     
@@ -315,34 +314,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../01-access-and-setup/live/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Live Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -555,22 +526,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-read-the-code" class="md-nav__link">
+  <a href="#how-the-quickstart-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Read the code
+        How the Quickstart works
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Read the code">
+    <nav class="md-nav" aria-label="How the Quickstart works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#define-the-local-worker" class="md-nav__link">
+  <a href="#create-the-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Define the local worker
+        Create the manager
       
     </span>
   </a>
@@ -578,10 +549,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-tasks-and-collect-results" class="md-nav__link">
+  <a href="#start-the-inline-factory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit tasks and collect results
+        Start the inline factory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit-the-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Submit the tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collect-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect the results
       
     </span>
   </a>
@@ -1228,22 +1221,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-read-the-code" class="md-nav__link">
+  <a href="#how-the-quickstart-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Read the code
+        How the Quickstart works
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Read the code">
+    <nav class="md-nav" aria-label="How the Quickstart works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#define-the-local-worker" class="md-nav__link">
+  <a href="#create-the-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Define the local worker
+        Create the manager
       
     </span>
   </a>
@@ -1251,10 +1244,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-tasks-and-collect-results" class="md-nav__link">
+  <a href="#start-the-inline-factory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit tasks and collect results
+        Start the inline factory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit-the-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Submit the tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collect-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect the results
       
     </span>
   </a>
@@ -1326,31 +1341,48 @@ ls
 <h2 id="2-run-the-quickstart">2. Run the quickstart</h2>
 <pre class="copy"><code class="language-bash">python taskvine-quickstart.py
 </code></pre>
-<p>On success, the program prints this summary.</p>
+<p>A successful run ends with this summary.</p>
 <pre><code class="language-text">All tasks complete: 50 of 50 successful.
 </code></pre>
-<p>Pass a task count to try a shorter run.</p>
-<pre class="copy"><code class="language-bash">python taskvine-quickstart.py 5
+<h2 id="how-the-quickstart-works">How the Quickstart works</h2>
+<h3 id="create-the-manager">Create the manager</h3>
+<p>The script sets <code>ntasks</code> to 50 for the default run and creates the manager
+that will schedule those tasks.</p>
+<pre><code class="language-python">manager = vine.Manager(port=0, shortname=&quot;quickstart&quot;)
+print(f&quot;TaskVine manager {manager.name} listening on port {manager.port}&quot;)
 </code></pre>
-<h2 id="3-read-the-code">3. Read the code</h2>
-<p><code>vine.Manager(port=0, shortname="quickstart")</code> picks an available port and
-generates a manager name from <code>quickstart</code>.</p>
-<h3 id="define-the-local-worker">Define the local worker</h3>
+<p><code>port=0</code> selects an available port. TaskVine generates the manager's name
+from <code>shortname</code>, and the program prints the name and port.</p>
+<h3 id="start-the-inline-factory">Start the inline factory</h3>
 <pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, workers=1)
 </code></pre>
-<p>The <code>with factory:</code> block starts one local worker and stops the factory on
-exit.</p>
-<h3 id="submit-tasks-and-collect-results">Submit tasks and collect results</h3>
-<p><code>manager.submit(task)</code> queues a <code>vine.Task</code> that runs a shell command in a
-worker sandbox. <code>task.set_cores(1)</code> requests one core.
-<code>manager.as_completed(pbar=True)</code> shows progress and yields tasks as they
-finish. The command's standard output is available as <code>task.output</code>.</p>
+<p>This configures an inline factory to manage one local worker. Entering
+<code>with factory:</code> starts the factory, and leaving the block stops it.
+With a standalone manager, you can also
+<a href="../#start-a-factory">run <code>vine_factory</code> in a separate terminal</a>.</p>
+<h3 id="submit-the-tasks">Submit the tasks</h3>
+<p>Inside the factory block, the program creates and submits one task per
+sequence number.</p>
+<pre><code class="language-python">for value in range(0, ntasks):
+    task = vine.Task(f&quot;sleep 1; echo Hello TaskVine {value} at $(date +%T)&quot;)
+    task.set_cores(1)
+    manager.submit(task)
+</code></pre>
+<p>Each task requests one core. In its sandbox, it waits one second and prints a
+greeting with its sequence number and the time. <code>manager.submit(task)</code> queues
+the task for a worker.</p>
+<h3 id="collect-the-results">Collect the results</h3>
+<p><code>manager.as_completed(pbar=True)</code> displays a progress bar and yields tasks as
+they finish. The program reads each command’s standard output from
+<code>task.output</code> and counts tasks for which <code>task.successful()</code> is true.
+It reports the exit code for a failed command or the TaskVine result for an
+incomplete task. After the factory stops, the final <code>print</code> reports how many
+of the submitted tasks succeeded.</p>
 <h2 id="taskvine-hands-on-navigation">TaskVine hands-on navigation</h2>
 <ul>
-<li>See how to <a href="../#run-the-factory-separately">run a factory in a separate terminal</a>.</li>
-<li>Continue to <a href="../matrix/">Matrix Multiplication with TaskVine</a>.</li>
 <li>Preview <a href="../mobilenet/">MobileNet Batch Inference</a>.</li>
 </ul>
+<p><a href="../matrix/"><strong>Continue to Matrix Multiplication with TaskVine →</strong></a></p>
 
 
 

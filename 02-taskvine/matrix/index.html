@@ -82,6 +82,7 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
@@ -97,7 +98,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
+      <a href="../.." class="md-header__ellipsis md-header__home-link" aria-label="Tutorial home">
         <div class="md-header__topic">
           <span class="md-ellipsis">
             Portable by Design · Middleware 2026
@@ -110,7 +111,7 @@
             
           </span>
         </div>
-      </div>
+      </a>
     </div>
     
     
@@ -261,8 +262,6 @@
       
         
       
-        
-      
     
     
     
@@ -315,34 +314,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../01-access-and-setup/live/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Live Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -605,22 +576,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-read-the-code" class="md-nav__link">
+  <a href="#how-the-matrix-example-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Read the code
+        How the matrix example works
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. Read the code">
+    <nav class="md-nav" aria-label="How the matrix example works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#define-the-local-workers" class="md-nav__link">
+  <a href="#define-the-worker-function" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Define the local workers
+        Define the worker function
       
     </span>
   </a>
@@ -628,10 +599,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#follow-the-file-dependencies" class="md-nav__link">
+  <a href="#create-the-manager-and-declare-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Follow the file dependencies
+        Create the manager and declare files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-the-inline-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start the inline factory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit-tasks-with-file-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Submit tasks with file dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collect-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect the results
       
     </span>
   </a>
@@ -1283,22 +1287,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-read-the-code" class="md-nav__link">
+  <a href="#how-the-matrix-example-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Read the code
+        How the matrix example works
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. Read the code">
+    <nav class="md-nav" aria-label="How the matrix example works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#define-the-local-workers" class="md-nav__link">
+  <a href="#define-the-worker-function" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Define the local workers
+        Define the worker function
       
     </span>
   </a>
@@ -1306,10 +1310,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#follow-the-file-dependencies" class="md-nav__link">
+  <a href="#create-the-manager-and-declare-files" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Follow the file dependencies
+        Create the manager and declare files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-the-inline-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start the inline factory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit-tasks-with-file-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Submit tasks with file dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collect-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect the results
       
     </span>
   </a>
@@ -1364,12 +1401,8 @@
 
 
 <h1 id="matrix-multiplication-with-taskvine">Matrix Multiplication with TaskVine</h1>
-<p>The quickstart used <code>vine.Task</code> to execute a Linux command. This exercise
-introduces <code>vine.PythonTask</code>, which executes a Python function with Python
-arguments and returns the function's value as <code>task.output</code>.</p>
-<p>The first two PythonTasks multiply pairs of matrices stored as CSV files. A
-third task multiplies their results to compute <code>(A × B) × (C × D)</code>. Each
-task reads declared inputs in its worker sandbox and writes a CSV result.</p>
+<p>This example uses <code>vine.PythonTask</code> to multiply matrices stored in CSV files.
+Two tasks compute <code>A × B</code> and <code>C × D</code>, and a third multiplies those results.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Complete <a href="../../01-access-and-setup/">Access and Setup</a> before starting.
 Both setup routes place the repository at <code>~/tutorial</code> and provide the matrix
@@ -1396,40 +1429,9 @@ ls
 <p>After a previous run, you may also see generated directories such as
 <code>vine-run-info</code> or <code>outputs</code>. This is normal.</p>
 <h2 id="2-check-the-matrix-dependencies">2. Check the matrix dependencies</h2>
-<p>Use the active <code>tutorial-env</code> for the tutorial. The example directory also
-contains a standalone <code>environment.yml</code> for running the example separately.</p>
-<table>
-<thead>
-<tr>
-<th>Dependency</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Python</td>
-<td>Runs the manager and the function on workers.</td>
-</tr>
-<tr>
-<td>TaskVine (<code>ndcctools</code>)</td>
-<td>Provides the manager, PythonTask, worker, and factory.</td>
-</tr>
-<tr>
-<td><code>cloudpickle</code></td>
-<td>Serializes the Python function, its arguments, and its return value.</td>
-</tr>
-<tr>
-<td>NumPy</td>
-<td>Reads, multiplies, and writes the CSV matrices.</td>
-</tr>
-</tbody>
-</table>
-<p>A PythonTask serializes Python code and values; it does not automatically
-install imported third-party libraries. Because <code>multiply_matrix_files</code>
-imports NumPy, NumPy must be available in the worker's Python environment.
-The Python program starts the local factory and its workers from the active
-<code>tutorial-env</code>, so they use the same dependencies.</p>
-<p>Confirm the important imports:</p>
+<p>TaskVine uses <code>cloudpickle</code> to send the Python function and its arguments
+to a worker. The worker needs NumPy to run the function. The local workers
+use the active <code>tutorial-env</code>. Check the imports before running the example.</p>
 <pre class="copy"><code class="language-bash">python -c &quot;import cloudpickle, numpy; import ndcctools.taskvine; print('PythonTask environment: OK')&quot;
 </code></pre>
 <h2 id="3-run-the-example">3. Run the example</h2>
@@ -1448,17 +1450,31 @@ Output: outputs/result-abcd.csv
 <p>Inspect the final CSV:</p>
 <pre class="copy"><code class="language-bash">cat outputs/result-abcd.csv
 </code></pre>
-<h2 id="5-read-the-code">5. Read the code</h2>
-<h3 id="define-the-local-workers">Define the local workers</h3>
+<h2 id="how-the-matrix-example-works">How the matrix example works</h2>
+<h3 id="define-the-worker-function">Define the worker function</h3>
+<p><code>multiply_matrix_files</code> loads two CSVs with NumPy, multiplies the matrices,
+and saves the result to another CSV. It also returns the result as a Python
+list.</p>
+<h3 id="create-the-manager-and-declare-files">Create the manager and declare files</h3>
+<pre><code class="language-python">manager = vine.Manager(port=0, shortname=&quot;matrix-files&quot;)
+</code></pre>
+<p>As in the Quickstart, TaskVine picks an available port and generates the
+manager name from <code>shortname</code>. The manager uses <code>declare_file()</code> for the
+input CSVs and the final output, and <code>declare_temp()</code> for the two
+intermediate CSVs.</p>
+<h3 id="start-the-inline-factory">Start the inline factory</h3>
 <pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, min_workers=1, max_workers=2, timeout=60)
 </code></pre>
-<p>The factory can start a second local worker so the first two tasks can run
-in parallel.</p>
-<h3 id="follow-the-file-dependencies">Follow the file dependencies</h3>
+<p>The <code>with factory:</code> block runs an inline factory that manages one or two
+local workers. With two workers, the first two tasks can run in parallel.
+With a standalone manager, you can also
+<a href="../#start-a-factory">run <code>vine_factory</code> in a separate terminal</a> using
+the full name printed by the manager.</p>
+<h3 id="submit-tasks-with-file-dependencies">Submit tasks with file dependencies</h3>
 <p>Each <code>PythonTask</code> calls <code>multiply_matrix_files</code> in its worker sandbox.
 The names in <code>add_input</code> and <code>add_output</code> match the filenames passed to that
-function. The temporary file handles connect the two producer tasks to the
-final task.</p>
+function. The first two tasks attach their results as temporary outputs.
+The final task uses those same file handles as inputs.</p>
 <pre><code class="language-python">result_ab = manager.declare_temp()
 result_cd = manager.declare_temp()
 
@@ -1467,10 +1483,13 @@ task_cd.add_output(result_cd, &quot;result.csv&quot;)
 task_abcd.add_input(result_ab, &quot;result-ab.csv&quot;)
 task_abcd.add_input(result_cd, &quot;result-cd.csv&quot;)
 </code></pre>
-<p>These dependencies form a directed acyclic graph (DAG). The manager submits
-all three tasks before collecting results in one <code>as_completed(pbar=True)</code>
-loop. TaskVine keeps the temporary CSVs on workers and schedules the final
-task once both are available.</p>
+<p>These dependencies form a directed acyclic graph (DAG). TaskVine keeps the
+temporary CSVs on workers and schedules the final task once both are available.</p>
+<h3 id="collect-the-results">Collect the results</h3>
+<p>The manager submits all three tasks and then collects them in a single
+<code>as_completed(pbar=True)</code> loop. The loop shows progress, checks for failures,
+and prints the Python list returned by each task from <code>completed.output</code>.
+TaskVine copies the final task's CSV to <code>outputs/result-abcd.csv</code>.</p>
 <h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://cctools.readthedocs.io/en/stable/taskvine/">TaskVine documentation</a></li>
@@ -1481,8 +1500,8 @@ task once both are available.</p>
 <ul>
 <li>Return to the <a href="../">TaskVine overview and exercises</a>.</li>
 <li>Review the <a href="../quickstart/">TaskVine Quickstart</a>.</li>
-<li>Continue to <a href="../mobilenet/">MobileNet Batch Inference</a>.</li>
 </ul>
+<p><a href="../mobilenet/"><strong>Continue to MobileNet Batch Inference →</strong></a></p>
 
 
 

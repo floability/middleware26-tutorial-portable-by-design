@@ -16,7 +16,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="live/">
+        <link rel="next" href="self-managed/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Choose Your Setup - Portable by Design · Middleware 2026</title>
+        <title>Live Tutorial - Portable by Design · Middleware 2026</title>
       
     
     
@@ -82,6 +82,7 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
@@ -97,7 +98,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
+      <a href=".." class="md-header__ellipsis md-header__home-link" aria-label="Tutorial home">
         <div class="md-header__topic">
           <span class="md-ellipsis">
             Portable by Design · Middleware 2026
@@ -106,11 +107,11 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Choose Your Setup
+              Live Tutorial
             
           </span>
         </div>
-      </div>
+      </a>
     </div>
     
     
@@ -263,8 +264,6 @@
       
         
       
-        
-      
     
     
     
@@ -317,34 +316,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="live/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Live Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -1065,10 +1036,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#attending-the-live-tutorial" class="md-nav__link">
+  <a href="#macos-and-linux" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Attending the live tutorial
+        macOS and Linux
       
     </span>
   </a>
@@ -1076,10 +1047,65 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#following-the-tutorial-on-your-own" class="md-nav__link">
+  <a href="#windows" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Following the tutorial on your own
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-check-your-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Check your account
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-find-the-tutorial-repository-and-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Find the tutorial repository and examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-activate-the-tutorial-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Activate the tutorial tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-check-taskvine-and-floability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Check TaskVine and Floability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#you-are-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        You are ready
       
     </span>
   </a>
@@ -1107,25 +1133,106 @@
 
 
 <h1 id="access-and-setup">Access and Setup</h1>
-<p>Choose how you’ll follow the Middleware 2026 tutorial.</p>
-<h2 id="attending-the-live-tutorial">Attending the live tutorial</h2>
+<p>If you’re attending the live tutorial, you’ll receive a credential card with
+your <strong>username</strong>, <strong>password</strong>, and <strong>server IP address</strong>. Use the details on
+your card to follow the steps on this page.</p>
+<p>If you’re following the tutorial on your own, see
+<a href="self-managed/">Create your own environment</a>.</p>
 <p><span class="tutorial-route-badge tutorial-route--live">Live tutorial</span></p>
-<p>You should have received a credential card containing:</p>
-<ul>
-<li>Your username.</li>
-<li>Your password.</li>
-<li>Your assigned tutorial server.</li>
-</ul>
-<p>Continue to <a href="live/"><strong>Connect to the tutorial server</strong></a>.</p>
-<p>The live environment is already prepared. You do <strong>not</strong> need to install Conda, TaskVine, Floability, or any other tutorial software.</p>
-<h2 id="following-the-tutorial-on-your-own">Following the tutorial on your own</h2>
-<p><span class="tutorial-route-badge tutorial-route--self-managed">Self-managed</span></p>
-<p>If you are running the exercises on your own x86-64 Linux computer or server, continue to <a href="self-managed/"><strong>Create your own environment</strong></a>.</p>
-<p>You will create a local Conda environment containing the tools used in the tutorial.</p>
-<hr />
+<div class="admonition tip">
+<p class="admonition-title">Angle-bracket values need editing</p>
+<p>Amber text inside angle brackets, such as <code>&lt;USERNAME&gt;</code> or <code>&lt;SERVER&gt;</code>, marks a value you must replace. The rest of the command remains unchanged.</p>
+</div>
+<h2 id="macos-and-linux">macOS and Linux</h2>
+<p>Open Terminal and connect with:</p>
+<pre><code class="language-bash">ssh &lt;USERNAME&gt;@&lt;SERVER&gt;
+</code></pre>
+<p>Replace <code>&lt;USERNAME&gt;</code> and <code>&lt;SERVER&gt;</code> with the values printed on your card.</p>
+<h2 id="windows">Windows</h2>
+<p>Open <strong>PowerShell</strong> or Windows Terminal to check whether SSH is already installed:</p>
+<pre class="copy"><code class="language-powershell">ssh -V
+</code></pre>
+<p>If that prints an OpenSSH version, you are ready to connect.</p>
+<p>If <code>ssh</code> is not recognized, open <strong>PowerShell</strong> as <strong>Administrator</strong> and <strong>install</strong> the OpenSSH Client:</p>
+<pre class="copy"><code class="language-powershell">Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0
+</code></pre>
+<p>After installation, verify it:</p>
+<pre class="copy"><code class="language-powershell">ssh -V
+</code></pre>
+<p>If that prints an OpenSSH version, SSH is ready to use.</p>
+<p>Connect with:</p>
+<pre><code class="language-powershell">ssh &lt;USERNAME&gt;@&lt;SERVER&gt;
+</code></pre>
+<p>Replace <code>&lt;USERNAME&gt;</code> and <code>&lt;SERVER&gt;</code> with the values printed on your card.</p>
+<p>The first connection may ask whether you want to trust the server. Enter:</p>
+<pre><code class="language-text">yes
+</code></pre>
+<p>Then enter your password.</p>
 <blockquote>
-<p><strong>Live participants:</strong> Do not install another copy of Conda or modify software under <code>/opt/tutorial</code>. Your exercises and Floability environments will be created inside your own account.</p>
+<p>Your password will not appear on screen while you type. This is normal.</p>
 </blockquote>
+<h2 id="1-check-your-account">1. Check your account</h2>
+<p>After logging in, run:</p>
+<pre class="copy"><code class="language-bash">whoami
+hostname
+pwd
+</code></pre>
+<p><code>whoami</code> should show the username printed on your card, and your home directory should be:</p>
+<pre><code class="language-text">/home/&lt;USERNAME&gt;
+</code></pre>
+<p>Now confirm that your tutorial workspace is writable:</p>
+<pre class="copy"><code class="language-bash">printf 'access works\n' &gt; ~/tutorial/access-test.txt
+cat ~/tutorial/access-test.txt
+rm ~/tutorial/access-test.txt
+</code></pre>
+<p>You should see:</p>
+<pre><code class="language-text">access works
+</code></pre>
+<p>Your home directory and tutorial workspace belong to your account. Always use the username and server assigned to you.</p>
+<h2 id="2-find-the-tutorial-repository-and-examples">2. Find the tutorial repository and examples</h2>
+<p>All tutorial instructions, scripts, and examples are already available in your workspace. Do not clone another copy of the repository on the live server.</p>
+<pre class="copy"><code class="language-bash">cd ~/tutorial
+ls
+</code></pre>
+<p>You should see the main repository files and directories:</p>
+<pre><code class="language-text">README.md  docs  examples  mkdocs.yml  scripts
+</code></pre>
+<h2 id="3-activate-the-tutorial-tools">3. Activate the tutorial tools</h2>
+<p>The tutorial software is installed in a shared, read-only environment.</p>
+<p>Activate it with:</p>
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
+</code></pre>
+<p>Confirm that the environment is active:</p>
+<pre class="copy"><code class="language-bash">python --version
+echo &quot;$CONDA_PREFIX&quot;
+</code></pre>
+<p><code>CONDA_PREFIX</code> should point somewhere under:</p>
+<pre><code class="language-text">/opt/tutorial/
+</code></pre>
+<h2 id="4-check-taskvine-and-floability">4. Check TaskVine and Floability</h2>
+<p>Run:</p>
+<pre class="copy"><code class="language-bash">vine_worker --version
+floability --version
+python -c &quot;import ndcctools.taskvine; print('TaskVine: OK')&quot;
+python -c &quot;import cloudpickle, matplotlib, numpy, onnxruntime, pandas; from PIL import Image; print('Scientific examples: OK')&quot;
+sciunit --version &gt;/dev/null &amp;&amp; echo &quot;Sciunit: OK&quot;
+</code></pre>
+<p>Check that <code>vine_worker --version</code> reports 7.17.7 and <code>floability --version</code>
+reports 0.3.2. The remaining checks should include the following lines.</p>
+<pre><code class="language-text">TaskVine: OK
+Scientific examples: OK
+Sciunit: OK
+</code></pre>
+<p>The RAG-Lite exercise uses a separate prepared environment for its application
+dependencies. You will activate that environment when the exercise begins.</p>
+<h2 id="you-are-ready">You are ready</h2>
+<p>Your setup now has two separate areas:</p>
+<pre><code class="language-text">/opt/tutorial/       shared tutorial software
+~/tutorial/          your exercises and files
+</code></pre>
+<p>Later, Floability will create and cache backpack-specific software environments inside your own user space.</p>
+<p>These environments are separate from the shared tutorial tools. Repeated runs of the same backpack may reuse your cached environment, but environments are not shared between participants.</p>
+<p><a href="../02-taskvine/quickstart/"><strong>Start the TaskVine Quickstart →</strong></a></p>
 
 
 

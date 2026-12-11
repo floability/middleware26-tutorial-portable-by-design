@@ -82,6 +82,7 @@
     
       
 
+
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
@@ -97,7 +98,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
+      <a href=".." class="md-header__ellipsis md-header__home-link" aria-label="Tutorial home">
         <div class="md-header__topic">
           <span class="md-ellipsis">
             Portable by Design · Middleware 2026
@@ -110,7 +111,7 @@
             
           </span>
         </div>
-      </div>
+      </a>
     </div>
     
     
@@ -261,8 +262,6 @@
       
         
       
-        
-      
     
     
     
@@ -315,34 +314,6 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../01-access-and-setup/live/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Live Tutorial
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -1065,32 +1036,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-taskvine-works" class="md-nav__link">
+  <a href="#taskvine-concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How TaskVine works
+        TaskVine concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TaskVine concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-a-factory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start a factory
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#hands-on-exercises" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hands-on exercises
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-the-factory-separately" class="md-nav__link">
+  <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run the factory separately
+        Examples
       
     </span>
   </a>
@@ -1118,78 +1095,30 @@
 
 
 <h1 id="taskvine">TaskVine</h1>
-<p>TaskVine distributes tasks across workers. A TaskVine application starts a
-manager, submits tasks and their input files, and collects completed results.
-Workers connect to the manager and run those tasks in isolated sandboxes.</p>
-<h2 id="how-taskvine-works">How TaskVine works</h2>
-<pre><code class="language-text">Application → Manager → Workers → Results
+<p><a href="https://cctools.readthedocs.io/en/stable/taskvine/">TaskVine documentation</a> · <a href="https://github.com/floability/middleware26-tutorial-portable-by-design/tree/main/examples/taskvine">Example source files</a></p>
+<h2 id="taskvine-concepts">TaskVine concepts</h2>
+<ul>
+<li><strong>Task</strong> defines a shell command or Python function to run, along with its files and resource requirements.</li>
+<li><strong>Manager</strong> schedules tasks and collects their results.</li>
+<li><strong>Worker</strong> runs tasks in isolated sandboxes.</li>
+<li><strong>Factory</strong> starts and manages workers for the manager.</li>
+</ul>
+<h3 id="start-a-factory">Start a factory</h3>
+<p>The examples define the factory in Python. Entering <code>with factory:</code> starts the
+factory, and leaving the block stops it.</p>
+<pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, workers=1)
 </code></pre>
-<ol>
-<li>The application starts a manager.</li>
-<li>The application defines files and submits tasks.</li>
-<li>Workers connect and request ready tasks.</li>
-<li>Each worker stages the required files and runs the task.</li>
-<li>The manager returns completed results to the application.</li>
-</ol>
-<p>Workers may join or leave while the application is running. On an HPC system,
-the batch scheduler provides the worker processes, while TaskVine schedules the
-application's tasks across them.</p>
-<p>The standalone examples use TaskVine 7.17.7. Each program configures its local
-workers with <code>vine.Factory</code> and shows task progress with
-<code>manager.as_completed(pbar=True)</code>. The factory stops when the program leaves
-its <code>with factory:</code> block. In the Floability exercises,
-<a href="../04-floability/">Floability handles worker allocation</a> based on the
-backpack's compute configuration.</p>
-<p>For a complete introduction and API reference, see the
-<a href="https://cctools.readthedocs.io/en/stable/taskvine/">official TaskVine documentation</a>.</p>
-<h2 id="hands-on-exercises">Hands-on exercises</h2>
-<p>Complete the exercises in order:</p>
-<ol>
-<li><a href="quickstart/"><strong>TaskVine Quickstart</strong></a> — start a manager and a local factory, run
-   50 hello-world tasks, and collect their output.</li>
-<li><a href="matrix/"><strong>Matrix Multiplication</strong></a> — run Python functions with
-   <code>PythonTask</code> and declared input files.</li>
-<li><a href="mobilenet/"><strong>MobileNet Batch Inference</strong></a> — compare ordinary
-   PythonTasks with a persistent Function Library.</li>
-</ol>
-<p>The Quickstart also confirms that your tutorial account and TaskVine
-installation are ready.</p>
+<p>With a standalone manager running, start <code>vine_factory</code> in a second terminal.
+Replace <code>&lt;MANAGER_NAME&gt;</code> with the full name printed by the manager.</p>
+<pre><code class="language-bash">vine_factory -T local --min-workers=1 --max-workers=1 --manager-name &quot;&lt;MANAGER_NAME&gt;&quot;
+</code></pre>
+<h2 id="examples">Examples</h2>
+<p>After the quickstart, try these exercises.</p>
+<ul>
+<li><a href="matrix/">Matrix Multiplication</a> uses Python tasks linked by file dependencies.</li>
+<li><a href="mobilenet/">MobileNet Batch Inference</a> compares Python tasks with a persistent Function Library.</li>
+</ul>
 <p><a href="quickstart/"><strong>Start with the TaskVine Quickstart →</strong></a></p>
-<h2 id="run-the-factory-separately">Run the factory separately</h2>
-<p>Run the factory as its own process when you want to manage worker resources
-independently of the application, for example when submitting workers through
-a cluster scheduler. The following demo uses two terminals on the same Linux
-host. Activate <code>tutorial-env</code> in both.</p>
-<p>In the first terminal, run a manager that submits one task and waits for a
-worker:</p>
-<pre class="copy"><code class="language-bash">python - &lt;&lt;'PY'
-import ndcctools.taskvine as vine
-
-manager = vine.Manager(port=0, shortname=&quot;separate-factory&quot;)
-print(f&quot;TaskVine manager {manager.name} listening on port {manager.port}&quot;, flush=True)
-
-task = vine.Task(&quot;echo Hello from a worker&quot;)
-task.set_cores(1)
-manager.submit(task)
-
-for completed in manager.as_completed(pbar=True):
-    if not completed.successful():
-        raise RuntimeError(f&quot;Task failed with result {completed.result}&quot;)
-    print(completed.output.strip())
-PY
-</code></pre>
-<p>In the second terminal, enter the port printed by the manager and start the
-factory:</p>
-<pre class="copy"><code class="language-bash">read -r -p &quot;Manager port: &quot; manager_port
-vine_factory -T local --min-workers=1 --max-workers=1 --timeout=60 \
-  --scratch-dir &quot;$(mktemp -d)&quot; localhost &quot;$manager_port&quot;
-</code></pre>
-<p>The factory starts a worker, and the first terminal prints
-<code>Hello from a worker</code>. Press <code>Ctrl+C</code> in the second terminal to stop the
-factory. For a factory running on another host, use a manager hostname that
-the workers can reach. The
-<a href="https://cctools.readthedocs.io/en/stable/man_pages/vine_factory/">factory command reference</a>
-lists the available batch systems and resource options.</p>
 
 
 
