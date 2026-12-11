@@ -24,8 +24,7 @@ extra_javascript:
 nav:
   - Home: index.md
   - Access and Setup:
-      - Choose Your Setup: 01-access-and-setup/index.md
-      - Live Tutorial: 01-access-and-setup/live.md
+      - Live Tutorial: 01-access-and-setup/index.md
       - Self-Managed Setup: 01-access-and-setup/self-managed.md
   - TaskVine:
       - Overview and Exercises: 02-taskvine/index.md

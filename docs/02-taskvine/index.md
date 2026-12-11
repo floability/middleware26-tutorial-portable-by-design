@@ -1,91 +1,37 @@
 # TaskVine
 
-TaskVine distributes tasks across workers. A TaskVine application starts a
-manager, submits tasks and their input files, and collects completed results.
-Workers connect to the manager and run those tasks in isolated sandboxes.
+[TaskVine documentation](https://cctools.readthedocs.io/en/stable/taskvine/) · [Example source files](https://github.com/floability/middleware26-tutorial-portable-by-design/tree/main/examples/taskvine)
 
-## How TaskVine works
+## TaskVine concepts
 
-```text
-Application → Manager → Workers → Results
+- **Task** defines a shell command or Python function to run, along with its files and resource requirements.
+- **Manager** schedules tasks and collects their results.
+- **Worker** runs tasks in isolated sandboxes.
+- **Factory** starts and manages workers for the manager.
+
+### Start a factory
+
+The examples define the factory in Python. Entering `with factory:` starts the
+factory, and leaving the block stops it.
+
+```python
+factory = vine.Factory(manager=manager, batch_type="local", workers=1)
 ```
 
-1. The application starts a manager.
-2. The application defines files and submits tasks.
-3. Workers connect and request ready tasks.
-4. Each worker stages the required files and runs the task.
-5. The manager returns completed results to the application.
+With a standalone manager running, start `vine_factory` in a second terminal
+on the same machine. Replace `<MANAGER_PORT>` with the port printed by the manager.
 
-Workers may join or leave while the application is running. On an HPC system,
-the batch scheduler provides the worker processes, while TaskVine schedules the
-application's tasks across them.
+```bash
+vine_factory -T local --min-workers=1 --max-workers=1 localhost <MANAGER_PORT>
+```
 
-The standalone examples use TaskVine 7.17.7. Each program configures its local
-workers with `vine.Factory` and shows task progress with
-`manager.as_completed(pbar=True)`. The factory stops when the program leaves
-its `with factory:` block. In the Floability exercises,
-[Floability handles worker allocation](../04-floability/index.md) based on the
-backpack's compute configuration.
+[See the full two-terminal example](https://github.com/floability/middleware26-tutorial-portable-by-design/blob/main/examples/taskvine/README.md#run-the-factory-separately).
 
-For a complete introduction and API reference, see the
-[official TaskVine documentation](https://cctools.readthedocs.io/en/stable/taskvine/).
+## Examples
 
-## Hands-on exercises
+After the quickstart, try these exercises.
 
-Complete the exercises in order:
-
-1. [**TaskVine Quickstart**](quickstart.md) — start a manager and a local factory, run
-   50 hello-world tasks, and collect their output.
-2. [**Matrix Multiplication**](matrix.md) — run Python functions with
-   `PythonTask` and declared input files.
-3. [**MobileNet Batch Inference**](mobilenet.md) — compare ordinary
-   PythonTasks with a persistent Function Library.
-
-The Quickstart also confirms that your tutorial account and TaskVine
-installation are ready.
+- [Matrix Multiplication](matrix.md) uses Python tasks linked by file dependencies.
+- [MobileNet Batch Inference](mobilenet.md) compares Python tasks with a persistent Function Library.
 
 [**Start with the TaskVine Quickstart →**](quickstart.md)
-
-## Run the factory separately
-
-Run the factory as its own process when you want to manage worker resources
-independently of the application, for example when submitting workers through
-a cluster scheduler. The following demo uses two terminals on the same Linux
-host. Activate `tutorial-env` in both.
-
-In the first terminal, run a manager that submits one task and waits for a
-worker:
-
-``` { .bash .copy }
-python - <<'PY'
-import ndcctools.taskvine as vine
-
-manager = vine.Manager(port=0, shortname="separate-factory")
-print(f"TaskVine manager {manager.name} listening on port {manager.port}", flush=True)
-
-task = vine.Task("echo Hello from a worker")
-task.set_cores(1)
-manager.submit(task)
-
-for completed in manager.as_completed(pbar=True):
-    if not completed.successful():
-        raise RuntimeError(f"Task failed with result {completed.result}")
-    print(completed.output.strip())
-PY
-```
-
-In the second terminal, enter the port printed by the manager and start the
-factory:
-
-``` { .bash .copy }
-read -r -p "Manager port: " manager_port
-vine_factory -T local --min-workers=1 --max-workers=1 --timeout=60 \
-  --scratch-dir "$(mktemp -d)" localhost "$manager_port"
-```
-
-The factory starts a worker, and the first terminal prints
-`Hello from a worker`. Press `Ctrl+C` in the second terminal to stop the
-factory. For a factory running on another host, use a manager hostname that
-the workers can reach. The
-[factory command reference](https://cctools.readthedocs.io/en/stable/man_pages/vine_factory/)
-lists the available batch systems and resource options.

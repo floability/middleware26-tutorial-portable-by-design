@@ -18,8 +18,6 @@ a portable workflow with:
 - ordinary TaskVine PythonTasks and stateful library functions; and
 - JSON summaries and contact-sheet outputs.
 
-[**Try the MobileNet backpack →**](mobilenet.md)
-
 ## Find more backpacks
 
 [Floability Hub](https://github.com/floability-hub) contains the complete
@@ -27,3 +25,5 @@ collection of public backpacks. Individual repositories document their data,
 software, expected resources, outputs, and supported execution modes. Review
 those requirements before running a larger example on a laptop or shared HPC
 system.
+
+[**Try the MobileNet backpack →**](mobilenet.md)

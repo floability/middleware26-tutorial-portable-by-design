@@ -85,6 +85,4 @@ During later exercises, Floability may create additional software environments f
 The standalone TaskVine examples start local workers from Python. A Slurm
 installation is not required.
 
-## You are ready
-
-Continue to [**TaskVine Quickstart**](../02-taskvine/quickstart.md).
+[**Start the TaskVine Quickstart →**](../02-taskvine/quickstart.md)

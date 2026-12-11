@@ -52,16 +52,10 @@ After a previous run, you may also see generated directories such as
 python taskvine-quickstart.py
 ```
 
-On success, the program prints this summary.
+A successful run ends with this summary.
 
 ```text
 All tasks complete: 50 of 50 successful.
-```
-
-Pass a task count to try a shorter run.
-
-``` { .bash .copy }
-python taskvine-quickstart.py 5
 ```
 
 ## 3. Read the code
@@ -87,6 +81,7 @@ finish. The command's standard output is available as `task.output`.
 
 ## TaskVine hands-on navigation
 
-- See how to [run a factory in a separate terminal](index.md#run-the-factory-separately).
-- Continue to [Matrix Multiplication with TaskVine](matrix.md).
+- See how to [run a factory in a separate terminal](https://github.com/floability/middleware26-tutorial-portable-by-design/blob/main/examples/taskvine/README.md#run-the-factory-separately).
 - Preview [MobileNet Batch Inference](mobilenet.md).
+
+[**Continue to Matrix Multiplication with TaskVine →**](matrix.md)

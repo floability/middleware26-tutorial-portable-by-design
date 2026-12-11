@@ -33,4 +33,4 @@ with factory:
         else:
             print(f"Task {task.id} incomplete: {task.result}")
 
-    print(f"All tasks complete: {successful} of {ntasks} successful.")
+print(f"All tasks complete: {successful} of {ntasks} successful.")

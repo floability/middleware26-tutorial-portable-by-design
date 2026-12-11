@@ -147,4 +147,5 @@ task once both are available.
 
 - Return to the [TaskVine overview and exercises](index.md).
 - Review the [TaskVine Quickstart](quickstart.md).
-- Continue to [MobileNet Batch Inference](mobilenet.md).
+
+[**Continue to MobileNet Batch Inference →**](mobilenet.md)
