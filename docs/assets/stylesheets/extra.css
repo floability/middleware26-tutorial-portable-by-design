@@ -27,6 +27,19 @@
   color: var(--md-default-fg-color--light);
 }
 
+.md-header__home-link {
+  display: block;
+}
+
+.md-header__home-link:hover .md-header__topic {
+  text-decoration: underline;
+}
+
+.md-header__home-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
 .md-typeset code .tutorial-placeholder,
 .md-typeset :not(pre) > code .tutorial-placeholder {
   padding: 0;
