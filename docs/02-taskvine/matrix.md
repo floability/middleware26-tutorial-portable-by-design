@@ -89,20 +89,49 @@ cat outputs/result-abcd.csv
 
 ### Define the worker function
 
-`multiply_matrix_files` loads two CSVs with NumPy, multiplies the matrices,
-and saves the result to another CSV. It also returns the result as a Python
-list.
+Each `vine.PythonTask` runs this Python function in its worker sandbox. It
+reads two matrices, writes their product to a CSV, and returns the product
+as a Python list.
 
-### Create the manager and declare files
+```python
+def multiply_matrix_files(input_a, input_b, output):
+    import numpy as np
+
+    matrix_a = np.loadtxt(input_a, delimiter=",")
+    matrix_b = np.loadtxt(input_b, delimiter=",")
+    result = np.matmul(matrix_a, matrix_b)
+    np.savetxt(output, result, delimiter=",", fmt="%g")
+    return result.tolist()
+```
+
+### Create the manager
 
 ```python
 manager = vine.Manager(port=0, shortname="matrix-files")
 ```
 
-As in the Quickstart, TaskVine picks an available port and generates the
-manager name from `shortname`. The manager uses `declare_file()` for the
-input CSVs and the final output, and `declare_temp()` for the two
-intermediate CSVs.
+In `main()`, `port=0` lets TaskVine choose an available port. It appends your
+username and a random eight-character hexadecimal suffix to `shortname`.
+For example, the printed manager name could be `matrix-files-user06-a1b2c3d4`.
+[Manager source](https://github.com/cooperative-computing-lab/cctools/blob/release/7.17.7/taskvine/src/bindings/python3/ndcctools/taskvine/manager.py#L170-L179)
+
+### Declare the files
+
+```python
+matrix_a = manager.declare_file(str(DATA_DIR / "matrix-a.csv"))
+matrix_b = manager.declare_file(str(DATA_DIR / "matrix-b.csv"))
+matrix_c = manager.declare_file(str(DATA_DIR / "matrix-c.csv"))
+matrix_d = manager.declare_file(str(DATA_DIR / "matrix-d.csv"))
+result_ab = manager.declare_temp()
+result_cd = manager.declare_temp()
+result_abcd = manager.declare_file(str(OUTPUT_DIR / "result-abcd.csv"))
+```
+
+`declare_file()` tells the manager where to find the four inputs and where
+to save the final CSV. `declare_temp()` gives the manager a file handle for
+each intermediate result. The first two tasks create those CSVs on workers.
+TaskVine keeps them in the worker cluster for later tasks and deletes them
+when they are no longer needed. [TaskVine file declarations](https://cctools.readthedocs.io/en/stable/taskvine/#declaring-files)
 
 ### Start the inline factory
 
@@ -116,32 +145,42 @@ With a standalone manager, you can also
 [run `vine_factory` in a separate terminal](index.md#start-a-factory) using
 the full name printed by the manager.
 
-### Submit tasks with file dependencies
+### Attach files to tasks
 
-Each `PythonTask` calls `multiply_matrix_files` in its worker sandbox.
-The names in `add_input` and `add_output` match the filenames passed to that
-function. The first two tasks attach their results as temporary outputs.
-The final task uses those same file handles as inputs.
+`add_input()` and `add_output()` assign each declared file a name inside the
+task's sandbox. Those names match the arguments passed to the function.
+For the first task, the worker reads `matrix-a.csv` and `matrix-b.csv`, then
+writes `result.csv` to the file tracked by `result_ab`.
 
 ```python
-result_ab = manager.declare_temp()
-result_cd = manager.declare_temp()
-
+task_ab = vine.PythonTask(
+    multiply_matrix_files,
+    "matrix-a.csv",
+    "matrix-b.csv",
+    "result.csv",
+)
+task_ab.add_input(matrix_a, "matrix-a.csv")
+task_ab.add_input(matrix_b, "matrix-b.csv")
 task_ab.add_output(result_ab, "result.csv")
-task_cd.add_output(result_cd, "result.csv")
-task_abcd.add_input(result_ab, "result-ab.csv")
-task_abcd.add_input(result_cd, "result-cd.csv")
 ```
 
-These dependencies form a directed acyclic graph (DAG). TaskVine keeps the
-temporary CSVs on workers and schedules the final task once both are available.
+The final task takes `result_ab` and `result_cd` as inputs under its own
+sandbox names. The shared file handles tell TaskVine to wait for both
+products before scheduling the final multiplication. These dependencies form
+a directed acyclic graph (DAG).
+
+```python
+task_abcd.add_input(result_ab, "result-ab.csv")
+task_abcd.add_input(result_cd, "result-cd.csv")
+task_abcd.add_output(result_abcd, "result.csv")
+```
 
 ### Collect the results
 
-The manager submits all three tasks and then collects them in a single
+The manager submits all three tasks before collecting results in a single
 `as_completed(pbar=True)` loop. The loop shows progress, checks for failures,
 and prints the Python list returned by each task from `completed.output`.
-TaskVine copies the final task's CSV to `outputs/result-abcd.csv`.
+TaskVine saves the final CSV as `outputs/result-abcd.csv` on the manager.
 
 ## Further reading
 
