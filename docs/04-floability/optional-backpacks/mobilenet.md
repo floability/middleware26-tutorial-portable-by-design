@@ -13,7 +13,7 @@ image-classification accuracy benchmark.
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -22,13 +22,13 @@ environment using the command for your setup:
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -41,7 +41,7 @@ so allow more time and disk space than the basic matrix exercise.
 
 The backpack has multiple eligible workflows, so every Floability command must select an entrypoint explicitly. Start the stateful Function Library notebook with local workers and ask Floability to copy its generated output directory back into the backpack:
 
-```bash
+``` { .bash .copy }
 floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
@@ -129,7 +129,7 @@ After stopping the stateful run, launch the ordinary PythonTask notebook.
 If Floability prompts about saved changes, choose option `1` to keep your
 notebooks and outputs.
 
-```bash
+``` { .bash .copy }
 floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-python-task.ipynb \
   --sync-path outputs
@@ -147,7 +147,7 @@ Compare the mode, timing, task metadata, model-load identifiers, and predictions
 
 To try the worker-free mode, execute the Python entrypoint separately:
 
-```bash
+``` { .bash .copy }
 floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --no-worker \
@@ -162,7 +162,7 @@ TaskVine worker.
 
 Either notebook can be executed non-interactively. For example, execute the stateful notebook with:
 
-```bash
+``` { .bash .copy }
 floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
@@ -170,7 +170,7 @@ floability execute --backpack hub:mobilenet-batch-inference \
 
 The backpack also provides a headless Python entrypoint:
 
-```bash
+``` { .bash .copy }
 floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --sync-path outputs

@@ -11,7 +11,7 @@ follows the exercise for anyone who wants to inspect how they differ.
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -20,13 +20,13 @@ environment using the command for your setup:
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -36,13 +36,13 @@ conda activate tutorial-env
 
 Move to the example directory:
 
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/taskvine/mobilenet-batch-inference
 ```
 
 The example includes a standalone `environment.yml`, but `tutorial-env` already contains TaskVine, cloudpickle, ONNX Runtime, NumPy, and Pillow. Confirm those imports:
 
-```bash
+``` { .bash .copy }
 python -c "import cloudpickle, numpy, onnxruntime; from PIL import Image; import ndcctools.taskvine; print('MobileNet environment: OK')"
 ```
 
@@ -52,7 +52,7 @@ model and labels.
 
 ## 2. Run the ordinary PythonTask version
 
-```bash
+``` { .bash .copy }
 python mobilenet-python-task.py
 ```
 
@@ -73,7 +73,7 @@ session. The program stops the factory when it finishes collecting results.
 
 After the first run completes, run the serverless version in the same terminal:
 
-```bash
+``` { .bash .copy }
 python mobilenet-serverless.py
 ```
 

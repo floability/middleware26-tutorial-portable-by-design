@@ -17,7 +17,7 @@ If Conda is not installed, install [Miniforge](https://github.com/conda-forge/mi
 
 Clone the repository into the standard tutorial location:
 
-```bash
+``` { .bash .copy }
 git clone https://github.com/floability/middleware26-tutorial-portable-by-design.git ~/tutorial
 cd ~/tutorial
 ```
@@ -30,7 +30,7 @@ From the repository root, create `tutorial-env` using `environment.yml`. It
 includes TaskVine 7.17.7, Floability 0.3.2, and the exercise dependencies. Activate
 the environment before installing Sciunit with pip.
 
-```bash
+``` { .bash .copy }
 conda env create --file environment.yml
 conda activate tutorial-env
 python -m pip install --upgrade sciunit2
@@ -43,7 +43,7 @@ being installed in the active environment.
 
 Whenever you open a new terminal and return to the tutorial, activate it again:
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -51,7 +51,7 @@ conda activate tutorial-env
 
 Run:
 
-```bash
+``` { .bash .copy }
 python --version
 vine_worker --version
 floability --version

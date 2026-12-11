@@ -4,6 +4,8 @@
   --tutorial-live-bg: rgba(45, 132, 116, 0.1);
   --tutorial-self-fg: #585d91;
   --tutorial-self-bg: rgba(88, 93, 145, 0.1);
+  --tutorial-copy-bg: #eef3fa;
+  --tutorial-copy-border: #839dc2;
 }
 
 [data-md-color-scheme="slate"] {
@@ -12,6 +14,17 @@
   --tutorial-live-bg: rgba(117, 205, 188, 0.12);
   --tutorial-self-fg: #b8bdf2;
   --tutorial-self-bg: rgba(184, 189, 242, 0.12);
+  --tutorial-copy-bg: #263247;
+  --tutorial-copy-border: #8da7cd;
+}
+
+.md-typeset pre.copy > code {
+  background-color: var(--tutorial-copy-bg);
+  border-inline-start: 0.16rem solid var(--tutorial-copy-border);
+}
+
+.md-typeset pre.copy .md-code__button:not(:hover, :focus-visible) {
+  color: var(--md-default-fg-color--light);
 }
 
 .md-typeset code .tutorial-placeholder,

@@ -13,7 +13,6 @@ theme:
   features:
     - navigation.sections
     - navigation.indexes
-    - content.code.copy
 
 extra_css:
   - assets/stylesheets/extra.css

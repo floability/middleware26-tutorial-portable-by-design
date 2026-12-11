@@ -16,7 +16,7 @@ Notebook backpack     floability run        JupyterLab
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -25,13 +25,13 @@ environment using the command for your setup:
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -44,7 +44,7 @@ from [Floability Hub](https://github.com/floability-hub). For another public
 GitHub repository, pass its full repository URL as
 `--backpack https://github.com/OWNER/REPO`.
 
-```bash
+``` { .bash .copy }
 floability run --backpack hub:matrix-multiplication
 ```
 

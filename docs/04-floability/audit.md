@@ -58,7 +58,7 @@ In this tutorial, we will use a [Matrix Multiplication notebook](https://github.
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -66,13 +66,13 @@ The path should end in `/tutorial-env`. If it does not, activate the environment
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -86,13 +86,13 @@ The environment supplied to `floability audit` must already contain the dependen
 
 Navigate to the audit example directory:
 
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/audit
 ```
 
 Check its contents:
 
-```bash
+``` { .bash .copy }
 ls -lahtr
 ```
 
@@ -100,7 +100,7 @@ You should see the [matrix multiplication](https://github.com/floability/middlew
 
 Now inspect the input data:
 
-```bash
+``` { .bash .copy }
 ls -lahtr data/matrices
 ```
 You should see some csv files.
@@ -180,7 +180,7 @@ Instead of manually specifying things, Floability collects this information from
 
 After the audit finishes, check the generated backpack:
 
-```bash
+``` { .bash .copy }
 ls -lahtr matrix-backpack
 ```
 
@@ -207,13 +207,13 @@ The main files are:
 
 For example, inspect the generated software specification:
 
-```bash
+``` { .bash .copy }
 cat matrix-backpack/software/environment.yml
 ```
 
 Then inspect the detected data:
 
-```bash
+``` { .bash .copy }
 cat matrix-backpack/data/data.yml
 ```
 
@@ -223,7 +223,7 @@ cat matrix-backpack/data/data.yml
 
 Run the backpack interactively:
 
-```bash
+``` { .bash .copy }
 floability run --backpack matrix-backpack
 ```
 
@@ -281,7 +281,7 @@ port printed by Floability.
 
 You can also execute the notebook without opening Jupyter:
 
-```bash
+``` { .bash .copy }
 floability execute --backpack matrix-backpack
 ```
 
@@ -298,7 +298,7 @@ floability run \
 To repeat the Audit exercise, remove only the generated backpack before
 returning to step 3:
 
-```bash
+``` { .bash .copy }
 if test -d "$HOME/tutorial/examples/audit/matrix-backpack"; then
   rm -rf -- "$HOME/tutorial/examples/audit/matrix-backpack"
 fi

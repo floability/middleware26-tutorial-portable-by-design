@@ -5,24 +5,24 @@ Workflows are most commonly executed in interactive environments like Jupyter no
 Complete the [RAG-Lite Sciunit exercise](rag-lite.md) before starting this page.
 
 First, move into this directory:
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/sciunit/flinc
 ```
 This directory will have the `.ipynb` file to run.
 
 Install the `raglite-flinc-env` environment:
-```bash
+``` { .bash .copy }
 conda env create --file environment.yml
 conda activate raglite-flinc-env
 ```
 
 ## Install FLINC
 Change directory:
-```bash
+``` { .bash .copy }
 cd Flinc
 ```
 Install jupyter kernel to execute your notebook. This kernel will connect with the existing conda environment to access all necessary dependencies to run the notebook code:
-```bash
+``` { .bash .copy }
 python -m ipykernel install --sys-prefix --name=raglite-flinc-env --display-name=rag-lite
 ```
 This will show an output similar to this:
@@ -31,7 +31,7 @@ Installed kernelspec raglite-flinc-env in /home/user02/.conda/envs/raglite-flinc
 ```
 
 See the newly installed rag-lite kernel in the list of Jupyter kernels:
-```bash
+``` { .bash .copy }
 jupyter kernelspec list
 ```
 The output will be shown similar to this:
@@ -42,12 +42,12 @@ Available kernels:
 ```
 
 Install FLINC and pass it the full path of the rag-lite kernel:
-```bash
+``` { .bash .copy }
 ./install.sh $HOME/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
 ```
 
 See the newly installed two kernels in the list of Jupyter kernels:
-```bash
+``` { .bash .copy }
 jupyter kernelspec list
 ```
 The output will be shown similar to this:
@@ -62,11 +62,11 @@ Available kernels:
 
 ## Starting the Notebook Server 
 Move into the correct directory:
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/sciunit/flinc
 ```
 You can start the Jupyter server to open the notebook:
-```
+``` { .bash .copy }
 jupyter notebook
 ```
 This will start the server and an output similar to this will be displayed:
@@ -138,7 +138,7 @@ Go back to the terminal and press `Ctrl+C` to terminate the Jupyter server proce
 
 ## Inspecting Notebook Executions
 FILNC will store your notebook as an executable which you can view from the command line:
-```bash
+``` { .bash .copy }
 sciunit list
 ```
 This will show a single execution with an output similar to this:

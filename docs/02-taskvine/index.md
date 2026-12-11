@@ -56,7 +56,7 @@ host. Activate `tutorial-env` in both.
 In the first terminal, run a manager that submits one task and waits for a
 worker:
 
-```bash
+``` { .bash .copy }
 python - <<'PY'
 import ndcctools.taskvine as vine
 
@@ -77,7 +77,7 @@ PY
 In the second terminal, enter the port printed by the manager and start the
 factory:
 
-```bash
+``` { .bash .copy }
 read -r -p "Manager port: " manager_port
 vine_factory -T local --min-workers=1 --max-workers=1 --timeout=60 \
   --scratch-dir "$(mktemp -d)" localhost "$manager_port"

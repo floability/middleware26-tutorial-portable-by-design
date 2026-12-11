@@ -20,14 +20,14 @@ responsibility.
 Set the paths to the two backpacks you ran. If you used `--clone-to` for
 the interactive run, use that directory for `NOTEBOOK_BACKPACK`.
 
-```bash
+``` { .bash .copy }
 SCRIPT_BACKPACK="$HOME/tutorial/examples/backpacks/matrix-multiplication-script"
 NOTEBOOK_BACKPACK="$HOME/floability-base-dir/backpacks/floability-hub/matrix-multiplication"
 ```
 
 List the files in both backpacks:
 
-```bash
+``` { .bash .copy }
 find "$SCRIPT_BACKPACK" -maxdepth 2 -type f | sort
 find "$NOTEBOOK_BACKPACK" -maxdepth 2 -type f | sort
 ```
@@ -62,14 +62,14 @@ remain in the same locations:
 
 The script backpack contains a Python entrypoint:
 
-```bash
+``` { .bash .copy }
 ls "$SCRIPT_BACKPACK/workflow"
 sed -n '1,220p' "$SCRIPT_BACKPACK/workflow/matrix-multiplication-script.py"
 ```
 
 The interactive backpack contains a notebook:
 
-```bash
+``` { .bash .copy }
 ls "$NOTEBOOK_BACKPACK/workflow"
 ```
 
@@ -82,7 +82,7 @@ tasks.
 
 Compare the requested Conda environments:
 
-```bash
+``` { .bash .copy }
 cat "$SCRIPT_BACKPACK/software/environment.yml"
 cat "$NOTEBOOK_BACKPACK/software/environment.yml"
 ```
@@ -96,7 +96,7 @@ runs.
 
 Inspect the beginning of each data specification:
 
-```bash
+``` { .bash .copy }
 sed -n '1,80p' "$SCRIPT_BACKPACK/data/data.yml"
 sed -n '1,80p' "$NOTEBOOK_BACKPACK/data/data.yml"
 ```
@@ -110,7 +110,7 @@ them, cache them, and stage them into later run instances.
 
 Compare the worker requests:
 
-```bash
+``` { .bash .copy }
 cat "$SCRIPT_BACKPACK/compute/compute.yml"
 cat "$NOTEBOOK_BACKPACK/compute/compute.yml"
 ```

@@ -22,7 +22,7 @@ Replace `<USERNAME>` and `<SERVER>` with the values printed on your card.
 
 Open **PowerShell** or Windows Terminal to check whether SSH is already installed:
 
-```powershell
+``` { .powershell .copy }
 ssh -V
 ```
 
@@ -30,12 +30,12 @@ If that prints an OpenSSH version, you are ready to connect.
 
 If `ssh` is not recognized, open **PowerShell** as **Administrator** and **install** the OpenSSH Client:
 
-```powershell
+``` { .powershell .copy }
 Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0
 ```
 After installation, verify it:
 
-```powershell
+``` { .powershell .copy }
 ssh -V
 ```
 If that prints an OpenSSH version, SSH is ready to use.
@@ -62,7 +62,7 @@ Then enter your password.
 
 After logging in, run:
 
-```bash
+``` { .bash .copy }
 whoami
 hostname
 pwd
@@ -76,7 +76,7 @@ pwd
 
 Now confirm that your tutorial workspace is writable:
 
-```bash
+``` { .bash .copy }
 printf 'access works\n' > ~/tutorial/access-test.txt
 cat ~/tutorial/access-test.txt
 rm ~/tutorial/access-test.txt
@@ -94,7 +94,7 @@ Your home directory and tutorial workspace belong to your account. Always use th
 
 All tutorial instructions, scripts, and examples are already available in your workspace. Do not clone another copy of the repository on the live server.
 
-```bash
+``` { .bash .copy }
 cd ~/tutorial
 ls
 ```
@@ -111,13 +111,13 @@ The tutorial software is installed in a shared, read-only environment.
 
 Activate it with:
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 Confirm that the environment is active:
 
-```bash
+``` { .bash .copy }
 python --version
 echo "$CONDA_PREFIX"
 ```
@@ -132,7 +132,7 @@ echo "$CONDA_PREFIX"
 
 Run:
 
-```bash
+``` { .bash .copy }
 vine_worker --version
 floability --version
 python -c "import ndcctools.taskvine; print('TaskVine: OK')"

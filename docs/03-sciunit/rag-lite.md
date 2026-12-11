@@ -12,7 +12,7 @@ This workflow consists of three steps. It (1) ingests and chunks text data and c
 
 Activate the prepared, read-only RAG-Lite environment:
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate-raglite-sciunit.sh
 ```
 
@@ -20,7 +20,7 @@ source /opt/tutorial/activate-raglite-sciunit.sh
 
 Create the RAG-Lite environment the first time you run this exercise:
 
-```bash
+``` { .bash .copy }
 conda create -y -n raglite-sciunit-env python=3.11 pip
 conda activate raglite-sciunit-env
 python -m pip install \
@@ -32,7 +32,7 @@ python -m pip install \
 
 If the environment already exists, activate it without recreating it:
 
-```bash
+``` { .bash .copy }
 conda activate raglite-sciunit-env
 ```
 
@@ -40,13 +40,13 @@ conda activate raglite-sciunit-env
 
 Move into the example directory:
 
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/sciunit/rag-lite
 ```
 
 ## Create your Sciunit Project
 Create another Sciunit project:
-```bash
+``` { .bash .copy }
 sciunit create project-raglite
 ```
 This will show an output similar to this:
@@ -58,7 +58,7 @@ Opened empty sciunit at /home/user02/sciunit/project-raglite
 
 ### Step 1: Ingest and Chunk Text Data
 Read dataset of books in the text files, clean and chunk each one in parallel, and write the combined corpus to a json file.
-```bash
+``` { .bash .copy }
 sciunit exec python 01_ingest_and_chunk_local.py --data-dir ./data --output gutenberg_corpus.json --workers 8
 ```
 It will give an output similar to this:
@@ -102,7 +102,7 @@ Chunk length stats:
 ### Step 2: Build a BM25 Retrieval Index
 Loads the combined corpus, converts chunks into LangChain Document format,
 build a BM25Retriever index, and persist it to disk for later on-demand usage.
-```bash
+``` { .bash .copy }
 sciunit exec python 02_build_bm25_index.py --corpus gutenberg_corpus.json --index-out bm25_index.pkl
 ```
 It will give an output similar to this:
@@ -119,7 +119,7 @@ _You can ignore any warning messages in the output_.
 
 ### Step 3: Context-based Retrieval from Index
 Load the persisted BM25Retriever index and run a query on the index to retrieve chunks with the given query context.
-```bash
+``` { .bash .copy }
 sciunit exec python 03_query_rag.py --index bm25_index.pkl "What happens when Alice falls down the rabbit hole?" --k 4
 ```
 The first and the last few lines of the output will look like this:
@@ -151,7 +151,7 @@ _You can ignore any warning messages in the output_.
 
 ## Verify the Captured Workflow
 Verify all executions captured in this workflow:
-```bash
+``` { .bash .copy }
 sciunit list
 ```
 This will show an output similar to this:
@@ -169,20 +169,20 @@ Switch to the base tutorial environment, which has Sciunit but not the RAG-Lite 
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
 **Continue with either setup**
 
 This environment has Sciunit installed in it, but does not have any of the core dependencies required to execute RAG-Lite workflow, including `langchain` and `rank-bm25`. You can confirm by running the following:
-```bash
+``` { .bash .copy }
 conda list | grep sciunit
 ```
 You will see the following output:
@@ -190,20 +190,20 @@ You will see the following output:
 sciunit2  0.4.post164.dev115100208  pypi_0  pypi
 ```
 Now run these:
-```bash
+``` { .bash .copy }
 conda list | grep langchain
 conda list | grep rankbm25
 ```
 You will not see any response since these do not exist in this environment.
 
 Now repeat the executions one by one:
-```bash
+``` { .bash .copy }
 sciunit repeat e1
 ```
-```
+``` { .bash .copy }
 sciunit repeat e2
 ```
-```
+``` { .bash .copy }
 sciunit repeat e3
 ```
 

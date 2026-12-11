@@ -24,7 +24,7 @@ inspect the generated backpack, make a small change, and run it.
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -33,13 +33,13 @@ environment using the command for your setup:
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -47,7 +47,7 @@ conda activate tutorial-env
 
 Create a location for the backpack:
 
-```bash
+``` { .bash .copy }
 mkdir -p ~/tutorial/created-backpacks
 ```
 
@@ -57,7 +57,7 @@ Run **one** of the following commands—not both.
 
 ### Notebook with managed data
 
-```bash
+``` { .bash .copy }
 floability backpack init \
   --name ~/tutorial/created-backpacks/my-taskvine-backpack \
   --from-template taskvine-data
@@ -68,7 +68,7 @@ This is the default notebook-based path. It creates a TaskVine notebook,
 
 ### Script without managed data
 
-```bash
+``` { .bash .copy }
 floability backpack init \
   --name ~/tutorial/created-backpacks/my-taskvine-backpack \
   --from-template taskvine \
@@ -80,7 +80,7 @@ input-data management to the workflow, so it does not create `data/data.yml`.
 
 ## 2. Inspect the generated backpack
 
-```bash
+``` { .bash .copy }
 find ~/tutorial/created-backpacks/my-taskvine-backpack \
   -maxdepth 3 -type f | sort
 ```
@@ -112,7 +112,7 @@ The generated backpack already contains a valid `environment.yml`. For the
 live exercise, replace it with the exact pinned specification used by the
 matrix backpack:
 
-```bash
+``` { .bash .copy }
 cp ~/tutorial/examples/backpacks/matrix-multiplication-script/software/environment.yml \
   ~/tutorial/created-backpacks/my-taskvine-backpack/software/environment.yml
 cat ~/tutorial/created-backpacks/my-taskvine-backpack/software/environment.yml
@@ -131,13 +131,13 @@ dependencies.
 
 Open the compute specification:
 
-```bash
+``` { .bash .copy }
 nano ~/tutorial/created-backpacks/my-taskvine-backpack/compute/compute.yml
 ```
 
 Replace its contents with:
 
-```yaml
+``` { .yaml .copy }
 vine_factory_config:
   min-workers: 1
   max-workers: 1
@@ -156,7 +156,7 @@ you generated.
 
 ### Notebook entrypoint
 
-```bash
+``` { .bash .copy }
 floability run \
   --backpack ~/tutorial/created-backpacks/my-taskvine-backpack
 ```
@@ -180,7 +180,7 @@ the Floability terminal running for the next step.
 
 ### Script entrypoint
 
-```bash
+``` { .bash .copy }
 floability execute \
   --backpack ~/tutorial/created-backpacks/my-taskvine-backpack
 ```
@@ -201,7 +201,7 @@ def worker_function(file_path, keywords=("war", "peace")):
 
 Add `"love"` to the keyword tuple:
 
-```python
+``` { .python .copy }
 def worker_function(file_path, keywords=("war", "peace", "love")):
 ```
 
@@ -219,7 +219,7 @@ port printed by Floability.
 
 Open the generated Python file:
 
-```bash
+``` { .bash .copy }
 nano ~/tutorial/created-backpacks/my-taskvine-backpack/workflow/*.py
 ```
 
@@ -232,7 +232,7 @@ return {"input": value, "output": value * 2}
 Change the multiplier from `2` to `3`, then save and exit. The output should
 now contain multiples of three.
 
-```bash
+``` { .bash .copy }
 floability execute \
   --backpack ~/tutorial/created-backpacks/my-taskvine-backpack
 ```
@@ -257,7 +257,7 @@ For the backpack you created, Floability:
 To repeat this exercise with the other option, remove only the backpack you
 created, then return to step 1:
 
-```bash
+``` { .bash .copy }
 test -d "$HOME/tutorial/created-backpacks/my-taskvine-backpack"
 rm -rf -- "$HOME/tutorial/created-backpacks/my-taskvine-backpack"
 ```

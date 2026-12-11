@@ -1,10 +1,7 @@
 # TaskVine Quickstart
 
-One Python program starts a TaskVine manager and a local worker through a
-TaskVine factory. By default, it submits 50 tasks. Each task sleeps for one
+This program submits 50 tasks to one local worker. Each task sleeps for one
 second and prints `Hello TaskVine`, its sequence number, and the current time.
-
-This quickstart uses `vine.Task`, TaskVine's standard command-task interface. A standard task describes a Unix command line. The later matrix exercises use `vine.PythonTask` to execute Python functions instead.
 
 ## Before you begin
 
@@ -12,7 +9,7 @@ Complete [Access and Setup](../01-access-and-setup/index.md) before starting. Bo
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -21,13 +18,13 @@ environment using the command for your setup:
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -35,7 +32,7 @@ conda activate tutorial-env
 
 ## 1. Enter the quickstart directory
 
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/taskvine/quickstart
 ls
 ```
@@ -51,14 +48,11 @@ After a previous run, you may also see generated directories such as
 
 ## 2. Run the quickstart
 
-```bash
+``` { .bash .copy }
 python taskvine-quickstart.py
 ```
 
-TaskVine generates the manager name from `shortname="quickstart"`. The program
-prints that name and the listening port, starts the local factory, and submits
-50 tasks. A progress bar tracks completion as results arrive. The program
-prints each task's result and ends with the following line when all tasks succeed.
+On success, the program prints this summary.
 
 ```text
 All tasks complete: 50 of 50 successful.
@@ -66,11 +60,14 @@ All tasks complete: 50 of 50 successful.
 
 Pass a task count to try a shorter run.
 
-```bash
+``` { .bash .copy }
 python taskvine-quickstart.py 5
 ```
 
-## 3. Connect the code to the execution model
+## 3. Read the code
+
+`vine.Manager(port=0, shortname="quickstart")` picks an available port and
+generates a manager name from `quickstart`.
 
 ### Define the local worker
 
@@ -78,37 +75,15 @@ python taskvine-quickstart.py 5
 factory = vine.Factory(manager=manager, batch_type="local", workers=1)
 ```
 
-`workers=1` sets both the minimum and maximum worker count to one.
+The `with factory:` block starts one local worker and stops the factory on
+exit.
 
 ### Submit tasks and collect results
 
-```python
-with factory:
-    for value in range(0, ntasks):
-        task = vine.Task(f"sleep 1; echo Hello TaskVine {value} at $(date +%T)")
-        task.set_cores(1)
-        manager.submit(task)
-
-    for task in manager.as_completed(pbar=True):
-        output = (task.output or "").rstrip("\n")
-        if task.successful():
-            print(f"Task {task.id} success output: {output}")
-```
-
-Entering `with factory:` starts the worker factory. Each task requests one
-core and runs the shell command in its own sandbox. The
-`as_completed(pbar=True)` iterator displays progress and yields tasks in
-completion order. The manager captures each command’s standard output as
-`task.output`. Leaving the block stops the factory. Press `Ctrl+C` in the
-same terminal to interrupt the exercise.
-
-## What you have learned
-
-- A TaskVine manager defines and coordinates work.
-- A worker supplies execution resources. The local factory starts and manages that worker.
-- `vine.Task` describes a Unix command line.
-- Workers run each command in a private task sandbox.
-- Task results may complete in a different order from submission.
+`manager.submit(task)` queues a `vine.Task` that runs a shell command in a
+worker sandbox. `task.set_cores(1)` requests one core.
+`manager.as_completed(pbar=True)` shows progress and yields tasks as they
+finish. The command's standard output is available as `task.output`.
 
 ## TaskVine hands-on navigation
 

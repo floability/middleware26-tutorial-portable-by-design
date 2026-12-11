@@ -11,7 +11,7 @@ results appear directly in the terminal. No browser or SSH tunnel is needed.
 
 Check which Conda environment is active:
 
-```bash
+``` { .bash .copy }
 echo "${CONDA_PREFIX:-No Conda environment is active}"
 ```
 
@@ -20,13 +20,13 @@ environment using the command for your setup:
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
 <span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -39,7 +39,7 @@ conda activate tutorial-env
 The backpack is already available in your tutorial workspace. Do not clone
 another copy on the live server.
 
-```bash
+``` { .bash .copy }
 cd ~/tutorial/examples/backpacks/matrix-multiplication-script
 ```
 
@@ -47,7 +47,7 @@ cd ~/tutorial/examples/backpacks/matrix-multiplication-script
 
 Clone the backpack from Floability Hub:
 
-```bash
+``` { .bash .copy }
 mkdir -p ~/tutorial/examples/backpacks
 git clone https://github.com/floability-hub/matrix-multiplication-script.git \
   ~/tutorial/examples/backpacks/matrix-multiplication-script
@@ -60,7 +60,7 @@ cd ~/tutorial/examples/backpacks/matrix-multiplication-script
 
 List its contents:
 
-```bash
+``` { .bash .copy }
 ls
 ```
 
@@ -74,7 +74,7 @@ README.md  compute  data  software  workflow
 
 Run the Python entrypoint:
 
-```bash
+``` { .bash .copy }
 floability execute \
   --backpack . \
   --entrypoint matrix-multiplication-script.py

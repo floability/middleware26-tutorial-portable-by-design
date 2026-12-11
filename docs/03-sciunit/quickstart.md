@@ -8,7 +8,7 @@ Complete [Access and Setup](../01-access-and-setup/index.md) before starting.
 
 Activate the shared tutorial environment:
 
-```bash
+``` { .bash .copy }
 source /opt/tutorial/activate.sh
 ```
 
@@ -16,7 +16,7 @@ source /opt/tutorial/activate.sh
 
 Activate the environment you created during setup:
 
-```bash
+``` { .bash .copy }
 conda activate tutorial-env
 ```
 
@@ -24,7 +24,7 @@ conda activate tutorial-env
 
 ## Creating your Sciunit Project
 Move into home folder and create your first Sciunit project. This will help to keep all related executions in one place:
-```bash
+``` { .bash .copy }
 cd
 sciunit create project-quickstart
 ```
@@ -38,7 +38,7 @@ Opened empty sciunit at /home/user02/sciunit/project-quickstart
 ### pwd
 
 Run the Linux command `pwd`:
-```bash
+``` { .bash .copy }
 sciunit exec pwd
 ```
 This will display the contents of your current directory show you an output similar to this:
@@ -51,7 +51,7 @@ This will display the contents of your current directory show you an output simi
 ### date
 
 Run the Linux command `date`:
-```bash
+``` { .bash .copy }
 sciunit exec date
 ```
 This will show an output similar to this:
@@ -63,7 +63,7 @@ Fri Sep 11 17:09:31 UTC 2026
 ```
 
 You can view the list of containerized executions through:
-```bash
+``` { .bash .copy }
 sciunit list
 ```
 This will show the list of containers similar to this:
@@ -72,7 +72,7 @@ This will show the list of containers similar to this:
    e2 Sep 11 17:09 date
 ```
 You can see more details for each container as well:
-```bash
+``` { .bash .copy }
 sciunit show e1
 ```
 This will show details of `e1` similar to this:
@@ -86,18 +86,18 @@ started: 2026-09-11 17:07
 
 ### Hello World Script
 Now, you can execute and audit a simple bash script. Create a new file named `hello.sh` as follows:
-```bash
+``` { .bash .copy }
 cat > hello.sh <<'EOF'
 #!/bin/sh
 echo 'hello, world'
 EOF
 ```
 Update file permissions to execute it:
-```bash
+``` { .bash .copy }
 chmod u+x hello.sh
 ```
 You can run this program to get its output:
-```bash
+``` { .bash .copy }
 ./hello.sh
 ```
 This will show the following output:
@@ -105,7 +105,7 @@ This will show the following output:
 hello, world
 ```
 Now, you can capture its execution with Sciunit:
-```bash
+``` { .bash .copy }
 sciunit exec ./hello.sh
 ```
 This will show you the following output:
@@ -116,7 +116,7 @@ hello, world
  Date: Fri, 11 Sep 2026 17:17:05 +0000
 ```
 You can see that there are three containerized executions in this project now:
-```bash
+``` { .bash .copy }
 sciunit list
 ```
 This will show you an output similar to this:
@@ -128,7 +128,7 @@ This will show you an output similar to this:
 
 ## Repeat Containerized Executions with Sciunit
 You can pick and repeat any of the stored executions from this list. For example, repeat the last execution to get the same output:
-```bash
+``` { .bash .copy }
 sciunit repeat e3
 ```
 This will show the following output:
@@ -136,7 +136,7 @@ This will show the following output:
 hello, world
 ```
 Repeat the first execution:
-```bash
+``` { .bash .copy }
 sciunit repeat e1
 ```
 This will show an output similar to this:
