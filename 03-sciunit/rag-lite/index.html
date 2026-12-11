@@ -1348,11 +1348,11 @@
 <h2 id="before-you-begin">Before you begin</h2>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
 <p>Activate the prepared, read-only RAG-Lite environment:</p>
-<pre><code class="language-bash">source /opt/tutorial/activate-raglite-sciunit.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate-raglite-sciunit.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
 <p>Create the RAG-Lite environment the first time you run this exercise:</p>
-<pre><code class="language-bash">conda create -y -n raglite-sciunit-env python=3.11 pip
+<pre class="copy"><code class="language-bash">conda create -y -n raglite-sciunit-env python=3.11 pip
 conda activate raglite-sciunit-env
 python -m pip install \
   langchain-community \
@@ -1361,15 +1361,15 @@ python -m pip install \
   sciunit2
 </code></pre>
 <p>If the environment already exists, activate it without recreating it:</p>
-<pre><code class="language-bash">conda activate raglite-sciunit-env
+<pre class="copy"><code class="language-bash">conda activate raglite-sciunit-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <p>Move into the example directory:</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/sciunit/rag-lite
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/sciunit/rag-lite
 </code></pre>
 <h2 id="create-your-sciunit-project">Create your Sciunit Project</h2>
 <p>Create another Sciunit project:</p>
-<pre><code class="language-bash">sciunit create project-raglite
+<pre class="copy"><code class="language-bash">sciunit create project-raglite
 </code></pre>
 <p>This will show an output similar to this:</p>
 <pre><code>Opened empty sciunit at /home/user02/sciunit/project-raglite
@@ -1377,7 +1377,7 @@ python -m pip install \
 <h2 id="executing-rag-lite-workflow-with-sciunit">Executing RAG-Lite Workflow with Sciunit</h2>
 <h3 id="step-1-ingest-and-chunk-text-data">Step 1: Ingest and Chunk Text Data</h3>
 <p>Read dataset of books in the text files, clean and chunk each one in parallel, and write the combined corpus to a json file.</p>
-<pre><code class="language-bash">sciunit exec python 01_ingest_and_chunk_local.py --data-dir ./data --output gutenberg_corpus.json --workers 8
+<pre class="copy"><code class="language-bash">sciunit exec python 01_ingest_and_chunk_local.py --data-dir ./data --output gutenberg_corpus.json --workers 8
 </code></pre>
 <p>It will give an output similar to this:</p>
 <pre><code>Found books:
@@ -1418,7 +1418,7 @@ Chunk length stats:
 <h3 id="step-2-build-a-bm25-retrieval-index">Step 2: Build a BM25 Retrieval Index</h3>
 <p>Loads the combined corpus, converts chunks into LangChain Document format,
 build a BM25Retriever index, and persist it to disk for later on-demand usage.</p>
-<pre><code class="language-bash">sciunit exec python 02_build_bm25_index.py --corpus gutenberg_corpus.json --index-out bm25_index.pkl
+<pre class="copy"><code class="language-bash">sciunit exec python 02_build_bm25_index.py --corpus gutenberg_corpus.json --index-out bm25_index.pkl
 </code></pre>
 <p>It will give an output similar to this:</p>
 <pre><code>Loaded 8362 chunks from gutenberg_corpus.json
@@ -1432,7 +1432,7 @@ Built 8362 Documents from corpus
 <p><em>You can ignore any warning messages in the output</em>.</p>
 <h3 id="step-3-context-based-retrieval-from-index">Step 3: Context-based Retrieval from Index</h3>
 <p>Load the persisted BM25Retriever index and run a query on the index to retrieve chunks with the given query context.</p>
-<pre><code class="language-bash">sciunit exec python 03_query_rag.py --index bm25_index.pkl &quot;What happens when Alice falls down the rabbit hole?&quot; --k 4
+<pre class="copy"><code class="language-bash">sciunit exec python 03_query_rag.py --index bm25_index.pkl &quot;What happens when Alice falls down the rabbit hole?&quot; --k 4
 </code></pre>
 <p>The first and the last few lines of the output will look like this:</p>
 <pre><code>Loaded BM25 retriever from bm25_index.pkl
@@ -1461,7 +1461,7 @@ Retrieved 4 chunks:
 <p><em>You can ignore any warning messages in the output</em>.</p>
 <h2 id="verify-the-captured-workflow">Verify the Captured Workflow</h2>
 <p>Verify all executions captured in this workflow:</p>
-<pre><code class="language-bash">sciunit list
+<pre class="copy"><code class="language-bash">sciunit list
 </code></pre>
 <p>This will show an output similar to this:</p>
 <pre><code>   e1 Sep  8 23:42 python 01_ingest_and_chunk_local.py --data-dir ./data --output gutenberg_corpus.json --workers 8
@@ -1472,29 +1472,29 @@ Retrieved 4 chunks:
 <p>This captured RAG-Lite workflow could be repeated in the same environment, or another environment which does not have the necessary dependenceis to execute it. </p>
 <p>Switch to the base tutorial environment, which has Sciunit but not the RAG-Lite dependencies.</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <p>This environment has Sciunit installed in it, but does not have any of the core dependencies required to execute RAG-Lite workflow, including <code>langchain</code> and <code>rank-bm25</code>. You can confirm by running the following:</p>
-<pre><code class="language-bash">conda list | grep sciunit
+<pre class="copy"><code class="language-bash">conda list | grep sciunit
 </code></pre>
 <p>You will see the following output:</p>
 <pre><code>sciunit2  0.4.post164.dev115100208  pypi_0  pypi
 </code></pre>
 <p>Now run these:</p>
-<pre><code class="language-bash">conda list | grep langchain
+<pre class="copy"><code class="language-bash">conda list | grep langchain
 conda list | grep rankbm25
 </code></pre>
 <p>You will not see any response since these do not exist in this environment.</p>
 <p>Now repeat the executions one by one:</p>
-<pre><code class="language-bash">sciunit repeat e1
+<pre class="copy"><code class="language-bash">sciunit repeat e1
 </code></pre>
-<pre><code>sciunit repeat e2
+<pre class="copy"><code class="language-bash">sciunit repeat e2
 </code></pre>
-<pre><code>sciunit repeat e3
+<pre class="copy"><code class="language-bash">sciunit repeat e3
 </code></pre>
 <p>These will successfully execute the entire workflow and give the desired output as before.</p>
 <p><a href="../rag-lite-flinc/"><strong>Next: Run an interactive workflow with FLINC →</strong></a></p>
@@ -1547,7 +1547,7 @@ conda list | grep rankbm25
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

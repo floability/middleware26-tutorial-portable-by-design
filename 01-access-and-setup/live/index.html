@@ -1299,14 +1299,14 @@
 <p>Replace <code>&lt;USERNAME&gt;</code> and <code>&lt;SERVER&gt;</code> with the values printed on your card.</p>
 <h2 id="windows">Windows</h2>
 <p>Open <strong>PowerShell</strong> or Windows Terminal to check whether SSH is already installed:</p>
-<pre><code class="language-powershell">ssh -V
+<pre class="copy"><code class="language-powershell">ssh -V
 </code></pre>
 <p>If that prints an OpenSSH version, you are ready to connect.</p>
 <p>If <code>ssh</code> is not recognized, open <strong>PowerShell</strong> as <strong>Administrator</strong> and <strong>install</strong> the OpenSSH Client:</p>
-<pre><code class="language-powershell">Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0
+<pre class="copy"><code class="language-powershell">Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0
 </code></pre>
 <p>After installation, verify it:</p>
-<pre><code class="language-powershell">ssh -V
+<pre class="copy"><code class="language-powershell">ssh -V
 </code></pre>
 <p>If that prints an OpenSSH version, SSH is ready to use.</p>
 <p>Connect with:</p>
@@ -1322,7 +1322,7 @@
 </blockquote>
 <h2 id="1-check-your-account">1. Check your account</h2>
 <p>After logging in, run:</p>
-<pre><code class="language-bash">whoami
+<pre class="copy"><code class="language-bash">whoami
 hostname
 pwd
 </code></pre>
@@ -1330,7 +1330,7 @@ pwd
 <pre><code class="language-text">/home/&lt;USERNAME&gt;
 </code></pre>
 <p>Now confirm that your tutorial workspace is writable:</p>
-<pre><code class="language-bash">printf 'access works\n' &gt; ~/tutorial/access-test.txt
+<pre class="copy"><code class="language-bash">printf 'access works\n' &gt; ~/tutorial/access-test.txt
 cat ~/tutorial/access-test.txt
 rm ~/tutorial/access-test.txt
 </code></pre>
@@ -1340,7 +1340,7 @@ rm ~/tutorial/access-test.txt
 <p>Your home directory and tutorial workspace belong to your account. Always use the username and server assigned to you.</p>
 <h2 id="2-find-the-tutorial-repository-and-examples">2. Find the tutorial repository and examples</h2>
 <p>All tutorial instructions, scripts, and examples are already available in your workspace. Do not clone another copy of the repository on the live server.</p>
-<pre><code class="language-bash">cd ~/tutorial
+<pre class="copy"><code class="language-bash">cd ~/tutorial
 ls
 </code></pre>
 <p>You should see the main repository files and directories:</p>
@@ -1349,10 +1349,10 @@ ls
 <h2 id="3-activate-the-tutorial-tools">3. Activate the tutorial tools</h2>
 <p>The tutorial software is installed in a shared, read-only environment.</p>
 <p>Activate it with:</p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p>Confirm that the environment is active:</p>
-<pre><code class="language-bash">python --version
+<pre class="copy"><code class="language-bash">python --version
 echo &quot;$CONDA_PREFIX&quot;
 </code></pre>
 <p><code>CONDA_PREFIX</code> should point somewhere under:</p>
@@ -1360,7 +1360,7 @@ echo &quot;$CONDA_PREFIX&quot;
 </code></pre>
 <h2 id="4-check-taskvine-and-floability">4. Check TaskVine and Floability</h2>
 <p>Run:</p>
-<pre><code class="language-bash">vine_worker --version
+<pre class="copy"><code class="language-bash">vine_worker --version
 floability --version
 python -c &quot;import ndcctools.taskvine; print('TaskVine: OK')&quot;
 python -c &quot;import cloudpickle, matplotlib, numpy, onnxruntime, pandas; from PIL import Image; print('Scientific examples: OK')&quot;
@@ -1431,7 +1431,7 @@ dependencies. You will activate that environment when the exercise begins.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

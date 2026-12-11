@@ -1334,28 +1334,28 @@ In this tutorial, we will use a [Matrix Multiplication notebook](https://github.
 <hr />
 <h2 id="1-before-we-begin">1. Before we begin</h2>
 <p>Check which Conda environment is active:</p>
-<pre><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
+<pre class="copy"><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
 </code></pre>
 <p>The path should end in <code>/tutorial-env</code>. If it does not, activate the environment for your setup.</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <p>The environment supplied to <code>floability audit</code> must already contain the dependencies required to run the notebook successfully. The tutorial environment includes NumPy, pandas, Matplotlib, and TaskVine for this notebook.</p>
 <hr />
 <h2 id="2-check-the-notebook-and-input-data-availability">2. Check the Notebook and Input Data availability</h2>
 <p>Navigate to the audit example directory:</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/audit
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/audit
 </code></pre>
 <p>Check its contents:</p>
-<pre><code class="language-bash">ls -lahtr
+<pre class="copy"><code class="language-bash">ls -lahtr
 </code></pre>
 <p>You should see the <a href="https://github.com/floability/middleware26-tutorial-portable-by-design/blob/main/examples/audit/matrix-multiplication.ipynb">matrix multiplication</a> notebook and a <code>data</code> directory.</p>
 <p>Now inspect the input data:</p>
-<pre><code class="language-bash">ls -lahtr data/matrices
+<pre class="copy"><code class="language-bash">ls -lahtr data/matrices
 </code></pre>
 <p>You should see some csv files.</p>
 <p>If the above are available, then the example is already set up with everything <code>floability audit</code> needs:</p>
@@ -1434,7 +1434,7 @@ In this tutorial, we will use a [Matrix Multiplication notebook](https://github.
 <hr />
 <h2 id="4-inspect-the-generated-backpack">4. Inspect the Generated Backpack</h2>
 <p>After the audit finishes, check the generated backpack:</p>
-<pre><code class="language-bash">ls -lahtr matrix-backpack
+<pre class="copy"><code class="language-bash">ls -lahtr matrix-backpack
 </code></pre>
 <p>The generated directory will have a structure similar to:</p>
 <pre><code class="language-text">matrix-backpack/
@@ -1455,15 +1455,15 @@ In this tutorial, we will use a [Matrix Multiplication notebook](https://github.
 <li><code>compute/compute.yml</code> — initial compute configuration</li>
 </ul>
 <p>For example, inspect the generated software specification:</p>
-<pre><code class="language-bash">cat matrix-backpack/software/environment.yml
+<pre class="copy"><code class="language-bash">cat matrix-backpack/software/environment.yml
 </code></pre>
 <p>Then inspect the detected data:</p>
-<pre><code class="language-bash">cat matrix-backpack/data/data.yml
+<pre class="copy"><code class="language-bash">cat matrix-backpack/data/data.yml
 </code></pre>
 <hr />
 <h2 id="5-run-the-backpack">5. Run the Backpack</h2>
 <p>Run the backpack interactively:</p>
-<pre><code class="language-bash">floability run --backpack matrix-backpack
+<pre class="copy"><code class="language-bash">floability run --backpack matrix-backpack
 </code></pre>
 <p>Floability uses the generated specifications to prepare the workflow and launch JupyterLab.</p>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
@@ -1504,7 +1504,7 @@ should also return to the SSH tunnel terminal and press <code>Ctrl-C</code>. For
 interactive run, open a new local terminal and use the new tunnel command and
 port printed by Floability.</p>
 <p>You can also execute the notebook without opening Jupyter:</p>
-<pre><code class="language-bash">floability execute --backpack matrix-backpack
+<pre class="copy"><code class="language-bash">floability execute --backpack matrix-backpack
 </code></pre>
 <p>For a Slurm cluster:</p>
 <pre><code class="language-bash">floability run \
@@ -1514,7 +1514,7 @@ port printed by Floability.</p>
 <h2 id="reset">Reset</h2>
 <p>To repeat the Audit exercise, remove only the generated backpack before
 returning to step 3:</p>
-<pre><code class="language-bash">if test -d &quot;$HOME/tutorial/examples/audit/matrix-backpack&quot;; then
+<pre class="copy"><code class="language-bash">if test -d &quot;$HOME/tutorial/examples/audit/matrix-backpack&quot;; then
   rm -rf -- &quot;$HOME/tutorial/examples/audit/matrix-backpack&quot;
 fi
 </code></pre>
@@ -1578,7 +1578,7 @@ fi
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

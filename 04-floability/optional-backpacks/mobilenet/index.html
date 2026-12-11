@@ -1427,22 +1427,22 @@ Wikimedia Commons images. It is a deployment and execution example, not an
 image-classification accuracy benchmark.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Check which Conda environment is active:</p>
-<pre><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
+<pre class="copy"><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
 </code></pre>
 <p>The path should end in <code>/tutorial-env</code>. If it does not, activate the tutorial
 environment using the command for your setup:</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <h2 id="1-run-the-stateful-notebook-from-floability-hub">1. Run the stateful notebook from Floability Hub</h2>
 <p>The initial run downloads the ONNX model and prepares an inference environment,
 so allow more time and disk space than the basic matrix exercise.</p>
 <p>The backpack has multiple eligible workflows, so every Floability command must select an entrypoint explicitly. Start the stateful Function Library notebook with local workers and ask Floability to copy its generated output directory back into the backpack:</p>
-<pre><code class="language-bash">floability run --backpack hub:mobilenet-batch-inference \
+<pre class="copy"><code class="language-bash">floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
 </code></pre>
@@ -1525,7 +1525,7 @@ Inspect the generated files under:</p>
 <p>After stopping the stateful run, launch the ordinary PythonTask notebook.
 If Floability prompts about saved changes, choose option <code>1</code> to keep your
 notebooks and outputs.</p>
-<pre><code class="language-bash">floability run --backpack hub:mobilenet-batch-inference \
+<pre class="copy"><code class="language-bash">floability run --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-python-task.ipynb \
   --sync-path outputs
 </code></pre>
@@ -1538,7 +1538,7 @@ new SSH tunnel with <code>Ctrl-C</code>. This run produces <code>python-task-sum
 <code>python-task-contact-sheet.jpg</code>.</p>
 <p>Compare the mode, timing, task metadata, model-load identifiers, and predictions recorded in the two JSON summaries. This small dataset illustrates the execution models, but it is not a performance benchmark.</p>
 <p>To try the worker-free mode, execute the Python entrypoint separately:</p>
-<pre><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
+<pre class="copy"><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --no-worker \
   --env-vars MOBILENET_EXECUTION_MODE=in-process \
@@ -1548,12 +1548,12 @@ new SSH tunnel with <code>Ctrl-C</code>. This run produces <code>python-task-sum
 TaskVine worker.</p>
 <h2 id="3-run-a-distributed-workflow-without-a-browser">3. Run a distributed workflow without a browser</h2>
 <p>Either notebook can be executed non-interactively. For example, execute the stateful notebook with:</p>
-<pre><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
+<pre class="copy"><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-serverless-taskvine.ipynb \
   --sync-path outputs
 </code></pre>
 <p>The backpack also provides a headless Python entrypoint:</p>
-<pre><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
+<pre class="copy"><code class="language-bash">floability execute --backpack hub:mobilenet-batch-inference \
   --entrypoint mobilenet-batch-inference.py \
   --sync-path outputs
 </code></pre>
@@ -1664,7 +1664,7 @@ default specification.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>

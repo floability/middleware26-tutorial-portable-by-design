@@ -1592,31 +1592,31 @@ alternative creates a simpler Python script without managed data. Choose one,
 inspect the generated backpack, make a small change, and run it.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Check which Conda environment is active:</p>
-<pre><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
+<pre class="copy"><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
 </code></pre>
 <p>The path should end in <code>/tutorial-env</code>. If it does not, activate the tutorial
 environment using the command for your setup:</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <p>Create a location for the backpack:</p>
-<pre><code class="language-bash">mkdir -p ~/tutorial/created-backpacks
+<pre class="copy"><code class="language-bash">mkdir -p ~/tutorial/created-backpacks
 </code></pre>
 <h2 id="1-create-a-backpack">1. Create a backpack</h2>
 <p>Run <strong>one</strong> of the following commands—not both.</p>
 <h3 id="notebook-with-managed-data">Notebook with managed data</h3>
-<pre><code class="language-bash">floability backpack init \
+<pre class="copy"><code class="language-bash">floability backpack init \
   --name ~/tutorial/created-backpacks/my-taskvine-backpack \
   --from-template taskvine-data
 </code></pre>
 <p>This is the default notebook-based path. It creates a TaskVine notebook,
 <code>data/data.yml</code>, one backpack-local text file, and one remote text input.</p>
 <h3 id="script-without-managed-data">Script without managed data</h3>
-<pre><code class="language-bash">floability backpack init \
+<pre class="copy"><code class="language-bash">floability backpack init \
   --name ~/tutorial/created-backpacks/my-taskvine-backpack \
   --from-template taskvine \
   --script
@@ -1624,7 +1624,7 @@ environment using the command for your setup:</p>
 <p>The <code>--script</code> option creates a Python entrypoint. This basic template leaves
 input-data management to the workflow, so it does not create <code>data/data.yml</code>.</p>
 <h2 id="2-inspect-the-generated-backpack">2. Inspect the generated backpack</h2>
-<pre><code class="language-bash">find ~/tutorial/created-backpacks/my-taskvine-backpack \
+<pre class="copy"><code class="language-bash">find ~/tutorial/created-backpacks/my-taskvine-backpack \
   -maxdepth 3 -type f | sort
 </code></pre>
 <p>Both options include:</p>
@@ -1646,7 +1646,7 @@ input-data management to the workflow, so it does not create <code>data/data.yml
 <p>The generated backpack already contains a valid <code>environment.yml</code>. For the
 live exercise, replace it with the exact pinned specification used by the
 matrix backpack:</p>
-<pre><code class="language-bash">cp ~/tutorial/examples/backpacks/matrix-multiplication-script/software/environment.yml \
+<pre class="copy"><code class="language-bash">cp ~/tutorial/examples/backpacks/matrix-multiplication-script/software/environment.yml \
   ~/tutorial/created-backpacks/my-taskvine-backpack/software/environment.yml
 cat ~/tutorial/created-backpacks/my-taskvine-backpack/software/environment.yml
 </code></pre>
@@ -1659,10 +1659,10 @@ For your own workflow, edit the generated file to describe its actual software
 dependencies.</p>
 <h2 id="4-request-one-small-worker">4. Request one small worker</h2>
 <p>Open the compute specification:</p>
-<pre><code class="language-bash">nano ~/tutorial/created-backpacks/my-taskvine-backpack/compute/compute.yml
+<pre class="copy"><code class="language-bash">nano ~/tutorial/created-backpacks/my-taskvine-backpack/compute/compute.yml
 </code></pre>
 <p>Replace its contents with:</p>
-<pre><code class="language-yaml">vine_factory_config:
+<pre class="copy"><code class="language-yaml">vine_factory_config:
   min-workers: 1
   max-workers: 1
   cores: 1
@@ -1675,7 +1675,7 @@ this file to start one local worker.</p>
 <p>Run the unmodified template first. Use the command matching the workflow type
 you generated.</p>
 <h3 id="notebook-entrypoint">Notebook entrypoint</h3>
-<pre><code class="language-bash">floability run \
+<pre class="copy"><code class="language-bash">floability run \
   --backpack ~/tutorial/created-backpacks/my-taskvine-backpack
 </code></pre>
 <p>Floability prints the JupyterLab URL and, for a remote server, the SSH tunnel
@@ -1693,7 +1693,7 @@ command printed for this run.</p>
 cells. The workflow should process two staged text files. Keep JupyterLab and
 the Floability terminal running for the next step.</p>
 <h3 id="script-entrypoint">Script entrypoint</h3>
-<pre><code class="language-bash">floability execute \
+<pre class="copy"><code class="language-bash">floability execute \
   --backpack ~/tutorial/created-backpacks/my-taskvine-backpack
 </code></pre>
 <p>The workflow runs to completion and prints its results in the terminal. The
@@ -1705,7 +1705,7 @@ multiples of two.</p>
 <pre><code class="language-python">def worker_function(file_path, keywords=(&quot;war&quot;, &quot;peace&quot;)):
 </code></pre>
 <p>Add <code>"love"</code> to the keyword tuple:</p>
-<pre><code class="language-python">def worker_function(file_path, keywords=(&quot;war&quot;, &quot;peace&quot;, &quot;love&quot;)):
+<pre class="copy"><code class="language-python">def worker_function(file_path, keywords=(&quot;war&quot;, &quot;peace&quot;, &quot;love&quot;)):
 </code></pre>
 <p>Use <strong>Kernel → Restart Kernel and Run All Cells</strong>. Restarting gives the
 notebook a fresh TaskVine manager before executing the workflow again. The
@@ -1717,14 +1717,14 @@ interactive run, open a new local terminal and use the new tunnel command and
 port printed by Floability.</p>
 <h3 id="if-you-created-the-script">If you created the script</h3>
 <p>Open the generated Python file:</p>
-<pre><code class="language-bash">nano ~/tutorial/created-backpacks/my-taskvine-backpack/workflow/*.py
+<pre class="copy"><code class="language-bash">nano ~/tutorial/created-backpacks/my-taskvine-backpack/workflow/*.py
 </code></pre>
 <p>Find:</p>
 <pre><code class="language-python">return {&quot;input&quot;: value, &quot;output&quot;: value * 2}
 </code></pre>
 <p>Change the multiplier from <code>2</code> to <code>3</code>, then save and exit. The output should
 now contain multiples of three.</p>
-<pre><code class="language-bash">floability execute \
+<pre class="copy"><code class="language-bash">floability execute \
   --backpack ~/tutorial/created-backpacks/my-taskvine-backpack
 </code></pre>
 <p>The second run should again complete 20 tasks, now returning multiples of
@@ -1743,7 +1743,7 @@ three.</p>
 <h2 id="reset">Reset</h2>
 <p>To repeat this exercise with the other option, remove only the backpack you
 created, then return to step 1:</p>
-<pre><code class="language-bash">test -d &quot;$HOME/tutorial/created-backpacks/my-taskvine-backpack&quot;
+<pre class="copy"><code class="language-bash">test -d &quot;$HOME/tutorial/created-backpacks/my-taskvine-backpack&quot;
 rm -rf -- &quot;$HOME/tutorial/created-backpacks/my-taskvine-backpack&quot;
 </code></pre>
 <h2 id="start-from-an-existing-workflow">Start from an existing workflow</h2>
@@ -1837,7 +1837,7 @@ Floability starts the workers from <code>compute/compute.yml</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

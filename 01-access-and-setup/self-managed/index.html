@@ -1254,7 +1254,7 @@
 <p>If Conda is not installed, install <a href="https://github.com/conda-forge/miniforge">Miniforge</a> before continuing.</p>
 <h2 id="1-clone-the-tutorial-repository">1. Clone the tutorial repository</h2>
 <p>Clone the repository into the standard tutorial location:</p>
-<pre><code class="language-bash">git clone https://github.com/floability/middleware26-tutorial-portable-by-design.git ~/tutorial
+<pre class="copy"><code class="language-bash">git clone https://github.com/floability/middleware26-tutorial-portable-by-design.git ~/tutorial
 cd ~/tutorial
 </code></pre>
 <p>The repository contains the tutorial instructions, scripts, and examples. Run the remaining setup commands from the repository root.</p>
@@ -1262,7 +1262,7 @@ cd ~/tutorial
 <p>From the repository root, create <code>tutorial-env</code> using <code>environment.yml</code>. It
 includes TaskVine 7.17.7, Floability 0.3.2, and the exercise dependencies. Activate
 the environment before installing Sciunit with pip.</p>
-<pre><code class="language-bash">conda env create --file environment.yml
+<pre class="copy"><code class="language-bash">conda env create --file environment.yml
 conda activate tutorial-env
 python -m pip install --upgrade sciunit2
 </code></pre>
@@ -1271,11 +1271,11 @@ application dependencies. Keeping those packages out of <code>tutorial-env</code
 you demonstrate that Sciunit can repeat a captured execution without them
 being installed in the active environment.</p>
 <p>Whenever you open a new terminal and return to the tutorial, activate it again:</p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <h2 id="3-check-the-installation">3. Check the installation</h2>
 <p>Run:</p>
-<pre><code class="language-bash">python --version
+<pre class="copy"><code class="language-bash">python --version
 vine_worker --version
 floability --version
 sciunit --version
@@ -1351,7 +1351,7 @@ installation is not required.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

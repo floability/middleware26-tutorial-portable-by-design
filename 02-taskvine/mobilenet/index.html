@@ -1471,29 +1471,29 @@ TaskVine's serverless-style Function Calls.</p>
 follows the exercise for anyone who wants to inspect how they differ.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Check which Conda environment is active:</p>
-<pre><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
+<pre class="copy"><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
 </code></pre>
 <p>The path should end in <code>/tutorial-env</code>. If it does not, activate the tutorial
 environment using the command for your setup:</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <h2 id="1-enter-the-example-directory">1. Enter the example directory</h2>
 <p>Move to the example directory:</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/taskvine/mobilenet-batch-inference
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/taskvine/mobilenet-batch-inference
 </code></pre>
 <p>The example includes a standalone <code>environment.yml</code>, but <code>tutorial-env</code> already contains TaskVine, cloudpickle, ONNX Runtime, NumPy, and Pillow. Confirm those imports:</p>
-<pre><code class="language-bash">python -c &quot;import cloudpickle, numpy, onnxruntime; from PIL import Image; import ndcctools.taskvine; print('MobileNet environment: OK')&quot;
+<pre class="copy"><code class="language-bash">python -c &quot;import cloudpickle, numpy, onnxruntime; from PIL import Image; import ndcctools.taskvine; print('MobileNet environment: OK')&quot;
 </code></pre>
 <p>These packages provide Python task transport, CPU inference, tensor preparation,
 and image loading and resizing. TaskVine also uses <code>curl</code> to download the
 model and labels.</p>
 <h2 id="2-run-the-ordinary-pythontask-version">2. Run the ordinary PythonTask version</h2>
-<pre><code class="language-bash">python mobilenet-python-task.py
+<pre class="copy"><code class="language-bash">python mobilenet-python-task.py
 </code></pre>
 <p>The program starts its own local factory. Allow extra time on the first run
 for TaskVine to retrieve the pinned 13.3 MiB model and ImageNet labels.</p>
@@ -1505,7 +1505,7 @@ Classified 4 images in 2 batches using 2 independent model loads.
 session. The program stops the factory when it finishes collecting results.</p>
 <h2 id="3-run-the-serverless-version">3. Run the serverless version</h2>
 <p>After the first run completes, run the serverless version in the same terminal:</p>
-<pre><code class="language-bash">python mobilenet-serverless.py
+<pre class="copy"><code class="language-bash">python mobilenet-serverless.py
 </code></pre>
 <p>A successful run ends with:</p>
 <pre><code class="language-text">MobileNet serverless batch inference complete.
@@ -1745,7 +1745,7 @@ larger workload is needed for a meaningful timing comparison.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

@@ -605,49 +605,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-connect-the-code-to-the-execution-model" class="md-nav__link">
+  <a href="#5-read-the-code" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Connect the code to the execution model
+        5. Read the code
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. Connect the code to the execution model">
+    <nav class="md-nav" aria-label="5. Read the code">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#define-the-worker-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Define the worker function
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-the-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create the manager
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#declare-inputs-intermediate-files-and-the-final-output" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Declare inputs, intermediate files, and the final output
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#define-the-local-workers" class="md-nav__link">
@@ -661,32 +628,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#attach-files-using-sandbox-names" class="md-nav__link">
+  <a href="#follow-the-file-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Attach files using sandbox names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connect-tasks-through-their-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connect tasks through their files
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collect-returned-python-values" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Collect returned Python values
+        Follow the file dependencies
       
     </span>
   </a>
@@ -695,17 +640,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#task-versus-pythontask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Task versus PythonTask
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1349,49 +1283,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-connect-the-code-to-the-execution-model" class="md-nav__link">
+  <a href="#5-read-the-code" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Connect the code to the execution model
+        5. Read the code
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. Connect the code to the execution model">
+    <nav class="md-nav" aria-label="5. Read the code">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#define-the-worker-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Define the worker function
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-the-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create the manager
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#declare-inputs-intermediate-files-and-the-final-output" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Declare inputs, intermediate files, and the final output
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#define-the-local-workers" class="md-nav__link">
@@ -1405,32 +1306,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#attach-files-using-sandbox-names" class="md-nav__link">
+  <a href="#follow-the-file-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Attach files using sandbox names
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connect-tasks-through-their-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connect tasks through their files
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collect-returned-python-values" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Collect returned Python values
+        Follow the file dependencies
       
     </span>
   </a>
@@ -1439,17 +1318,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#task-versus-pythontask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Task versus PythonTask
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1507,19 +1375,19 @@ task reads declared inputs in its worker sandbox and writes a CSV result.</p>
 Both setup routes place the repository at <code>~/tutorial</code> and provide the matrix
 dependencies in <code>tutorial-env</code>.</p>
 <p>Check which Conda environment is active:</p>
-<pre><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
+<pre class="copy"><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
 </code></pre>
 <p>The path should end in <code>/tutorial-env</code>. If it does not, activate the tutorial
 environment using the command for your setup:</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <h2 id="1-enter-the-example-directory">1. Enter the example directory</h2>
-<pre><code class="language-bash">cd ~/tutorial/examples/taskvine/matrix-files
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/taskvine/matrix-files
 ls
 </code></pre>
 <p>You should see at least:</p>
@@ -1562,15 +1430,12 @@ imports NumPy, NumPy must be available in the worker's Python environment.
 The Python program starts the local factory and its workers from the active
 <code>tutorial-env</code>, so they use the same dependencies.</p>
 <p>Confirm the important imports:</p>
-<pre><code class="language-bash">python -c &quot;import cloudpickle, numpy; import ndcctools.taskvine; print('PythonTask environment: OK')&quot;
+<pre class="copy"><code class="language-bash">python -c &quot;import cloudpickle, numpy; import ndcctools.taskvine; print('PythonTask environment: OK')&quot;
 </code></pre>
 <h2 id="3-run-the-example">3. Run the example</h2>
 <p>In your current terminal, run:</p>
-<pre><code class="language-bash">python matrix-files.py
+<pre class="copy"><code class="language-bash">python matrix-files.py
 </code></pre>
-<p>The program starts the manager and launches local workers through a TaskVine
-factory. It submits all three tasks up front. The first two can run in
-parallel, and TaskVine schedules the third once both input CSVs are available.</p>
 <h2 id="4-inspect-the-results">4. Inspect the results</h2>
 <p>You should finish with output similar to:</p>
 <pre><code class="language-text">Completed A x B on &lt;WORKER_ADDRESS&gt;: [[19.0, 22.0], [43.0, 50.0]]
@@ -1581,127 +1446,31 @@ File-based PythonTask matrix multiplication complete.
 Output: outputs/result-abcd.csv
 </code></pre>
 <p>Inspect the final CSV:</p>
-<pre><code class="language-bash">cat outputs/result-abcd.csv
+<pre class="copy"><code class="language-bash">cat outputs/result-abcd.csv
 </code></pre>
-<p>The Python program stops the factory when it has collected the results. If you
-need to interrupt the exercise, press <code>Ctrl+C</code> in the same terminal.</p>
-<h2 id="5-connect-the-code-to-the-execution-model">5. Connect the code to the execution model</h2>
-<p>The full program is <code>matrix-files.py</code>. The sections below isolate the important
-TaskVine concepts.</p>
-<h3 id="define-the-worker-function">Define the worker function</h3>
-<pre><code class="language-python">def multiply_matrix_files(input_a, input_b, output):
-    import numpy as np
-
-    matrix_a = np.loadtxt(input_a, delimiter=&quot;,&quot;)
-    matrix_b = np.loadtxt(input_b, delimiter=&quot;,&quot;)
-    result = np.matmul(matrix_a, matrix_b)
-    np.savetxt(output, result, delimiter=&quot;,&quot;, fmt=&quot;%g&quot;)
-    return result.tolist()
-</code></pre>
-<p>The worker function contains every step it needs: importing NumPy, loading both
-inputs, multiplying them, writing the output, and returning the result. NumPy
-is an external dependency, so it must be available in the environment used by
-the manager and workers.</p>
-<h3 id="create-the-manager">Create the manager</h3>
-<pre><code class="language-python">manager = vine.Manager(port=0, shortname=&quot;matrix-files&quot;)
-print(f&quot;TaskVine manager {manager.name} listening on port {manager.port}&quot;)
-</code></pre>
-<p>Port <code>0</code> selects an available port. TaskVine generates the manager name from
-<code>shortname</code>.</p>
-<h3 id="declare-inputs-intermediate-files-and-the-final-output">Declare inputs, intermediate files, and the final output</h3>
-<pre><code class="language-python">matrix_a = manager.declare_file(str(DATA_DIR / &quot;matrix-a.csv&quot;))
-matrix_b = manager.declare_file(str(DATA_DIR / &quot;matrix-b.csv&quot;))
-result_ab = manager.declare_temp()
-result_cd = manager.declare_temp()
-result_abcd = manager.declare_file(str(OUTPUT_DIR / &quot;result-abcd.csv&quot;))
-</code></pre>
-<p>The input declarations identify existing files on the manager. The
-<code>declare_temp()</code> calls create file handles for the first two products.
-TaskVine keeps those CSVs on workers and makes them available to the final
-task. It saves the final CSV at <code>outputs/result-abcd.csv</code>.</p>
+<h2 id="5-read-the-code">5. Read the code</h2>
 <h3 id="define-the-local-workers">Define the local workers</h3>
 <pre><code class="language-python">factory = vine.Factory(manager=manager, batch_type=&quot;local&quot;, min_workers=1, max_workers=2, timeout=60)
 </code></pre>
-<p>The factory connects to the manager on the same machine and maintains one or
-two workers, with a 60-second worker idle timeout.</p>
-<h3 id="attach-files-using-sandbox-names">Attach files using sandbox names</h3>
-<p>Prepare and submit each task inside the <code>with factory:</code> block.</p>
-<pre><code class="language-python">task_ab = vine.PythonTask(
-    multiply_matrix_files,
-    &quot;matrix-a.csv&quot;,
-    &quot;matrix-b.csv&quot;,
-    &quot;result.csv&quot;,
-)
-task_ab.add_input(matrix_a, &quot;matrix-a.csv&quot;)
-task_ab.add_input(matrix_b, &quot;matrix-b.csv&quot;)
+<p>The factory can start a second local worker so the first two tasks can run
+in parallel.</p>
+<h3 id="follow-the-file-dependencies">Follow the file dependencies</h3>
+<p>Each <code>PythonTask</code> calls <code>multiply_matrix_files</code> in its worker sandbox.
+The names in <code>add_input</code> and <code>add_output</code> match the filenames passed to that
+function. The temporary file handles connect the two producer tasks to the
+final task.</p>
+<pre><code class="language-python">result_ab = manager.declare_temp()
+result_cd = manager.declare_temp()
+
 task_ab.add_output(result_ab, &quot;result.csv&quot;)
-task_ab.set_tag(&quot;A x B&quot;)
-task_ab.set_cores(1)
-manager.submit(task_ab)
-</code></pre>
-<p>Every task executes in a private worker sandbox. The remote names passed to
-<code>add_input</code> and <code>add_output</code> must match the filenames used by the Python
-function.</p>
-<p>TaskVine stages the two inputs and runs <code>multiply_matrix_files</code> in the
-sandbox. The resulting CSV becomes the temporary file <code>result_ab</code>. The
-function also returns the matrix values separately as <code>completed.output</code>.</p>
-<h3 id="connect-tasks-through-their-files">Connect tasks through their files</h3>
-<pre><code class="language-python">task_abcd = vine.PythonTask(
-    multiply_matrix_files,
-    &quot;result-ab.csv&quot;,
-    &quot;result-cd.csv&quot;,
-    &quot;result.csv&quot;,
-)
+task_cd.add_output(result_cd, &quot;result.csv&quot;)
 task_abcd.add_input(result_ab, &quot;result-ab.csv&quot;)
 task_abcd.add_input(result_cd, &quot;result-cd.csv&quot;)
-task_abcd.add_output(result_abcd, &quot;result.csv&quot;)
-task_abcd.set_cores(1)
-manager.submit(task_abcd)
 </code></pre>
-<p>The final task uses the same <code>result_ab</code> and <code>result_cd</code> file objects that
-the first two tasks declare as outputs. These two file dependencies form a
-directed acyclic graph (DAG). TaskVine uses the graph to decide when the final
-task can run.</p>
-<h3 id="collect-returned-python-values">Collect returned Python values</h3>
-<p>After submitting all three tasks, the program uses one
-<code>manager.as_completed(pbar=True)</code> loop to show progress and check each result.
-Leaving the <code>with factory:</code> block stops the factory.</p>
-<p>The Quickstart reads captured command output from <code>task.output</code>. In this
-PythonTask example, <code>completed.output</code> contains the value returned by
-<code>multiply_matrix_files</code>.</p>
-<h2 id="task-versus-pythontask">Task versus PythonTask</h2>
-<table>
-<thead>
-<tr>
-<th><code>vine.Task</code></th>
-<th><code>vine.PythonTask</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Executes a Unix command line</td>
-<td>Executes a Python function</td>
-</tr>
-<tr>
-<td>Quickstart runs <code>sleep</code> and <code>echo</code></td>
-<td>Matrix example runs <code>multiply_matrix_files</code></td>
-</tr>
-<tr>
-<td>Standard output is command text</td>
-<td>Output is the function's Python return value</td>
-</tr>
-<tr>
-<td>Useful for commands, scripts, and executables</td>
-<td>Useful for Python-native computation</td>
-</tr>
-<tr>
-<td>Input and output files may be attached</td>
-<td>Inherits Task file and resource methods</td>
-</tr>
-</tbody>
-</table>
-<p>Both task types are submitted with <code>manager.submit</code>, scheduled on workers, and
-returned through <code>manager.as_completed</code>.</p>
+<p>These dependencies form a directed acyclic graph (DAG). The manager submits
+all three tasks before collecting results in one <code>as_completed(pbar=True)</code>
+loop. TaskVine keeps the temporary CSVs on workers and schedules the final
+task once both are available.</p>
 <h2 id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://cctools.readthedocs.io/en/stable/taskvine/">TaskVine documentation</a></li>
@@ -1763,7 +1532,7 @@ returned through <code>manager.as_completed</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

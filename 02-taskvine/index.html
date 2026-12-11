@@ -1162,7 +1162,7 @@ a cluster scheduler. The following demo uses two terminals on the same Linux
 host. Activate <code>tutorial-env</code> in both.</p>
 <p>In the first terminal, run a manager that submits one task and waits for a
 worker:</p>
-<pre><code class="language-bash">python - &lt;&lt;'PY'
+<pre class="copy"><code class="language-bash">python - &lt;&lt;'PY'
 import ndcctools.taskvine as vine
 
 manager = vine.Manager(port=0, shortname=&quot;separate-factory&quot;)
@@ -1180,7 +1180,7 @@ PY
 </code></pre>
 <p>In the second terminal, enter the port printed by the manager and start the
 factory:</p>
-<pre><code class="language-bash">read -r -p &quot;Manager port: &quot; manager_port
+<pre class="copy"><code class="language-bash">read -r -p &quot;Manager port: &quot; manager_port
 vine_factory -T local --min-workers=1 --max-workers=1 --timeout=60 \
   --scratch-dir &quot;$(mktemp -d)&quot; localhost &quot;$manager_port&quot;
 </code></pre>
@@ -1239,7 +1239,7 @@ lists the available batch systems and resource options.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>

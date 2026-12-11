@@ -1271,26 +1271,26 @@ backpack. The workflow runs as a Python script, so its TaskVine activity and
 results appear directly in the terminal. No browser or SSH tunnel is needed.</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <p>Check which Conda environment is active:</p>
-<pre><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
+<pre class="copy"><code class="language-bash">echo &quot;${CONDA_PREFIX:-No Conda environment is active}&quot;
 </code></pre>
 <p>The path should end in <code>/tutorial-env</code>. If it does not, activate the tutorial
 environment using the command for your setup:</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <h2 id="1-locate-the-backpack">1. Locate the backpack</h2>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
 <p>The backpack is already available in your tutorial workspace. Do not clone
 another copy on the live server.</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/backpacks/matrix-multiplication-script
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/backpacks/matrix-multiplication-script
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
 <p>Clone the backpack from Floability Hub:</p>
-<pre><code class="language-bash">mkdir -p ~/tutorial/examples/backpacks
+<pre class="copy"><code class="language-bash">mkdir -p ~/tutorial/examples/backpacks
 git clone https://github.com/floability-hub/matrix-multiplication-script.git \
   ~/tutorial/examples/backpacks/matrix-multiplication-script
 cd ~/tutorial/examples/backpacks/matrix-multiplication-script
@@ -1298,14 +1298,14 @@ cd ~/tutorial/examples/backpacks/matrix-multiplication-script
 <p><strong>Continue with either setup</strong></p>
 <h2 id="2-inspect-the-backpack">2. Inspect the backpack</h2>
 <p>List its contents:</p>
-<pre><code class="language-bash">ls
+<pre class="copy"><code class="language-bash">ls
 </code></pre>
 <p>You should see:</p>
 <pre><code class="language-text">README.md  compute  data  software  workflow
 </code></pre>
 <h2 id="3-execute-the-workflow">3. Execute the workflow</h2>
 <p>Run the Python entrypoint:</p>
-<pre><code class="language-bash">floability execute \
+<pre class="copy"><code class="language-bash">floability execute \
   --backpack . \
   --entrypoint matrix-multiplication-script.py
 </code></pre>
@@ -1404,7 +1404,7 @@ notebook.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

@@ -1302,11 +1302,11 @@ responsibility.</p>
 <h2 id="1-compare-the-two-backpacks">1. Compare the two backpacks</h2>
 <p>Set the paths to the two backpacks you ran. If you used <code>--clone-to</code> for
 the interactive run, use that directory for <code>NOTEBOOK_BACKPACK</code>.</p>
-<pre><code class="language-bash">SCRIPT_BACKPACK=&quot;$HOME/tutorial/examples/backpacks/matrix-multiplication-script&quot;
+<pre class="copy"><code class="language-bash">SCRIPT_BACKPACK=&quot;$HOME/tutorial/examples/backpacks/matrix-multiplication-script&quot;
 NOTEBOOK_BACKPACK=&quot;$HOME/floability-base-dir/backpacks/floability-hub/matrix-multiplication&quot;
 </code></pre>
 <p>List the files in both backpacks:</p>
-<pre><code class="language-bash">find &quot;$SCRIPT_BACKPACK&quot; -maxdepth 2 -type f | sort
+<pre class="copy"><code class="language-bash">find &quot;$SCRIPT_BACKPACK&quot; -maxdepth 2 -type f | sort
 find &quot;$NOTEBOOK_BACKPACK&quot; -maxdepth 2 -type f | sort
 </code></pre>
 <p>Both use the same backpack structure:</p>
@@ -1365,11 +1365,11 @@ remain in the same locations:</p>
 </table>
 <h2 id="2-workflow-specification">2. Workflow specification</h2>
 <p>The script backpack contains a Python entrypoint:</p>
-<pre><code class="language-bash">ls &quot;$SCRIPT_BACKPACK/workflow&quot;
+<pre class="copy"><code class="language-bash">ls &quot;$SCRIPT_BACKPACK/workflow&quot;
 sed -n '1,220p' &quot;$SCRIPT_BACKPACK/workflow/matrix-multiplication-script.py&quot;
 </code></pre>
 <p>The interactive backpack contains a notebook:</p>
-<pre><code class="language-bash">ls &quot;$NOTEBOOK_BACKPACK/workflow&quot;
+<pre class="copy"><code class="language-bash">ls &quot;$NOTEBOOK_BACKPACK/workflow&quot;
 </code></pre>
 <p>Floability runs the Python entrypoint to completion with <code>execute</code>. With
 <code>run</code>, it starts JupyterLab and lets you control the notebook interactively.
@@ -1377,7 +1377,7 @@ In both cases, the workflow creates a TaskVine manager and submits the matrix
 tasks.</p>
 <h2 id="3-software-specification">3. Software specification</h2>
 <p>Compare the requested Conda environments:</p>
-<pre><code class="language-bash">cat &quot;$SCRIPT_BACKPACK/software/environment.yml&quot;
+<pre class="copy"><code class="language-bash">cat &quot;$SCRIPT_BACKPACK/software/environment.yml&quot;
 cat &quot;$NOTEBOOK_BACKPACK/software/environment.yml&quot;
 </code></pre>
 <p>Each file records the direct software requirements for its workflow, including
@@ -1386,7 +1386,7 @@ for workers, makes the prepared copy immutable, and can reuse it in later
 runs.</p>
 <h2 id="4-data-specification">4. Data specification</h2>
 <p>Inspect the beginning of each data specification:</p>
-<pre><code class="language-bash">sed -n '1,80p' &quot;$SCRIPT_BACKPACK/data/data.yml&quot;
+<pre class="copy"><code class="language-bash">sed -n '1,80p' &quot;$SCRIPT_BACKPACK/data/data.yml&quot;
 sed -n '1,80p' &quot;$NOTEBOOK_BACKPACK/data/data.yml&quot;
 </code></pre>
 <p>The entries describe where each matrix comes from and where it should appear
@@ -1395,7 +1395,7 @@ sizes and SHA-256 checksums. Floability can download the inputs once, verify
 them, cache them, and stage them into later run instances.</p>
 <h2 id="5-compute-specification">5. Compute specification</h2>
 <p>Compare the worker requests:</p>
-<pre><code class="language-bash">cat &quot;$SCRIPT_BACKPACK/compute/compute.yml&quot;
+<pre class="copy"><code class="language-bash">cat &quot;$SCRIPT_BACKPACK/compute/compute.yml&quot;
 cat &quot;$NOTEBOOK_BACKPACK/compute/compute.yml&quot;
 </code></pre>
 <p>The compute specification records the intended worker range and the cores,
@@ -1466,7 +1466,7 @@ two sides when it creates a run instance.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

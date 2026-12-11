@@ -1245,36 +1245,36 @@
 <p>Workflows are most commonly executed in interactive environments like Jupyter notebooks. In order to achieve reproducibility in these environments, we use FLINC, which is built on top of Sciunit and extends the concept of application virtualization to interactive environments. It creates two new kernels: audit and repeat.</p>
 <p>Complete the <a href="../rag-lite/">RAG-Lite Sciunit exercise</a> before starting this page.</p>
 <p>First, move into this directory:</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/sciunit/flinc
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/sciunit/flinc
 </code></pre>
 <p>This directory will have the <code>.ipynb</code> file to run.</p>
 <p>Install the <code>raglite-flinc-env</code> environment:</p>
-<pre><code class="language-bash">conda env create --file environment.yml
+<pre class="copy"><code class="language-bash">conda env create --file environment.yml
 conda activate raglite-flinc-env
 </code></pre>
 <h2 id="install-flinc">Install FLINC</h2>
 <p>Change directory:</p>
-<pre><code class="language-bash">cd Flinc
+<pre class="copy"><code class="language-bash">cd Flinc
 </code></pre>
 <p>Install jupyter kernel to execute your notebook. This kernel will connect with the existing conda environment to access all necessary dependencies to run the notebook code:</p>
-<pre><code class="language-bash">python -m ipykernel install --sys-prefix --name=raglite-flinc-env --display-name=rag-lite
+<pre class="copy"><code class="language-bash">python -m ipykernel install --sys-prefix --name=raglite-flinc-env --display-name=rag-lite
 </code></pre>
 <p>This will show an output similar to this:</p>
 <pre><code>Installed kernelspec raglite-flinc-env in /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
 </code></pre>
 <p>See the newly installed rag-lite kernel in the list of Jupyter kernels:</p>
-<pre><code class="language-bash">jupyter kernelspec list
+<pre class="copy"><code class="language-bash">jupyter kernelspec list
 </code></pre>
 <p>The output will be shown similar to this:</p>
 <pre><code>Available kernels:
   python3    /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/python3
-  rag-lite   /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
+  raglite-flinc-env   /home/user02/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
 </code></pre>
 <p>Install FLINC and pass it the full path of the rag-lite kernel:</p>
-<pre><code class="language-bash">./install.sh $HOME/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
+<pre class="copy"><code class="language-bash">./install.sh $HOME/.conda/envs/raglite-flinc-env/share/jupyter/kernels/raglite-flinc-env
 </code></pre>
 <p>See the newly installed two kernels in the list of Jupyter kernels:</p>
-<pre><code class="language-bash">jupyter kernelspec list
+<pre class="copy"><code class="language-bash">jupyter kernelspec list
 </code></pre>
 <p>The output will be shown similar to this:</p>
 <pre><code>Available kernels:
@@ -1285,10 +1285,10 @@ conda activate raglite-flinc-env
 </code></pre>
 <h2 id="starting-the-notebook-server">Starting the Notebook Server</h2>
 <p>Move into the correct directory:</p>
-<pre><code class="language-bash">cd ~/tutorial/examples/sciunit/flinc
+<pre class="copy"><code class="language-bash">cd ~/tutorial/examples/sciunit/flinc
 </code></pre>
 <p>You can start the Jupyter server to open the notebook:</p>
-<pre><code>jupyter notebook
+<pre class="copy"><code class="language-bash">jupyter notebook
 </code></pre>
 <p>This will start the server and an output similar to this will be displayed:</p>
 <pre><code>[I 2026-09-22 17:05:06.967 ServerApp] jupyter_lsp | extension was successfully linked.
@@ -1349,7 +1349,7 @@ Navigate to the browser link where you can visualize and open the notebook <code
 <p>Go back to the terminal and press <code>Ctrl+C</code> to terminate the Jupyter server process.</p>
 <h2 id="inspecting-notebook-executions">Inspecting Notebook Executions</h2>
 <p>FILNC will store your notebook as an executable which you can view from the command line:</p>
-<pre><code class="language-bash">sciunit list
+<pre class="copy"><code class="language-bash">sciunit list
 </code></pre>
 <p>This will show a single execution with an output similar to this:</p>
 <pre><code>   e1 Sep 22 17:13 /home/user02/.conda/envs/raglite-flinc-env/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /home/user02/.local/share/jupyter/runtime/kernel-0a74de29-2cd6-4ab8-9ce8-c006de09dd37.json
@@ -1404,7 +1404,7 @@ Navigate to the browser link where you can visualize and open the notebook <code
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

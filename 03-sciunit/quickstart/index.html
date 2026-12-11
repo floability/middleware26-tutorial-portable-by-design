@@ -1302,16 +1302,17 @@
 <p>Complete <a href="../../01-access-and-setup/">Access and Setup</a> before starting.</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
 <p>Activate the shared tutorial environment:</p>
-<pre><code class="language-bash">source /opt/tutorial/activate.sh
+<pre class="copy"><code class="language-bash">source /opt/tutorial/activate.sh
 </code></pre>
 <p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
 <p>Activate the environment you created during setup:</p>
-<pre><code class="language-bash">conda activate tutorial-env
+<pre class="copy"><code class="language-bash">conda activate tutorial-env
 </code></pre>
 <p><strong>Continue with either setup</strong></p>
 <h2 id="creating-your-sciunit-project">Creating your Sciunit Project</h2>
-<p>Create your first Sciunit project. This will help to keep all related executions in one place:</p>
-<pre><code class="language-bash">sciunit create project-quickstart
+<p>Move into home folder and create your first Sciunit project. This will help to keep all related executions in one place:</p>
+<pre class="copy"><code class="language-bash">cd
+sciunit create project-quickstart
 </code></pre>
 <p>This will show an output similar to this:</p>
 <pre><code>Opened empty sciunit at /home/user02/sciunit/project-quickstart
@@ -1319,7 +1320,7 @@
 <h2 id="auditing-basic-linux-commands-with-sciunit">Auditing Basic Linux Commands with Sciunit</h2>
 <h3 id="pwd">pwd</h3>
 <p>Run the Linux command <code>pwd</code>:</p>
-<pre><code class="language-bash">sciunit exec pwd
+<pre class="copy"><code class="language-bash">sciunit exec pwd
 </code></pre>
 <p>This will display the contents of your current directory show you an output similar to this:</p>
 <pre><code>/home/user02
@@ -1328,7 +1329,7 @@
 </code></pre>
 <h3 id="date">date</h3>
 <p>Run the Linux command <code>date</code>:</p>
-<pre><code class="language-bash">sciunit exec date
+<pre class="copy"><code class="language-bash">sciunit exec date
 </code></pre>
 <p>This will show an output similar to this:</p>
 <pre><code>Fri Sep 11 17:09:31 UTC 2026
@@ -1337,14 +1338,14 @@
  Date: Fri, 11 Sep 2026 17:09:31 +0000
 </code></pre>
 <p>You can view the list of containerized executions through:</p>
-<pre><code class="language-bash">sciunit list
+<pre class="copy"><code class="language-bash">sciunit list
 </code></pre>
 <p>This will show the list of containers similar to this:</p>
 <pre><code>   e1 Sep 11 17:07 pwd
    e2 Sep 11 17:09 date
 </code></pre>
 <p>You can see more details for each container as well:</p>
-<pre><code class="language-bash">sciunit show e1
+<pre class="copy"><code class="language-bash">sciunit show e1
 </code></pre>
 <p>This will show details of <code>e1</code> similar to this:</p>
 <pre><code>     id: e1
@@ -1355,22 +1356,22 @@ started: 2026-09-11 17:07
 </code></pre>
 <h3 id="hello-world-script">Hello World Script</h3>
 <p>Now, you can execute and audit a simple bash script. Create a new file named <code>hello.sh</code> as follows:</p>
-<pre><code class="language-bash">cat &gt; hello.sh &lt;&lt;'EOF'
+<pre class="copy"><code class="language-bash">cat &gt; hello.sh &lt;&lt;'EOF'
 #!/bin/sh
 echo 'hello, world'
 EOF
 </code></pre>
 <p>Update file permissions to execute it:</p>
-<pre><code class="language-bash">chmod u+x hello.sh
+<pre class="copy"><code class="language-bash">chmod u+x hello.sh
 </code></pre>
 <p>You can run this program to get its output:</p>
-<pre><code class="language-bash">./hello.sh
+<pre class="copy"><code class="language-bash">./hello.sh
 </code></pre>
 <p>This will show the following output:</p>
 <pre><code>hello, world
 </code></pre>
 <p>Now, you can capture its execution with Sciunit:</p>
-<pre><code class="language-bash">sciunit exec ./hello.sh
+<pre class="copy"><code class="language-bash">sciunit exec ./hello.sh
 </code></pre>
 <p>This will show you the following output:</p>
 <pre><code>hello, world
@@ -1379,7 +1380,7 @@ EOF
  Date: Fri, 11 Sep 2026 17:17:05 +0000
 </code></pre>
 <p>You can see that there are three containerized executions in this project now:</p>
-<pre><code class="language-bash">sciunit list
+<pre class="copy"><code class="language-bash">sciunit list
 </code></pre>
 <p>This will show you an output similar to this:</p>
 <pre><code>   e1 Sep 11 17:07 pwd
@@ -1388,13 +1389,13 @@ EOF
 </code></pre>
 <h2 id="repeat-containerized-executions-with-sciunit">Repeat Containerized Executions with Sciunit</h2>
 <p>You can pick and repeat any of the stored executions from this list. For example, repeat the last execution to get the same output:</p>
-<pre><code class="language-bash">sciunit repeat e3
+<pre class="copy"><code class="language-bash">sciunit repeat e3
 </code></pre>
 <p>This will show the following output:</p>
 <pre><code>hello, world
 </code></pre>
 <p>Repeat the first execution:</p>
-<pre><code class="language-bash">sciunit repeat e1
+<pre class="copy"><code class="language-bash">sciunit repeat e1
 </code></pre>
 <p>This will show an output similar to this:</p>
 <pre><code>/home/user02
@@ -1449,7 +1450,7 @@ EOF
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
