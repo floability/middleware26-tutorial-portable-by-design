@@ -58,30 +58,59 @@ A successful run ends with this summary.
 All tasks complete: 50 of 50 successful.
 ```
 
-## 3. Read the code
+## How the Quickstart works
 
-`vine.Manager(port=0, shortname="quickstart")` picks an available port and
-generates a manager name from `quickstart`.
+### Create the manager
 
-### Define the local worker
+The script sets `ntasks` to 50 for the default run and creates the manager
+that will schedule those tasks.
+
+```python
+manager = vine.Manager(port=0, shortname="quickstart")
+print(f"TaskVine manager {manager.name} listening on port {manager.port}")
+```
+
+`port=0` selects an available port. TaskVine generates the manager's name
+from `shortname`, and the program prints the name and port.
+
+### Start the inline factory
 
 ```python
 factory = vine.Factory(manager=manager, batch_type="local", workers=1)
 ```
 
-The `with factory:` block starts one local worker and stops the factory on
-exit.
+This configures an inline factory to manage one local worker. Entering
+`with factory:` starts the factory, and leaving the block stops it.
+With a standalone manager, you can also
+[run `vine_factory` in a separate terminal](index.md#start-a-factory).
 
-### Submit tasks and collect results
+### Submit the tasks
 
-`manager.submit(task)` queues a `vine.Task` that runs a shell command in a
-worker sandbox. `task.set_cores(1)` requests one core.
-`manager.as_completed(pbar=True)` shows progress and yields tasks as they
-finish. The command's standard output is available as `task.output`.
+Inside the factory block, the program creates and submits one task per
+sequence number.
+
+```python
+for value in range(0, ntasks):
+    task = vine.Task(f"sleep 1; echo Hello TaskVine {value} at $(date +%T)")
+    task.set_cores(1)
+    manager.submit(task)
+```
+
+Each task requests one core. In its sandbox, it waits one second and prints a
+greeting with its sequence number and the time. `manager.submit(task)` queues
+the task for a worker.
+
+### Collect the results
+
+`manager.as_completed(pbar=True)` displays a progress bar and yields tasks as
+they finish. The program reads each command’s standard output from
+`task.output` and counts tasks for which `task.successful()` is true.
+It reports the exit code for a failed command or the TaskVine result for an
+incomplete task. After the factory stops, the final `print` reports how many
+of the submitted tasks succeeded.
 
 ## TaskVine hands-on navigation
 
-- See how to [run a factory in a separate terminal](https://github.com/floability/middleware26-tutorial-portable-by-design/blob/main/examples/taskvine/README.md#run-the-factory-separately).
 - Preview [MobileNet Batch Inference](mobilenet.md).
 
 [**Continue to Matrix Multiplication with TaskVine →**](matrix.md)
