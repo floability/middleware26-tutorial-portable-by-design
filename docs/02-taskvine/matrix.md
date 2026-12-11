@@ -1,12 +1,7 @@
 # Matrix Multiplication with TaskVine
 
-The quickstart used `vine.Task` to execute a Linux command. This exercise
-introduces `vine.PythonTask`, which executes a Python function with Python
-arguments and returns the function's value as `task.output`.
-
-The first two PythonTasks multiply pairs of matrices stored as CSV files. A
-third task multiplies their results to compute `(A × B) × (C × D)`. Each
-task reads declared inputs in its worker sandbox and writes a CSV result.
+This example uses `vine.PythonTask` to multiply matrices stored in CSV files.
+Two tasks compute `A × B` and `C × D`, and a third multiplies those results.
 
 ## Before you begin
 
@@ -55,23 +50,9 @@ After a previous run, you may also see generated directories such as
 
 ## 2. Check the matrix dependencies
 
-Use the active `tutorial-env` for the tutorial. The example directory also
-contains a standalone `environment.yml` for running the example separately.
-
-| Dependency | Purpose |
-| --- | --- |
-| Python | Runs the manager and the function on workers. |
-| TaskVine (`ndcctools`) | Provides the manager, PythonTask, worker, and factory. |
-| `cloudpickle` | Serializes the Python function, its arguments, and its return value. |
-| NumPy | Reads, multiplies, and writes the CSV matrices. |
-
-A PythonTask serializes Python code and values; it does not automatically
-install imported third-party libraries. Because `multiply_matrix_files`
-imports NumPy, NumPy must be available in the worker's Python environment.
-The Python program starts the local factory and its workers from the active
-`tutorial-env`, so they use the same dependencies.
-
-Confirm the important imports:
+TaskVine uses `cloudpickle` to send the Python function and its arguments
+to a worker. The worker needs NumPy to run the function. The local workers
+use the active `tutorial-env`. Check the imports before running the example.
 
 ``` { .bash .copy }
 python -c "import cloudpickle, numpy; import ndcctools.taskvine; print('PythonTask environment: OK')"
@@ -104,23 +85,43 @@ Inspect the final CSV:
 cat outputs/result-abcd.csv
 ```
 
-## 5. Read the code
+## How the matrix example works
 
-### Define the local workers
+### Define the worker function
+
+`multiply_matrix_files` loads two CSVs with NumPy, multiplies the matrices,
+and saves the result to another CSV. It also returns the result as a Python
+list.
+
+### Create the manager and declare files
+
+```python
+manager = vine.Manager(port=0, shortname="matrix-files")
+```
+
+As in the Quickstart, TaskVine picks an available port and generates the
+manager name from `shortname`. The manager uses `declare_file()` for the
+input CSVs and the final output, and `declare_temp()` for the two
+intermediate CSVs.
+
+### Start the inline factory
 
 ```python
 factory = vine.Factory(manager=manager, batch_type="local", min_workers=1, max_workers=2, timeout=60)
 ```
 
-The factory can start a second local worker so the first two tasks can run
-in parallel.
+The `with factory:` block runs an inline factory that manages one or two
+local workers. With two workers, the first two tasks can run in parallel.
+With a standalone manager, you can also
+[run `vine_factory` in a separate terminal](index.md#start-a-factory) using
+the full name printed by the manager.
 
-### Follow the file dependencies
+### Submit tasks with file dependencies
 
 Each `PythonTask` calls `multiply_matrix_files` in its worker sandbox.
 The names in `add_input` and `add_output` match the filenames passed to that
-function. The temporary file handles connect the two producer tasks to the
-final task.
+function. The first two tasks attach their results as temporary outputs.
+The final task uses those same file handles as inputs.
 
 ```python
 result_ab = manager.declare_temp()
@@ -132,10 +133,15 @@ task_abcd.add_input(result_ab, "result-ab.csv")
 task_abcd.add_input(result_cd, "result-cd.csv")
 ```
 
-These dependencies form a directed acyclic graph (DAG). The manager submits
-all three tasks before collecting results in one `as_completed(pbar=True)`
-loop. TaskVine keeps the temporary CSVs on workers and schedules the final
-task once both are available.
+These dependencies form a directed acyclic graph (DAG). TaskVine keeps the
+temporary CSVs on workers and schedules the final task once both are available.
+
+### Collect the results
+
+The manager submits all three tasks and then collects them in a single
+`as_completed(pbar=True)` loop. The loop shows progress, checks for failures,
+and prints the Python list returned by each task from `completed.output`.
+TaskVine copies the final task's CSV to `outputs/result-abcd.csv`.
 
 ## Further reading
 

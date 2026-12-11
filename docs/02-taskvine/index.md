@@ -18,14 +18,12 @@ factory, and leaving the block stops it.
 factory = vine.Factory(manager=manager, batch_type="local", workers=1)
 ```
 
-With a standalone manager running, start `vine_factory` in a second terminal
-on the same machine. Replace `<MANAGER_PORT>` with the port printed by the manager.
+With a standalone manager running, start `vine_factory` in a second terminal.
+Replace `<MANAGER_NAME>` with the full name printed by the manager.
 
 ```bash
-vine_factory -T local --min-workers=1 --max-workers=1 localhost <MANAGER_PORT>
+vine_factory -T local --min-workers=1 --max-workers=1 --manager-name "<MANAGER_NAME>"
 ```
-
-[See the full two-terminal example](https://github.com/floability/middleware26-tutorial-portable-by-design/blob/main/examples/taskvine/README.md#run-the-factory-separately).
 
 ## Examples
 

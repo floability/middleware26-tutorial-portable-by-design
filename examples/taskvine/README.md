@@ -25,7 +25,7 @@ python - <<'PY'
 import ndcctools.taskvine as vine
 
 manager = vine.Manager(port=0, shortname="separate-factory")
-print(f"TaskVine manager {manager.name} listening on port {manager.port}", flush=True)
+print(f"TaskVine manager name: {manager.name}", flush=True)
 
 task = vine.Task("echo Hello from a worker")
 task.set_cores(1)
@@ -38,18 +38,17 @@ for completed in manager.as_completed(pbar=True):
 PY
 ```
 
-In the second terminal, enter the port printed by the manager and start the
+In the second terminal, enter the full name printed by the manager and start the
 factory:
 
 ```bash
-read -r -p "Manager port: " manager_port
+read -r -p "Manager name: " manager_name
 vine_factory -T local --min-workers=1 --max-workers=1 --timeout=60 \
-  --scratch-dir "$(mktemp -d)" localhost "$manager_port"
+  --scratch-dir "$(mktemp -d)" --manager-name "$manager_name"
 ```
 
 The factory starts a worker, and the first terminal prints
 `Hello from a worker`. Press `Ctrl+C` in the second terminal to stop the
-factory. For a factory running on another host, use a manager hostname that
-the workers can reach. The
-[factory command reference](https://cctools.readthedocs.io/en/stable/man_pages/vine_factory/)
-lists the available batch systems and resource options.
+factory. The factory finds the manager by name through the TaskVine catalog.
+For batch systems and resource options, see the
+[factory command reference](https://cctools.readthedocs.io/en/stable/man_pages/vine_factory/).
