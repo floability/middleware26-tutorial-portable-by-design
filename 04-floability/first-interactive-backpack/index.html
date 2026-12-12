@@ -1273,44 +1273,30 @@ To choose another directory, add <code>--clone-to /path/to/matrix-multiplication
 TaskVine workers on the tutorial machine. You do not need to start
 <code>vine_factory</code> or <code>vine_worker</code> in another terminal; Floability manages the
 workers for this backpack.</p>
-<p>The first run may take a few minutes while Floability downloads input data and
-creates the backpack's Conda environment. Leave this terminal open. When
-startup finishes, Floability prints the JupyterLab URLs and, for remote access,
-an SSH tunnel command.</p>
-<pre><code class="language-text">http://localhost:&lt;REMOTE_PORT&gt;/lab?token=&lt;TOKEN&gt;
-</code></pre>
+<p>The first run may take a few minutes. Leave this terminal open.</p>
 <h2 id="2-open-jupyterlab">2. Open JupyterLab</h2>
-<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
-<p>Floability is running on your own computer. Open the complete URL printed by
-Floability in your browser.</p>
 <p><span class="tutorial-route-label tutorial-route--live">Live tutorial</span></p>
-<p>Floability is running on a remote server. The Jupyter server is intentionally
-not exposed to the public Internet. Open a new terminal <strong>on your own
-computer</strong> and create an SSH tunnel:</p>
-<div class="admonition important">
-<p class="admonition-title">Floability prints a ready-to-copy command</p>
-<p>When startup finishes, Floability prints the complete SSH tunnel command
-with the correct server address and port. You can copy and run that command
-directly. The pattern below is available if you need to enter it manually.</p>
-</div>
-<pre><code class="language-bash">ssh -N -L 8888:localhost:&lt;REMOTE_PORT&gt; &lt;USERNAME&gt;@&lt;SERVER&gt;
+<p>Once Floability stages the data, prepares the Conda environment, and starts
+JupyterLab, it prints instructions like these, with your username, server,
+port, and token filled in.</p>
+<pre><code class="language-text">1. Open a terminal and run the following command:
+   ssh -L localhost:8888:localhost:8888 &lt;USERNAME&gt;@&lt;SERVER&gt;
+
+2. Open a web browser and enter the following URL:
+   http://localhost:8888/lab/?token=&lt;TOKEN&gt;
 </code></pre>
-<p>Replace:</p>
-<ul>
-<li><code>&lt;REMOTE_PORT&gt;</code> with the port in Floability's JupyterLab URL;</li>
-<li><code>&lt;USERNAME&gt;</code> with your assigned remote username; and</li>
-<li><code>&lt;SERVER&gt;</code> with your assigned server address.</li>
-</ul>
-<p>Keep the tunnel terminal open. In your browser, replace the remote port in the
-printed URL with local port <code>8888</code>:</p>
-<pre><code class="language-text">http://localhost:8888/lab?token=&lt;TOKEN&gt;
-</code></pre>
-<p>If port <code>8888</code> is already in use on your computer, choose another local port,
-such as <code>8889</code>, in both the SSH command and browser URL.</p>
-<p>The remote port belongs to this specific Floability run. A later interactive
-run may print a different port. Do not reuse an earlier tunnel command: close
-the old tunnel with <code>Ctrl-C</code>, open a new terminal on your computer, and use the
-new command printed by Floability.</p>
+<ol>
+<li>Open a <strong>new terminal window on your own computer</strong> at your <strong>local shell
+   prompt</strong>. Keep the existing SSH session open for Floability.</li>
+<li>Copy the complete SSH command from <strong>instruction 1 in your Floability
+   terminal output</strong>. Paste it into the new local terminal, sign in with your
+   tutorial password, and leave the window open.</li>
+<li>Once the tunnel connects, copy the complete URL from <strong>instruction 2 in
+   your Floability terminal output</strong> and open it in your browser.</li>
+</ol>
+<p><span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span></p>
+<p>If Floability runs on the same computer as your browser, open the <code>local:</code>
+URL printed in the terminal. For a remote run, follow the tunnel steps above.</p>
 <p><strong>Continue with either setup</strong></p>
 <h2 id="3-run-the-workflow">3. Run the workflow</h2>
 <p>JupyterLab opens in the backpack’s <code>workflow</code> directory. Open
@@ -1323,15 +1309,15 @@ for every unique pair.</p>
 pairs with the largest Frobenius norms. Task completion order and worker
 addresses may differ between runs.</p>
 <h2 id="4-save-and-stop-the-run">4. Save and stop the run</h2>
-<p>Save the notebook in JupyterLab. Return to the terminal running Floability and
-press <code>Ctrl-C</code> once:</p>
-<pre><code class="language-text">Ctrl-C
-</code></pre>
-<p>Floability stops JupyterLab and the worker factory, cleans up their processes,
-and synchronizes the edited notebook back to the backpack. Live participants
-should then return to the SSH tunnel terminal and press <code>Ctrl-C</code> there as
-well. For the next interactive run, open a new local terminal and use the new
-tunnel command and port printed by Floability.</p>
+<ol>
+<li>Save the notebook in JupyterLab.</li>
+<li>In the terminal running Floability, press <code>Ctrl+C</code> to stop JupyterLab and
+   the workers. Floability syncs the saved notebook back to the backpack.</li>
+<li>If you opened an SSH tunnel, type <code>exit</code> in the tunnel terminal to close
+   that connection.</li>
+</ol>
+<p>For each new run, copy the newly printed SSH command and URL. JupyterLab may
+choose a different port.</p>
 <h2 id="what-floability-handled">What Floability handled</h2>
 <p>During this one command, Floability:</p>
 <ol>
