@@ -84,47 +84,39 @@ Do not add `--batch-type` for this exercise. Floability launches the local
 TaskVine workers described by the backpack. You do not need to start
 `vine_factory` or `vine_worker` in another terminal.
 
-The first run may take a few minutes while Floability downloads the matrix
-files and prepares the backpack's Conda environment. The workflow then prints
-each submitted task and each completed result directly in the terminal:
+The first run may take a few minutes while Floability downloads the matrices
+and prepares the Conda environment. The script prints each task submission
+and result in the terminal.
 
 ```text
 [manager] Found 10 matrix files
 [submit 01/45] matrix_dense_00 × matrix_dense_01
 ...
 [manager] Submitted 45 tasks
-[done 01/45] matrix_dense_00 × matrix_dense_01 = 200×200 matrix; norm=93,676.2841
+[Task 1 successful:  matrix_dense_00 × matrix_dense_01 = 200×200 matrix; norm=93,676.2841
 ...
-[manager] Completed all 45 tasks
 ```
 
 Task completion order may differ between runs.
 
 ## 4. Confirm success
 
-Your run succeeded if it reached:
+Look for `45/45` on the `Tasks Complete` row in the TaskVine progress display.
+Floability reports success for the script and again after cleanup.
 
 ```text
-[manager] Completed all 45 tasks
+[floability] Script completed successfully (exit 0)
+...
+[cleanup] All subprocesses cleaned up.
+[floability] Workflow completed successfully.
 ```
 
-!!! note "Cleanup messages are not workflow failures"
+!!! note "Worker shutdown messages"
 
-    After the workflow succeeds, Floability interrupts the worker factory and
-    its Conda wrapper so they do not remain running. During this cleanup you
-    may see messages such as `CondaError: KeyboardInterrupt`, `Connection
-    refused`, `SIGTERM`, or `SIGKILL`. These messages are expected when they
-    appear after:
+    The worker factory may print `Connection refused` or
+    `CondaError: KeyboardInterrupt` as processes stop during cleanup.
 
-    ```text
-    [floability] Script completed successfully (exit 0)
-    ```
-
-    Cleanup is complete when Floability reports `All subprocesses cleaned up`
-    and exits the run.
-
-Floability also records the complete terminal output in the run instance's
-`logs/workflow.log` file.
+The run instance's `logs/workflow.log` contains the script output.
 
 ## What Floability handled
 

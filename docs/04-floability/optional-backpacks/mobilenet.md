@@ -53,55 +53,43 @@ floability run --backpack hub:mobilenet-batch-inference \
     `~/floability-base-dir/backpacks/floability-hub/mobilenet-batch-inference`.
     To choose another directory, add `--clone-to /path/to/mobilenet-batch-inference`.
 
+Leave the Floability terminal open.
+
 ### Open JupyterLab
-
-<span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
-
-Floability is running on your own computer. Open the complete URL printed by
-Floability in your browser.
 
 <span class="tutorial-route-label tutorial-route--live">Live tutorial</span>
 
-Floability is running on a remote server. The Jupyter server is intentionally
-not exposed to the public Internet. Open a new terminal **on your own
-computer** and create an SSH tunnel:
-
-!!! important "Floability prints a ready-to-copy command"
-
-    When startup finishes, Floability prints the complete SSH tunnel command
-    with the correct server address and port. You can copy and run that command
-    directly. The pattern below is available if you need to enter it manually.
-
-```bash
-ssh -N -L 8888:localhost:<REMOTE_PORT> <USERNAME>@<SERVER>
-```
-
-Replace:
-
-- `<REMOTE_PORT>` with the port in Floability's JupyterLab URL;
-- `<USERNAME>` with your assigned remote username; and
-- `<SERVER>` with your assigned server address.
-
-Keep the tunnel terminal open. In your browser, replace the remote port in the
-printed URL with local port `8888`:
+Once Floability stages the data, prepares the Conda environment, and starts
+JupyterLab, it prints instructions like these, with your username, server,
+port, and token filled in.
 
 ```text
-http://localhost:8888/lab?token=<TOKEN>
+1. Open a terminal and run the following command:
+   ssh -L localhost:8888:localhost:8888 <USERNAME>@<SERVER>
+
+2. Open a web browser and enter the following URL:
+   http://localhost:8888/lab/?token=<TOKEN>
 ```
 
-If port `8888` is already in use on your computer, choose another local port,
-such as `8889`, in both the SSH command and browser URL.
+1. Open a **new terminal window on your own computer** at your **local shell
+   prompt**. Keep the existing SSH session open for Floability.
+2. Copy the complete SSH command from **instruction 1 in your Floability
+   terminal output**. Paste it into the new local terminal, sign in with your
+   tutorial password, and leave the window open.
+3. Once the tunnel connects, copy the complete URL from **instruction 2 in
+   your Floability terminal output** and open it in your browser.
 
-The remote port belongs to this specific Floability run. Close any tunnel from
-an earlier run with `Ctrl-C`, open a new terminal on your computer, and use the
-new tunnel command printed by Floability.
+<span class="tutorial-route-label tutorial-route--self-managed">Self-managed</span>
+
+If Floability runs on the same computer as your browser, open the `local:`
+URL printed in the terminal. For a remote run, follow the tunnel steps above.
 
 **Continue with either setup**
 
 In JupyterLab, open `mobilenet-serverless-taskvine.ipynb`, run all cells, and
-save the notebook. Return to the terminal running Floability and press
-`Ctrl-C` to stop JupyterLab and its worker processes. Live
-participants should also return to the SSH tunnel terminal and press `Ctrl-C`.
+save the notebook. Press `Ctrl+C` in the Floability terminal to stop
+JupyterLab and its workers. If you opened an SSH tunnel, type `exit` in that
+terminal to close the connection.
 Inspect the generated files under:
 
 ```text
@@ -120,9 +108,9 @@ The backpack supports three ways to execute the same classification logic:
 | `python-task` | In ordinary TaskVine PythonTasks | Each microbatch creates its own model session |
 | `stateful-serverless` | In TaskVine library functions | A worker-side library can reuse its loaded model session |
 
-After stopping the stateful run, launch the ordinary PythonTask notebook.
-If Floability prompts about saved changes, choose option `1` to keep your
-notebooks and outputs.
+Once the stateful run has stopped and any SSH tunnel is closed, launch the
+ordinary PythonTask notebook. If Floability prompts about saved changes,
+choose option `1` to keep your notebooks and outputs.
 
 ``` { .bash .copy }
 floability run --backpack hub:mobilenet-batch-inference \
@@ -130,13 +118,12 @@ floability run --backpack hub:mobilenet-batch-inference \
   --sync-path outputs
 ```
 
-This second interactive run may use a different remote port. Open a new
-terminal on your computer and use the tunnel command Floability prints for
-this run. In JupyterLab, open `mobilenet-python-task.ipynb`, run all cells,
-and save the notebook.
-Return to the terminal running Floability and press `Ctrl-C`, then close the
-new SSH tunnel with `Ctrl-C`. This run produces `python-task-summary.json` and
-`python-task-contact-sheet.jpg`.
+This run may use a different port. Follow [Open JupyterLab](#open-jupyterlab)
+using the connection instructions Floability prints for this run. In
+JupyterLab, open `mobilenet-python-task.ipynb`, run all cells, and save the
+notebook. Press `Ctrl+C` in the Floability terminal and type `exit` in the
+tunnel terminal if you opened one. This run produces
+`python-task-summary.json` and `python-task-contact-sheet.jpg`.
 
 Compare the mode, timing, task metadata, model-load identifiers, and predictions recorded in the two JSON summaries. This small dataset illustrates the execution models, but it is not a performance benchmark.
 
