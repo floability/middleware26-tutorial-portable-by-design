@@ -16,7 +16,7 @@ Use the prepared tutorial server or your own x86-64 Linux system.
 | ---: | --- | --- |
 | 10 min | **Tutorial overview** — tutorial goals, the portability problem, the three-tool ecosystem, and the TaskVine manager-worker model | [Slides](https://docs.google.com/presentation/d/1e2JFOzICOrHIfSSw8wUmjQYOHnHD264haOwoWXQ-Azs/edit?usp=sharing) |
 | 15 min | **Access, setup, and TaskVine quickstart** | [Live setup](01-access-and-setup/index.md) · [Hands-on](02-taskvine/quickstart.md) |
-| 35 min | **TaskVine application structure and execution** — tasks, files, workers, and result collection | [Slides](https://docs.google.com/presentation/d/1e2JFOzICOrHIfSSw8wUmjQYOHnHD264haOwoWXQ-Azs/edit?usp=sharing) · [Documentation](https://cctools.readthedocs.io/en/stable/taskvine/) · [Hands-on](02-taskvine/matrix.md) |
+| 35 min | **TaskVine application structure and execution** — tasks, files, workers, and result collection | [Slides](https://docs.google.com/presentation/d/1e2JFOzICOrHIfSSw8wUmjQYOHnHD264haOwoWXQ-Azs/edit?usp=sharing) · [Documentation](https://cctools.readthedocs.io/en/stable/taskvine/) · [Matrix Multiplication](02-taskvine/matrix.md) · [MobileNet Batch Inference](02-taskvine/mobilenet.md) |
 | 30 min | **Reproducible execution with Sciunit** — capture, inspect, and reproduce an execution | [Slides](https://docs.google.com/presentation/d/1e2JFOzICOrHIfSSw8wUmjQYOHnHD264haOwoWXQ-Azs/edit?usp=sharing) · [Hands-on](03-sciunit/index.md) |
 
 ### Break · 15 minutes
